@@ -87,6 +87,18 @@ describe("projectLinks", () => {
 });
 
 describe("content validates", () => {
+  it("ONE and Voltic are not on the site", () => {
+    expect(getProject("one")).toBeNull();
+    expect(getProject("voltic")).toBeNull();
+  });
+
+  it("every project has a thumbnail (screenshot or drawn cover)", () => {
+    for (const p of getProjects()) {
+      expect(p.cover, p.slug).toMatch(/^\/projects\/[a-z0-9-]+\/cover\.(jpg|webp)$/);
+      expect(p.coverAlt, p.slug).toBeTruthy();
+    }
+  });
+
   it("every project MDX passes the schema and is sorted by order", () => {
     const projects = getProjects();
     expect(projects.length).toBeGreaterThan(0);
@@ -119,9 +131,9 @@ describe("content validates", () => {
 });
 
 describe("now building + Now date", () => {
-  it("nowBuilding is ONE, Crabwalk, Rocky in order, each with a case study", () => {
+  it("nowBuilding is Crabwalk, Rocky in order, each with a case study", () => {
     const p = getProfile();
-    expect(p.nowBuilding.map((b) => b.name)).toEqual(["ONE", "Crabwalk", "Rocky"]);
+    expect(p.nowBuilding.map((b) => b.name)).toEqual(["Crabwalk", "Rocky"]);
     for (const b of p.nowBuilding) expect(getProject(b.slug)).not.toBeNull();
   });
 

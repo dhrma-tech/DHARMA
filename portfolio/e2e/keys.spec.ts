@@ -80,13 +80,13 @@ test("project titles are never glued to their year", async ({ page }) => {
   for (const t of titles) expect(t).toMatch(/\S · \d{4}$/);
 });
 
-test("now building lists ONE, Crabwalk, Rocky linked to their case studies", async ({ page }) => {
+test("now building lists Crabwalk, Rocky linked to their case studies", async ({ page }) => {
   for (const mode of ["ink", "sakura"]) {
     await page.goto(`/?mode=${mode}`);
     const links = page.locator(".now-building-list a");
-    await expect(links).toHaveCount(3);
-    expect((await links.allTextContents()).map((t) => t.replace("→", "").trim())).toEqual(["ONE", "Crabwalk", "Rocky"]);
-    expect(await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))).toEqual(["/projects/one", "/projects/crabwalk", "/projects/rocky"]);
+    await expect(links).toHaveCount(2);
+    expect((await links.allTextContents()).map((t) => t.replace("→", "").trim())).toEqual(["Crabwalk", "Rocky"]);
+    expect(await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))).toEqual(["/projects/crabwalk", "/projects/rocky"]);
     await expect(page.locator(".now-building")).not.toContainText("STEVE");
   }
 });
