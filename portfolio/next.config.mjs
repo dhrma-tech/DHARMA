@@ -41,12 +41,10 @@ const nextConfig = {
       },
     ],
   },
-  experimental: {
-    // These routes read content/ at request time via fs, which file tracing can't see.
-    outputFileTracingIncludes: {
-      '/api/views/[slug]': ['./content/**/*'],
-      '/api/cron/reindex': ['./content/**/*'],
-    },
+  // These routes read content/ at request time via fs, which file tracing can't see.
+  outputFileTracingIncludes: {
+    '/api/views/[slug]': ['./content/**/*'],
+    '/api/cron/reindex': ['./content/**/*'],
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

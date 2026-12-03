@@ -34,3 +34,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright / screenshots / lighthouse scratch
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/docs/screenshots/v3/all/

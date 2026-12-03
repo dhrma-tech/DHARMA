@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 
 // Touch screens have no hover, so the photo fades into colour on its own once the
@@ -9,15 +9,18 @@ import { cn } from "@/lib/cn";
 const TOUCH_REVEAL_DELAY_MS = 900;
 
 export default function HeroPhoto({ alt, sizes, className }: { alt: string; sizes: string; className: string }) {
-  const [touch, setTouch] = useState(false);
+  const touch = useSyncExternalStore(
+    () => () => {},
+    () => window.matchMedia("(hover: none)").matches,
+    () => false
+  );
   const [color, setColor] = useState(false);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: none)").matches) return;
-    setTouch(true);
+    if (!touch) return;
     const id = window.setTimeout(() => setColor(true), TOUCH_REVEAL_DELAY_MS);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [touch]);
 
   return (
     <span
