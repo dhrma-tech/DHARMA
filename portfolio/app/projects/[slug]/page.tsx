@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getAllProjects, getProject } from "@/lib/content";
+import { getProject, getProjects } from "@/lib/data";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import TextLink from "@/components/ui/TextLink";
 import PageHeader from "@/components/nav/PageHeader";
@@ -14,7 +14,7 @@ import { OG_SIZE, ogImageUrl } from "@/lib/og";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAllProjects().map((p) => ({ slug: p.slug }));
+  return getProjects().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -53,7 +53,7 @@ export default async function ProjectPage(props: { params: Promise<{ slug: strin
   if (!entry) notFound();
   const { project, body } = entry;
 
-  const all = getAllProjects();
+  const all = getProjects();
   const index = all.findIndex((p) => p.slug === project.slug);
   const prev = index > 0 ? all[index - 1] : null;
   const next = index < all.length - 1 ? all[index + 1] : null;

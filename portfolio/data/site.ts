@@ -24,4 +24,9 @@ export const site: Site = {
   yearsExperience: 1,
   resumeUrl: "/Profile.pdf",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dharma-phi.vercel.app",
+  // CONFIRM: home quote block, taken from the bio above.
+  quote: {
+    text: "Mechatronics means I think in real systems, not just code.",
+    attribution: "Dharmaraj Aparadh",
+  },
 };

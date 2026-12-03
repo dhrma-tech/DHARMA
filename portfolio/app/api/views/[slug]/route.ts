@@ -1,4 +1,4 @@
-import { getAllPosts, getAllProjects } from "@/lib/content";
+import { getPosts, getProjects } from "@/lib/data";
 import { getClientIp, hashIp, isSameOrigin, jsonError } from "@/lib/http";
 import { logError } from "@/lib/log";
 import { RULES, rateLimit } from "@/lib/ratelimit";
@@ -15,7 +15,7 @@ type Ctx = { params: Promise<{ slug: string }> };
 
 /** Only real projects/posts get counters, so the table can't be spammed with junk slugs. */
 function isKnownSlug(slug: string) {
-  return getAllProjects().some((p) => p.slug === slug) || getAllPosts().some((p) => p.slug === slug);
+  return getProjects().some((p) => p.slug === slug) || getPosts().some((p) => p.slug === slug);
 }
 
 function validate(slug: string): Response | null {

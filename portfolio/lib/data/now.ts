@@ -1,33 +1,28 @@
 import "server-only";
-import { now as fallbackNow } from "@/data/now";
-import { site } from "@/data/site";
 import { logError } from "@/lib/log";
 import { getSupabasePublic } from "@/lib/supabase/client";
-import type { Now } from "@/types/content";
-
-export interface NowData extends Now {
-  /** Hero availability badge; null hides it. */
-  availability: string | null;
-}
-
-const FALLBACK: NowData = { ...fallbackNow, availability: site.availability };
+import { getProfile, getStaticNow } from "./profile";
+import type { NowData } from "./schemas";
 
 /**
  * `site_settings.open_to_work`: "false"/"no"/"" hides the badge, "true"/"yes" shows the
  * default label from data/site, anything else is used as the label itself.
  */
 export function parseAvailability(value: string | undefined): string | null {
-  if (value === undefined) return site.availability;
+  const fallback = getProfile().availability;
+  if (value === undefined) return fallback;
   const v = value.trim();
   if (/^(false|no|0|off)?$/i.test(v)) return null;
-  if (/^(true|yes|1|on)$/i.test(v)) return site.availability;
+  if (/^(true|yes|1|on)$/i.test(v)) return fallback;
   return v;
 }
 
-/** Now section + hero status from Supabase (cached 5 min), falling back to data/now.ts. */
-export async function getNowData(): Promise<NowData> {
+/** Now items + hero status from Supabase (cached 5 min), falling back to data/now.ts. */
+export async function getNow(): Promise<NowData> {
+  const fallbackNow = getStaticNow();
+  const fallback: NowData = { ...fallbackNow, availability: getProfile().availability };
   const db = getSupabasePublic();
-  if (!db) return FALLBACK;
+  if (!db) return fallback;
   try {
     const [items, settings] = await Promise.all([
       db.from("now_items").select("text, updated_at").eq("active", true).order("position"),
@@ -35,7 +30,7 @@ export async function getNowData(): Promise<NowData> {
     ]);
     if (items.error) throw new Error(items.error.message);
     if (settings.error) throw new Error(settings.error.message);
-    if (items.data.length === 0) return FALLBACK;
+    if (items.data.length === 0) return fallback;
 
     const map = new Map(settings.data.map((s) => [s.key as string, s.value as string]));
     const updated = [...items.data, ...settings.data]
@@ -51,7 +46,7 @@ export async function getNowData(): Promise<NowData> {
       availability: parseAvailability(map.get("open_to_work")),
     };
   } catch (err) {
-    logError("lib/now", "FETCH", err);
-    return FALLBACK;
+    logError("lib/data/now", "FETCH", err);
+    return fallback;
   }
 }

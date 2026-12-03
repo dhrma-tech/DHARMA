@@ -1,18 +1,18 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
-import { getAllPosts, getAllProjects } from "@/lib/content";
+import { getPosts, getProfile, getProjects } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const site = getProfile();
   const now = new Date();
 
-  const projects = getAllProjects().map((p) => ({
+  const projects = getProjects().map((p) => ({
     url: `${site.siteUrl}/projects/${p.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: p.featured ? 0.8 : 0.5,
   }));
 
-  const posts = getAllPosts().map((p) => ({
+  const posts = getPosts().map((p) => ({
     url: `${site.siteUrl}/writing/${p.slug}`,
     lastModified: new Date(p.date),
     changeFrequency: "yearly" as const,

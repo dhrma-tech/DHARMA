@@ -13,8 +13,7 @@ import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { getNavItems } from "@/lib/nav";
-import { getAllPosts } from "@/lib/content";
-import { getNowData } from "@/lib/now";
+import { getNow, getPosts } from "@/lib/data";
 import { site } from "@/data/site";
 
 // Now section + hero status come from Supabase; /api/revalidate refreshes sooner.
@@ -39,8 +38,8 @@ const personJsonLd = {
 };
 
 export default async function Home() {
-  const posts = getAllPosts();
-  const now = await getNowData();
+  const posts = getPosts();
+  const now = await getNow();
   const navItems = getNavItems({ hasWriting: posts.length > 0 });
 
   return (

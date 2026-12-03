@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
-import { site } from "@/data/site";
+import { getProfile } from "@/lib/data/profile";
+
+const site = getProfile();
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -34,7 +36,7 @@ export function ogImageUrl({ title, subtitle, eyebrow }: { title: string; subtit
 /** Parses and length-limits /og query params so the endpoint can't render arbitrary essays. */
 export function ogParamsFrom(searchParams: URLSearchParams) {
   return {
-    title: clamp(searchParams.get("title"), MAX.title) ?? site.shortName,
+    title: clamp(searchParams.get("title"), MAX.title) ?? site.name,
     subtitle: clamp(searchParams.get("subtitle"), MAX.subtitle),
     eyebrow: clamp(searchParams.get("eyebrow"), MAX.eyebrow),
   };

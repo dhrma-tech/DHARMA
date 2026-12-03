@@ -1,6 +1,6 @@
-import type { NowData } from "@/lib/now";
+import type { NowData } from "@/lib/data";
 import Section from "@/components/ui/Section";
-import { getGitHubActivity } from "@/lib/github";
+import { getGitHubActivity } from "@/lib/data";
 import { relativeTime } from "@/lib/time";
 import LiveFromOne from "@/components/LiveFromOne";
 

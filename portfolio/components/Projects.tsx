@@ -1,9 +1,9 @@
-import { getAllProjects } from "@/lib/content";
+import { getProjects } from "@/lib/data";
 import Section from "@/components/ui/Section";
 import ProjectList from "@/components/projects/ProjectList";
 
 export default function Projects() {
-  const projects = getAllProjects();
+  const projects = getProjects();
   if (projects.length === 0) return null;
 
   return (

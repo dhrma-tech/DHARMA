@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { parseAvailability } from "@/lib/now";
-import { site } from "@/data/site";
+import { getProfile, parseAvailability } from "@/lib/data";
+
+const site = getProfile();
 
 describe("parseAvailability", () => {
   it("defaults to the site label when the setting is missing", () => {

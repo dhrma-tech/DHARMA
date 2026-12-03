@@ -1,4 +1,4 @@
-import { GITHUB_REVALIDATE, getGitHubActivity } from "@/lib/github";
+import { GITHUB_REVALIDATE, getGitHubActivity } from "@/lib/data";
 import { jsonError } from "@/lib/http";
 
 export const runtime = "nodejs";

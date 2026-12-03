@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { getAllProjects } from "@/lib/content";
-import type { NowData } from "@/lib/now";
+import { getProjects } from "@/lib/data";
+import type { NowData } from "@/lib/data";
 import ThemeToggle from "@/components/ThemeToggle";
 import FitText from "@/components/hero/FitText";
 import CodeTyping from "@/components/hero/CodeTyping";
@@ -42,7 +42,7 @@ function Photo({ className }: { className: string }) {
 
 /** Links to the project whose title matches `name`; plain text if none does. */
 function NowBuilding({ name }: { name: string }) {
-  const project = getAllProjects().find((p) => p.title.toLowerCase() === name.trim().toLowerCase());
+  const project = getProjects().find((p) => p.title.toLowerCase() === name.trim().toLowerCase());
   const content = (
     <>
       <CodeTyping />

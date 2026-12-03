@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getAllPosts, getPost } from "@/lib/content";
+import { getPost, getPosts } from "@/lib/data";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import PageHeader from "@/components/nav/PageHeader";
 import Footer from "@/components/Footer";
@@ -13,7 +13,7 @@ import ViewCounter from "@/components/ViewCounter";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  return getPosts().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
