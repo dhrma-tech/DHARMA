@@ -2,7 +2,7 @@ import Link from "next/link";
 
 /**
  * Mode-aware 404. Ink: the calm text page. Sakura: the same text plus a garden scene
- * (falling particles and a corner branch portal into the art slots; the kanji is decor).
+ * (falling particles and a corner branch portal into the art slots).
  */
 export default function NotFound() {
   return (
@@ -12,7 +12,6 @@ export default function NotFound() {
       <p className="page-eyebrow">404</p>
       <p className="sk-404-num" aria-hidden="true">
         404
-        <span className="sk-404-kanji">迷</span>
       </p>
       <h1 className="page-title">Page not found</h1>
       <p className="page-lede">

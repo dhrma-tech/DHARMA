@@ -25,12 +25,16 @@ Values are as computed by Chromium. heyalok reports colours in `lab()` / `oklab(
 | D8 | The tree is generated at **build time** (`scripts/gen-sakura-tree.mjs`, seeded) into `tree-data.ts`: trunk + 5 swaying boughs, 616 blossoms, winter snow caps and plum marks, 13.7 KB gzipped. | The rules ask for build-time generation; nothing is computed per visit. |
 | D9 | **Seasons** follow the month (Mar–May spring, Jun–Aug summer, Sep–Nov autumn, Dec–Feb winter). ⌘K has *Season: auto/spring/summer/autumn/winter*, stored in localStorage and applied as `<html data-season>` by the head script before paint. One drawing and one particle system; only the palettes and particle shapes change. | |
 | D10 | **Mascot: a tanuki**, not a cat. It is a real `<button>` (keyboard wave), hidden below 1280px, where the tree becomes a corner branch. | The brief asks for an original mascot that doesn't crowd phones. |
-| D11 | Kanji appear only as decoration: section seals 一 二 三 …, the footer hanko 桜, and the 404 seal 迷. All are `aria-hidden`. | |
+| D11 | ~~Kanji as decoration (section seals, footer hanko, 404 seal).~~ **Superseded by D17:** no kanji anywhere. | |
 | D12 | **Not reproduced:** route index with game/books/tools, view counter, "Rebuild" button, blurred employer names, empty widgets, Dark Reader lock. | These are flaws fixed in WEB-PRESENCE-PLAN §1; reintroducing them is not allowed. |
 | D13 | The 404 route re-renders `<html>` on the client and dropped the theme class and season (a v3 bug, both modes). The provider now restores them on mount. | Found during this capture. |
 | D14 | The tree ships as build-time SVG markup per layer, and the art pieces mount one per idle slot. | A single React mount of the art was a 276 ms long task; split up, TBT is 80–110 ms. |
 | D16 | Header leaves and blossoms removed; Home shows only the 4 deployed projects (those with a live link), as text-only cards; ONE and Voltic removed from the site. | Owner's requests (2026-12-03): a clean header and a landing page of shipped work only. |
 | D15 | Particles render behind the hero tiles: they show over the banner and in the gaps, never over text. | Snow over body text hurt readability in the first render. |
+| D17 | No kanji anywhere; the footer key legend (⌘K / M / D) and the first-visit brush hints are removed. The shortcuts still work. | Owner's request (2026-12-03). |
+| D18 | **Sakura is the default mode** (`DEFAULT_MODE`). Ink is one click or `m` away, and a stored choice still wins. | Owner's request (2026-12-03). |
+| D19 | Home gets a Certifications section (3 tiles, link to all). Home sections are shortened: 4 projects with no stack chips, 3 work items, 3 commits, 3 certifications. | Owner's request (2026-12-03): a shorter landing page. |
+| D20 | Koi pond rewritten: koi have a follow-the-leader spine that undulates, tapered bodies, translucent fins, kohaku/shōwa/ogon/asagi patterns, soft floor shadows, caustic light, lily pads with lotus, sparkles. Clicks and mouse moves make ripples that the fish flee. **Sound** is synthesised with Web Audio (no files): a drop on each click, plus an ambient water bed behind a "Pond sound" toggle (`aria-pressed`, remembered, off by default, paused when the tab is hidden). | Owner's request (2026-12-03). No audio plays before a user gesture, so there is no autoplay. |
 
 ## Gap table
 Severity: **M** = major, **m** = minor. Decision: *match* / *adapt* / *beat it* / *keep ours*.

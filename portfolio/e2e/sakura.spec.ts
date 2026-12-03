@@ -30,18 +30,32 @@ test.describe("Sakura art", () => {
     await expect(tanuki).toHaveClass(/is-waving/);
   });
 
-  test("first-visit hints show once, then never again", async ({ page }) => {
+  test("no kanji decorations and no command instructions on the page", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator('[data-sakura-art="hints"]')).toBeVisible({ timeout: 6000 });
-    await page.mouse.click(700, 600);
-    await expect(page.locator('[data-sakura-art="hints"]')).toHaveCount(0);
-    await page.reload();
-    await page.waitForTimeout(3000);
+    await expect(page.locator("html")).toHaveAttribute("data-art", "on", { timeout: 6000 });
+    await page.waitForTimeout(2500);
+    const text = await page.locator("body").innerText();
+    expect(text).not.toMatch(/[぀-ヿ一-鿿]/); // no Japanese characters
+    await expect(page.locator("footer kbd")).toHaveCount(0);
     await expect(page.locator('[data-sakura-art="hints"]')).toHaveCount(0);
   });
 });
 
 test.describe("seasons", () => {
+  test("koi pond: click makes a ripple, sound toggle is a remembered pressed button", async ({ page }) => {
+    await page.goto("/");
+    const btn = page.getByRole("button", { name: "Pond sound" });
+    await expect(btn).toHaveAttribute("aria-pressed", "false", { timeout: 15000 });
+    const pond = page.locator(".sk-koi");
+    await pond.scrollIntoViewIfNeeded();
+    await pond.click({ position: { x: 200, y: 60 } });
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => localStorage.getItem("pond-sound"))).toBe("on");
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Pond sound" })).toHaveAttribute("aria-pressed", "true", { timeout: 15000 });
+  });
+
   test("default season follows the month, set before paint", async ({ page }) => {
     await page.route(/\/_next\/static\/chunks\/.*\.js$/, (route) => route.abort());
     await page.goto("/", { waitUntil: "domcontentloaded" });

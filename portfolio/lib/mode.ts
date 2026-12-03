@@ -3,7 +3,8 @@
 
 export const MODES = ["ink", "sakura"] as const;
 export type Mode = (typeof MODES)[number];
-export const DEFAULT_MODE: Mode = "ink";
+/** Sakura is the default; Ink is one click (or m) away. */
+export const DEFAULT_MODE: Mode = "sakura";
 
 export const MODE_COOKIE = "mode";
 export const MODE_QUERY = "mode";
@@ -27,7 +28,7 @@ export function isModeAlias(value: string | null | undefined): boolean {
   return !!value && value in MODE_ALIASES;
 }
 
-/** ?mode= wins (shareable), then the cookie, then Ink. */
+/** ?mode= wins (shareable), then the cookie, then the default (Sakura). */
 export function resolveMode(query: string | null | undefined, cookie: string | null | undefined): Mode {
   return parseMode(query) ?? parseMode(cookie) ?? DEFAULT_MODE;
 }

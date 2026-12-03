@@ -14,7 +14,8 @@ import LiveFromOne from "@/components/LiveFromOne";
 import Ask from "@/components/Ask";
 import QuoteBlock from "@/components/sections/QuoteBlock";
 import Contact from "@/components/Contact";
-import { getExperience, getNow, getProfile, getProjects, getStats, isAskAvailable } from "@/lib/data";
+import Certifications from "@/components/sections/Certifications";
+import { getCertifications, getExperience, getNow, getProfile, getProjects, getStats, isAskAvailable } from "@/lib/data";
 
 // Now, availability, GitHub and ONE stats are live; refresh every 5 minutes.
 export const revalidate = 300;
@@ -25,7 +26,10 @@ export const metadata: Metadata = {
 
 // Landing shows only shipped, deployed work: projects with a live link, first 4 by order.
 const PROJECTS_ON_HOME = 4;
-const EXPERIENCE_ON_HOME = 4;
+// The landing page is a short preview of each section; the full lists live on their pages.
+const EXPERIENCE_ON_HOME = 3;
+const CERTIFICATIONS_ON_HOME = 3;
+const COMMITS_ON_HOME = 3;
 
 export default async function Home() {
   const profile = getProfile();
@@ -34,6 +38,7 @@ export default async function Home() {
   const deployed = projects.filter((p) => p.live).slice(0, PROJECTS_ON_HOME);
   const building = resolveBuilding(profile.nowBuilding, projects);
   const experience = getExperience().slice(0, EXPERIENCE_ON_HOME);
+  const certifications = getCertifications();
 
   // Section numbers follow what is actually shown.
   let n = 0;
@@ -64,7 +69,10 @@ export default async function Home() {
       />
 
       <Section id="projects" label="projects" index={next()} action={<PillLink href="/projects">All {projects.length} projects</PillLink>}>
-        <Variant ink={<ProjectRows projects={deployed} thumbnails={false} />} sakura={<ProjectBento projects={deployed} thumbnails={false} />} />
+        <Variant
+          ink={<ProjectRows projects={deployed} thumbnails={false} compact />}
+          sakura={<ProjectBento projects={deployed} thumbnails={false} compact />}
+        />
       </Section>
 
       <Section id="work" label="work" index={next()} action={<PillLink href="/work">All work</PillLink>}>
@@ -76,7 +84,13 @@ export default async function Home() {
           <Suspense fallback={<ContributionSkeleton />}>
             <ContributionGrid />
           </Suspense>
-          <RecentlyShipped />
+          <RecentlyShipped limit={COMMITS_ON_HOME} />
+        </Section>
+      )}
+
+      {certifications.length > 0 && (
+        <Section id="certifications" label="certifications" index={next()} action={<PillLink href="/work#certifications">All certifications</PillLink>}>
+          <Certifications items={certifications.slice(0, CERTIFICATIONS_ON_HOME)} />
         </Section>
       )}
 

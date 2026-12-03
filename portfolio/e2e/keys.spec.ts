@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("keyboard", () => {
-  test.beforeEach(async ({ page }) => {
+  // These start from Ink (Sakura is the default) so m / the switch move to Sakura.
+  test.beforeEach(async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "mode", value: "ink", url: baseURL! }]);
     await page.goto("/");
     await page.waitForLoadState("networkidle");
   });

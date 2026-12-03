@@ -1527,3 +1527,42 @@ a.now-building-name:focus-visible {
 .prows-plain .prow {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Certifications (landing page): compact rows. */
+.certs {
+  border-top: 1px solid var(--c-subtle);
+}
+.cert {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--c-subtle);
+}
+.cert-main {
+  min-width: 0;
+}
+.cert-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.cert-meta {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.cert-verify {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--c-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--c-subtle);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.cert-verify:hover {
+  text-decoration-color: var(--c-accent);
+}

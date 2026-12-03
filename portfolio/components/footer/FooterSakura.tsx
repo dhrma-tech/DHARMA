@@ -13,24 +13,16 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-/** Sakura: curved-notch footer with a koi pond strip, link columns, a hanko and a key legend. */
+/** Sakura: curved-notch footer with a koi pond strip and link columns. */
 export default function FooterSakura({ updated, items }: { updated: string | null; items: NavItem[] }) {
   const p = getProfile();
   return (
     <footer className="footer-sk">
-      <div className="sk-pond" data-art-slot="pond" aria-hidden="true" />
+      <div className="sk-pond" data-art-slot="pond" />
       <div className="footer-sk-inner">
         <div className="footer-sk-brand">
-          <p className="sk-display footer-sk-name">
-            {p.name}
-            <span className="hanko" aria-hidden="true">
-              桜
-            </span>
-          </p>
+          <p className="sk-display footer-sk-name">{p.name}</p>
           <p className="footer-sk-role">{p.role}</p>
-          <p className="sk-label footer-sk-keys" aria-hidden="true">
-            <kbd className="kbd">⌘K</kbd> search <kbd className="kbd">m</kbd> mode <kbd className="kbd">d</kbd> theme
-          </p>
         </div>
         <nav aria-label="Footer" className="footer-sk-cols">
           <div>

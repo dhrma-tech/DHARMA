@@ -11,11 +11,14 @@ export default function ProjectBento({
   projects,
   headingLevel = 3,
   thumbnails = true,
+  compact = false,
 }: {
   projects: Project[];
   headingLevel?: 2 | 3;
   /** false = text-only cards (the landing page). */
   thumbnails?: boolean;
+  /** Shorter cards (landing page): no stack line. */
+  compact?: boolean;
 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
@@ -37,11 +40,13 @@ export default function ProjectBento({
               </Link>
             </H>
             <p className="pcard-summary">{p.summary}</p>
-            <ul className="pcard-stack" aria-label="Stack">
-              {p.stack.slice(0, 3).map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+            {!compact && (
+              <ul className="pcard-stack" aria-label="Stack">
+                {p.stack.slice(0, 3).map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            )}
             <ProjectLinks project={p} className="pcard-links" />
           </div>
         </li>

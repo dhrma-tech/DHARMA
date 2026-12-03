@@ -1,8 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("display mode", () => {
-  test("defaults to Ink and never loads Sakura art", async ({ page }) => {
+  test("defaults to Sakura", async ({ page }) => {
     await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "sakura");
+    await expect(page.locator("html")).toHaveAttribute("data-art", "on", { timeout: 6000 });
+  });
+
+  test("Ink never loads Sakura art", async ({ page }) => {
+    await page.goto("/?mode=ink");
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(2000); // past the art idle start
     await expect(page.locator("html")).toHaveAttribute("data-mode", "ink");
@@ -41,7 +47,7 @@ test.describe("display mode", () => {
 
   test("invalid ?mode= is ignored", async ({ page }) => {
     await page.goto("/?mode=neon");
-    await expect(page.locator("html")).toHaveAttribute("data-mode", "ink");
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "sakura");
   });
 
   test("prefixed URLs redirect to the clean URL", async ({ page }) => {
@@ -87,8 +93,9 @@ test.describe("no flash on first paint", () => {
   }
 
   test("head script corrects a stale cached mode before paint", async ({ page }) => {
-    // Server says ink (no cookie), URL asks for sakura: the script must flip the attribute.
-    await page.goto("/?mode=sakura", { waitUntil: "domcontentloaded" });
-    await expect(page.locator("html")).toHaveAttribute("data-mode", "sakura");
+    // URL asks for ink; the attribute must be ink before any JS runs.
+    await page.route(/\/_next\/static\/chunks\/.*\.js$/, (route) => route.abort());
+    await page.goto("/?mode=ink", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "ink");
   });
 });

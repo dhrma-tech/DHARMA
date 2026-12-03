@@ -2,8 +2,9 @@ import { getStats } from "@/lib/data";
 import { relativeTime } from "@/lib/time";
 
 /** Latest meaningful commits (chore/format/Prettier noise filtered in the data layer). */
-export default async function RecentlyShipped() {
-  const { shipped } = await getStats();
+export default async function RecentlyShipped({ limit }: { limit?: number }) {
+  const { shipped: all } = await getStats();
+  const shipped = limit ? all.slice(0, limit) : all;
   if (shipped.length === 0) return null;
   return (
     <div className="shipped">

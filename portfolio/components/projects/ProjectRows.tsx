@@ -8,11 +8,14 @@ export default function ProjectRows({
   projects,
   headingLevel = 3,
   thumbnails = true,
+  compact = false,
 }: {
   projects: Project[];
   headingLevel?: 2 | 3;
   /** false = text-only rows (the landing page). */
   thumbnails?: boolean;
+  /** Shorter rows (landing page): one-line summary, status only. */
+  compact?: boolean;
 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
@@ -34,11 +37,15 @@ export default function ProjectRows({
                 {p.year}
               </time>
             </H>
-            <p className="prow-summary">{p.description}</p>
+            <p className="prow-summary">{compact ? p.summary : p.description}</p>
             <p className="prow-meta">
               <span className={`status status-${p.status.replace(/\s+/g, "-").toLowerCase()}`}>{p.status}</span>
-              <span aria-hidden="true"> · </span>
-              {p.stack.join(" · ")}
+              {!compact && (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  {p.stack.join(" · ")}
+                </>
+              )}
             </p>
             <ProjectLinks project={p} />
           </div>

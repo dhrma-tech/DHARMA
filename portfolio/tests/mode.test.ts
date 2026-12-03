@@ -19,7 +19,7 @@ describe("mode parsing", () => {
     expect(resolveMode("sakura", "ink")).toBe("sakura");
     expect(resolveMode(null, "sakura")).toBe("sakura");
     expect(resolveMode("bogus", "sakura")).toBe("sakura");
-    expect(resolveMode(null, undefined)).toBe("ink");
+    expect(resolveMode(null, undefined)).toBe("sakura");
   });
 
   it("theme: stored wins; otherwise Ink follows the OS and Sakura is dark", () => {
@@ -43,9 +43,13 @@ const req = (path: string, cookie?: string) =>
 const rewriteOf = (res: Response) => res.headers.get("x-middleware-rewrite");
 
 describe("proxy", () => {
-  it("rewrites to Ink by default", () => {
-    expect(rewriteOf(proxy(req("/projects")))).toBe("https://example.test/ink/projects");
-    expect(rewriteOf(proxy(req("/")))).toBe("https://example.test/ink");
+  it("rewrites to Sakura by default", () => {
+    expect(rewriteOf(proxy(req("/projects")))).toBe("https://example.test/sakura/projects");
+    expect(rewriteOf(proxy(req("/")))).toBe("https://example.test/sakura");
+  });
+
+  it("a stored Ink choice still wins over the default", () => {
+    expect(rewriteOf(proxy(req("/work", "mode=ink")))).toBe("https://example.test/ink/work");
   });
 
   it("uses the cookie", () => {

@@ -7,7 +7,6 @@ import Particles from "./Particles";
 import Tree from "./Tree";
 import Tanuki from "./Tanuki";
 import Koi from "./Koi";
-import Hints from "./Hints";
 import { CORNER_BRANCH, TREE } from "./tree-data";
 import { useSlot } from "./useArt";
 
@@ -58,7 +57,6 @@ export default function SakuraArt() {
         )}
       {stage >= 2 && corner && createPortal(<Tree data={CORNER_BRANCH} className="sk-tree-corner" />, corner)}
       {stage >= 4 && pond && createPortal(<Koi />, pond)}
-      {stage >= 6 && typeof document !== "undefined" && createPortal(<Hints />, document.body)}
     </>
   );
 }

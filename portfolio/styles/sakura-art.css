@@ -54,21 +54,6 @@
   line-height: 1;
   color: var(--c-fg);
 }
-.sk-404-kanji {
-  position: absolute;
-  top: -0.1em;
-  right: -0.55em;
-  display: grid;
-  place-items: center;
-  width: 0.36em;
-  height: 0.36em;
-  border-radius: 6px;
-  background: var(--c-accent);
-  color: #fff7f0;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  font-size: 0.2em;
-  transform: rotate(-6deg);
-}
 .sk-404-branch {
   position: absolute;
   top: 0;
@@ -104,8 +89,8 @@
   --tk-mask: #3a2b23;
   --tk-eye: #f6f1e7;
   --tk-nose: #17110f;
-  --pond-top: rgba(28, 46, 64, 0.0);
-  --pond-bot: rgba(46, 76, 102, 0.55);
+  --pond-top: rgba(18, 40, 58, 0.55);
+  --pond-bot: rgba(10, 26, 40, 0.95);
   --ripple: rgba(226, 238, 255, 0.45);
 }
 :root[data-mode="sakura"].light {
@@ -126,8 +111,8 @@
   --sk-mist: rgba(255, 255, 255, 0.55);
   --sk-star: transparent;
   --snow: #ffffff;
-  --pond-top: rgba(160, 196, 222, 0);
-  --pond-bot: rgba(150, 190, 220, 0.45);
+  --pond-top: rgba(170, 206, 228, 0.6);
+  --pond-bot: rgba(120, 168, 200, 0.75);
   --ripple: rgba(70, 110, 150, 0.45);
 }
 /* Seasons: one drawing, four palettes. --bl-0..2 flowers/leaves, --bl-3 canopy wash,
@@ -504,83 +489,55 @@
 /* ---------- Koi pond (footer) ---------- */
 .sk-pond {
   position: relative;
-  height: 84px;
-  margin: -8px -24px 20px;
+  height: 150px;
+  margin: -8px -24px 24px;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--pond-top), var(--pond-bot));
-  border-bottom: 1px dashed color-mix(in srgb, var(--footer-foreground) 14%, transparent);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  /* Deep water: lighter at the surface edge, darker towards the floor. */
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--pond-hi) 0%, transparent 60%),
+    linear-gradient(180deg, var(--pond-top), var(--pond-bot));
+  border-bottom: 1px solid color-mix(in srgb, var(--footer-foreground) 12%, transparent);
+}
+:root[data-mode="sakura"] {
+  --pond-hi: rgba(80, 130, 170, 0.22);
+}
+:root[data-mode="sakura"].light {
+  --pond-hi: rgba(255, 255, 255, 0.5);
 }
 .sk-koi {
   display: block;
   width: 100%;
   height: 100%;
-  cursor: crosshair;
+  cursor: pointer;
+  touch-action: manipulation;
 }
-
-/* Hanko (seal) in the footer: decorative only. */
-.hanko {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  margin-left: 10px;
-  vertical-align: middle;
-  border-radius: 4px;
-  background: var(--c-accent);
-  color: #fff7f0;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  font-size: 15px;
-  line-height: 1;
-  transform: rotate(-4deg);
-}
-
-/* ---------- First-visit brush hints ---------- */
-.sk-hints {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  pointer-events: none;
-}
-.sk-hint {
+.sk-pond-sound {
   position: absolute;
-  display: flex;
-  align-items: flex-start;
-  gap: 2px;
-  color: var(--c-fg);
-  animation: sk-hint-in var(--dur-5) var(--ease-out-soft) both;
+  right: 12px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--footer-foreground) 22%, transparent);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--footer) 70%, transparent);
+  backdrop-filter: blur(4px);
+  font: 500 11px/1 var(--face-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--footer-foreground);
+  cursor: pointer;
 }
-.sk-hint-mode {
-  flex-direction: row;
+.sk-pond-sound[aria-pressed="true"] {
+  border-color: var(--c-accent);
 }
-.sk-hint-arrow {
-  width: 72px;
-  height: 48px;
-  flex-shrink: 0;
-}
-.sk-brush {
-  fill: none;
-  stroke: var(--c-accent);
-  stroke-width: 2.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 140;
-  stroke-dashoffset: 140;
-  animation: sk-draw 900ms var(--ease-out-soft) 200ms forwards;
-}
-.sk-brush.dry {
-  stroke-width: 1;
-  opacity: 0.5;
-}
-.sk-brush.head {
-  animation-delay: 900ms;
-}
-.sk-hint-text {
-  margin-top: 30px;
-  font-family: var(--font-serif), var(--face-display), serif;
-  font-style: italic;
-  font-size: 18px;
-  white-space: nowrap;
-  color: var(--c-fg);
+@media (max-width: 639px) {
+  .sk-pond {
+    height: 112px;
+  }
 }
 
 /* ---------- Staggered entrance (below the fold, first view) ---------- */
@@ -708,21 +665,6 @@
     transform: rotate(-12deg) translateY(-4px);
   }
 }
-@keyframes sk-hint-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes sk-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 
 /* ---------- Reduced motion: static art, no particles, no parallax ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -737,14 +679,9 @@
   .sk-mist span,
   .tk-lids,
   .tk-ear-l,
-  .tk-paw,
-  .sk-hint,
-  .sk-brush {
+  .tk-paw {
     animation: none !important;
     transition: none !important;
-  }
-  .sk-brush {
-    stroke-dashoffset: 0;
   }
   .js [data-reveal] {
     opacity: 1 !important;
