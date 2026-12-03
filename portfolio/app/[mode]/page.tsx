@@ -64,7 +64,7 @@ export default async function Home() {
       />
 
       <Section id="projects" label="projects" index={next()} action={<PillLink href="/projects">All {projects.length} projects</PillLink>}>
-        <Variant ink={<ProjectRows projects={featured} />} pixel={<ProjectBento projects={featured} />} />
+        <Variant ink={<ProjectRows projects={featured} />} pixel={<ProjectBento projects={featured} home />} />
       </Section>
 
       <Section id="work" label="work" index={next()} action={<PillLink href="/work">All work</PillLink>}>

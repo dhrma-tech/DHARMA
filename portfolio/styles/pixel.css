@@ -861,3 +861,64 @@
     grid-column: span 4;
   }
 }
+
+/* Home bento with six featured projects: no half-empty rows at any width.
+   ≥1280: lead (2 rows) + two wide cards beside it, then three equal cards.
+   768–1279: lead full width, two halves, then three equal cards. */
+@media (min-width: 768px) {
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(1) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    flex-direction: row;
+  }
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(1) .cover {
+    flex: 0 0 50%;
+    border-bottom: 0;
+    border-right: 1px dashed var(--c-subtle);
+  }
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(2),
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(3) {
+    grid-column: span 6;
+  }
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(n + 4) {
+    grid-column: span 4;
+    flex-direction: column;
+  }
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(n + 4) .cover {
+    flex: none;
+    border-right: 0;
+    border-bottom: 1px dashed var(--c-subtle);
+  }
+}
+@media (min-width: 1280px) {
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(1) {
+    grid-column: span 6;
+    grid-row: span 2;
+    flex-direction: column;
+  }
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(1) .cover {
+    flex: none;
+    border-right: 0;
+    border-bottom: 1px dashed var(--c-subtle);
+  }
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(2),
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(3) {
+    flex-direction: row;
+  }
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(2) .cover,
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(3) .cover {
+    flex: 0 0 50%;
+    aspect-ratio: auto;
+    min-height: 100%;
+    border-bottom: 0;
+    border-right: 1px dashed var(--c-subtle);
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Wide cards beside the lead crop their cover from the top-left, not the centre. */
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(2) .cover-img,
+  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(3) .cover-img {
+    object-position: left top;
+  }
+}

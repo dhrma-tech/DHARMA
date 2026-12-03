@@ -30,7 +30,7 @@ function TitleCard({ project }: { project: Project }) {
   const cells = Array.from({ length: 24 }, (_, i) => ({ x: 24 + i * 12, h: 4 + Math.round(rnd() * 5) * 4, on: rnd() > 0.55 }));
   return (
     <span className="cover cover-card" aria-hidden="true">
-      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" className="cover-svg">
+      <svg viewBox="0 0 320 200" preserveAspectRatio="xMinYMid slice" className="cover-svg">
         <rect width="320" height="200" className="cc-bg" />
         <rect x="16" y="16" width="288" height="168" className="cc-frame" />
         {cells.map((c, i) => (

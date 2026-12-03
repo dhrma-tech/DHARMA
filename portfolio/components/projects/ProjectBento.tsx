@@ -4,10 +4,19 @@ import ProjectCover from "./ProjectCover";
 import ProjectLinks from "./ProjectLinks";
 
 /** Pixel: bento cards with dashed frames; the first card is the big one. */
-export default function ProjectBento({ projects, headingLevel = 3 }: { projects: Project[]; headingLevel?: 2 | 3 }) {
+export default function ProjectBento({
+  projects,
+  headingLevel = 3,
+  home = false,
+}: {
+  projects: Project[];
+  headingLevel?: 2 | 3;
+  /** Home layout: with six cards, lead + two wide cards, then a row of three. */
+  home?: boolean;
+}) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ul className="bento">
+    <ul className={`bento${home ? " bento-home" : ""}`}>
       {projects.map((p, i) => (
         <li key={p.slug} className={`pcard ${i === 0 ? "pcard-lead" : ""}`} data-category={p.category}>
           <ProjectCover project={p} sizes={i === 0 ? "(min-width: 1280px) 700px, 100vw" : "(min-width: 1280px) 340px, 100vw"} priority={i === 0} />
