@@ -40,3 +40,6 @@ next-env.d.ts
 /playwright-report/
 /playwright/.cache/
 /docs/screenshots/v3/all/
+
+# design captures of other sites: reference only, never committed
+/docs/sakura-ref/

@@ -1,0 +1,132 @@
+# 04 · Sakura vs heyalok.com: measured gap analysis and plan
+
+Mode **Pixel** is renamed **Sakura** and rebuilt with a Japanese art direction. Ink is unchanged.
+This file is the plan, the decision log and the status board. Rows are marked **done** with the commit that closed them.
+
+## How this was measured
+- **Tool:** `scripts/capture-ref.mjs` (Playwright, Chromium). Raw output is in `docs/sakura-ref/`, which is gitignored: it is reference only, never shipped, and none of heyalok's code, images or text enters the repo.
+- **Sites:** heyalok.com Home plus every internal page it links to (`/blog`, `/works`, `/projects`, `/extras`, `/extras/zed`, `/game`, `/books`, `/tools`, `/about`, a 404), and ours (local `next start`, `mode=sakura`, all routes).
+- **Matrix:** viewports 1440 / 1024 / 390, themes dark and light, full-page screenshots.
+- **Home at 1440:** `getComputedStyle` per element type, every `@keyframes` from the CSSOM, `document.getAnimations()` at load, after 3 s, while scrolling and on hover, the hover state deltas of 25 interactive elements, the focus ring, the ⌘K dialog, and the header after scrolling. One video per site covers first load, slow scroll, hovers, the theme toggle and ⌘K.
+- **Our baseline:** the Phase 0 build (rename + fonts, before the Sakura art).
+
+Values are as computed by Chromium. heyalok reports colours in `lab()` / `oklab()`; the hex values in parentheses are close equivalents.
+
+## Decision log
+| # | Decision | Why |
+|---|---|---|
+| D1 | Rename Pixel → **Sakura**. `?mode=pixel` 308-redirects to `?mode=sakura`, a `pixel` cookie is served as Sakura and upgraded, and `/pixel/*` redirects to the clean URL. | Old shared links and returning visitors keep working. |
+| D2 | **Fonts: Shippori Mincho B1 (Latin) + Inter + Geist Mono.** I rendered Home in 3 pairings at 1440 and 390 (`docs/sakura/font-pairings-*.png`): (a) Instrument Serif + Geist, (b) Fraunces + Geist, (c) Shippori Mincho B1 + Inter. | (c) is the most legible at section-title sizes (22–36px): (a) is condensed and thin at those sizes. Its mincho stroke contrast reads as Japanese typesetting, which (b) does not. Inter is already Ink's body font, so Sakura adds only one display file. All three are SIL OFL 1.1, self-hosted by next/font. |
+| D3 | Display and body fonts are preloaded. next/font preloads per route, and both modes share one route, so Ink also preloads the one Shippori file. | There is no per-mode preload in next/font, and the cost is small. Ink Lighthouse is unchanged (see Verification). |
+| D4 | Accent is vermilion (shu-iro), not `#FF4F00`: `#EE5A3F` in dark (5.27:1 on cards, 6.2:1 on black). In light, `#E8452C` is used for fills and focus rings and `#B9321F` for text (5.32:1). | The brief's `#E8452C` is only 3.54:1 on lavender, so it fails AA for text. The orange-text rule from the previous plan still applies. |
+| D5 | The contribution grid uses a **pink** 5-step scale: dark `#1f1f1f #4a1d32 #80294f #c43f74 #f7a8c4`, light `#e9e4ea #f6c3d6 #ec8db1 #d4507f #9e2350`. | Contrast against the background rises monotonically (dark 1.27→11.35, light 1.12→6.70), so each step is readable in both themes. Green was not needed. |
+| D6 | **All Sakura art is one lazy client chunk.** It is mounted only in Sakura, after first paint (`requestIdleCallback`, 1.5 s timeout), and portals into server-rendered `[data-art-slot]` boxes that reserve the space. | Zero art bytes in Ink, no CLS, no LCP cost. |
+| D7 | **Every looping element is an HTML wrapper animated with CSS transform/opacity**: tree boughs, banner layers, mist, foliage. Particles and koi use a canvas with one requestAnimationFrame loop each, which runs only while on screen. | Transform animations on SVG elements force an SVG layout every frame; in v3 that cost about 1 s of TBT. Compositor-only loops avoid it. |
+| D8 | The tree is generated at **build time** (`scripts/gen-sakura-tree.mjs`, seeded) into `tree-data.ts`: trunk + 5 swaying boughs, 616 blossoms, winter snow caps and plum marks, 13.7 KB gzipped. | The rules ask for build-time generation; nothing is computed per visit. |
+| D9 | **Seasons** follow the month (Mar–May spring, Jun–Aug summer, Sep–Nov autumn, Dec–Feb winter). ⌘K has *Season: auto/spring/summer/autumn/winter*, stored in localStorage and applied as `<html data-season>` by the head script before paint. One drawing and one particle system; only the palettes and particle shapes change. | |
+| D10 | **Mascot: a tanuki**, not a cat. It is a real `<button>` (keyboard wave), hidden below 1280px, where the tree becomes a corner branch. | The brief asks for an original mascot that doesn't crowd phones. |
+| D11 | Kanji appear only as decoration: section seals 一 二 三 …, the footer hanko 桜, and the 404 seal 迷. All are `aria-hidden`. | |
+| D12 | **Not reproduced:** route index with game/books/tools, view counter, "Rebuild" button, blurred employer names, empty widgets, Dark Reader lock. | These are flaws fixed in WEB-PRESENCE-PLAN §1; reintroducing them is not allowed. |
+| D13 | The 404 route re-renders `<html>` on the client and dropped the theme class and season (a v3 bug, both modes). The provider now restores them on mount. | Found during this capture. |
+
+## Gap table
+Severity: **M** = major, **m** = minor. Decision: *match* / *adapt* / *beat it* / *keep ours*.
+
+### Tokens and colour
+| ID | Page / section | heyalok (measured) | Ours, before (measured) | Sev | Decision | Files | Status |
+|---|---|---|---|---|---|---|---|
+| T1 | Global bg, dark | `lab(0 0 0)` (#000) | `#000` | m | match | sakura-tokens.css | already equal |
+| T2 | Global bg, light | `lab(95.5 4.2 -3.85)` (≈#f8f0fa lavender) | `#f8f0fa` | m | match | sakura-tokens.css | already equal |
+| T3 | Text / muted | fg `lab(98.3)` (#fafafa), muted `lab(66.1)` (#a1a1a1) | `#fafafa` / `#a1a1a1` (6.94:1 on cards) | m | match | – | already equal |
+| T4 | Borders | `rgba(255,255,255,.10)`, dashed `.07` | `#ffffff1a`, dashed | m | match | – | already equal |
+| T5 | Accent | none (UI is greys; green only in contributions and the neo switch) | `#FF4F00` | M | **beat it**: one vermilion accent, AA-tuned per theme (D4) | sakura.css | done (PH1) |
+| T6 | Contribution colours | 5 greens | 5 greens (ONE tokens) | m | **adapt**: blossom pinks, verified (D5) | sakura.css | done (PH1) |
+| T7 | Text selection | none (browser default) | accent at 28% | m | keep ours | globals.css | – |
+| T8 | Focus ring | `1px auto` grey at 50% (oklab .556 / .5) | `2px solid` accent, offset 2px | M | **beat it** (visible, AA) | globals.css | already ours |
+| T9 | Scrollbar | default | default | m | keep (no custom scrollbars) | – | – |
+| T10 | Palette per season | none (static) | none | M | **beat it**: 4 season palettes from one token set (D9) | sakura-art.css | done (PH2) |
+
+### Typography
+| ID | Page / section | heyalok | Ours, before | Sev | Decision | Files | Status |
+|---|---|---|---|---|---|---|---|
+| F1 | Body text | Geist Pixel Square 16/24, weight 500, used for all body copy | Inter 16/27.2 | M | **beat it**: readable sans for body (flaw 8) | – | already ours |
+| F2 | Name (h1) | Pixelify Sans 30/30, uppercase "ALOK MISHRA" | Pixelify 72px (v3) → Shippori Mincho B1 68px, 500 | M | **beat it**: elegant display serif, larger, sentence case | layout.tsx, sakura.css | done (PH0) |
+| F3 | Section titles (h2) | Geist Pixel 24/32 "Experience" | 11px mono label "01 · PROJECTS" | M | **adapt**: Shippori 22–26px, title case, plus mono index and kanji seal | sakura.css, Section.tsx | done (PH1) |
+| F4 | Card titles (h3) | 18/28, 600, −0.45px | Shippori 22–36px | m | keep ours | – | – |
+| F5 | Micro labels | Geist Pixel 11px uppercase, +0.55px | Geist Mono 11px uppercase, +0.14em | m | match (spacing), keep mono | – | – |
+| F6 | Body links | 12px at 60% opacity, icon links | 14–15px named links ("Code: dhrma-tech/ONE") | M | **beat it** (flaw 9) | – | already ours |
+| F7 | Pixel fonts | Pixelify + Geist Pixel everywhere | Pixelify + Geist Pixel (v3) | M | **removed** from Sakura and the repo | layout.tsx, app/fonts | done (PH0) |
+
+### Layout
+| ID | Page / section | heyalok | Ours, before | Sev | Decision | Files | Status |
+|---|---|---|---|---|---|---|---|
+| L1 | Content width at 1440 | ~525px centred column; about 63% of the viewport is gutter filled with art | 12-col bento up to 1440, no gutters | M | **beat it** (flaw 1) | – | already ours |
+| L2 | Header | fixed, a notched tab cut into the banner, icon + label nav, ferns/flowers above | sticky floating bar, labels only | M | **adapt**: keep the bar; add original corner foliage that sways and rustles on hover (A3); no notch cutting into the art | SiteHeader.tsx, Foliage.tsx | done (PH2) |
+| L3 | Hero | anime artwork banner, square avatar overlapping it, pixel name, icon socials, view counter | pixel workshop banner, pixel avatar, intro + status tiles | M | **beat it**: original night/dawn banner, round portrait with vermilion ring, tree in its own grid area at ≥1280 | HeroSakura.tsx, sakura.css | done (PH1/PH2) |
+| L4 | Side art placement | tree and cat in the right gutter (needs the narrow column) | none | M | **beat it**: the tree grows in a 3-col hero area beside the tiles, full width kept; a corner branch below 1280 | HeroSakura.tsx, sakura-art.css | done (PH2) |
+| L5 | Phone (390) | single column; header foliage kept; Projects section blank | single column | m | **beat it**: corner branch, particles cut to 15, no tanuki | sakura-art.css | done (PH2) |
+| L6 | 1024 | narrow column, art clipped | bento 6-col; tree hidden | m | adapt: corner branch on the banner | sakura-art.css | done (PH2) |
+
+### Sections
+| ID | Page / section | heyalok | Ours, before | Sev | Decision | Files | Status |
+|---|---|---|---|---|---|---|---|
+| S1 | Experience | 2 roles, employer names **blurred**, dates | 4 named roles, index rows, link to /work | M | keep ours / beat it (flaw 4) | – | already ours |
+| S2 | GitHub | grid, month labels, **Mon/Wed/Fri labels**, legend, total, WakaTime chip | grid, months, legend, total, recently shipped | m | **match**: weekday labels added (Sakura only, Ink unchanged) | ContributionGrid.tsx, sakura-art.css | done (PH4) |
+| S3 | Projects (Home) | section **renders empty** at every viewport we captured | bento with screenshots and named links | M | beat it (flaw 2/5) | – | already ours |
+| S4 | Extras | one guide ("Set up my Zed config") | none | m | keep ours (no placeholder section; Writing shows once posts exist) | – | – |
+| S5 | Route index | "More to explore": 7 rows incl. game/books/tools + preview panel | header nav + ⌘K | m | keep ours (D12, flaw 7) | – | – |
+| S6 | Quote | centred 28px in a dashed frame, attribution between hairlines | centred, words fade in | m | match; display serif now | sakura.css | done (PH1) |
+| S7 | Footer | notched top edge, 4 icon columns, © line | notched, 3 columns, key legend | M | **beat it**: koi pond strip (click ripples) + hanko seal + notch kept | FooterSakura.tsx, Koi.tsx | done (PH2) |
+| S8 | View counter | "3,652 👁" in the hero | none | m | keep ours (gimmick) | – | – |
+| S9 | "Rebuild" button | top-left gutter | none | m | keep ours (dead affordance) | – | – |
+
+### Art
+| ID | Page / section | heyalok | Ours, before | Sev | Decision | Files | Status |
+|---|---|---|---|---|---|---|---|
+| A1 | Side tree | static bitmap red tree (image) in the gutter | none | M | **beat it**: generated SVG sakura (seeded, build time), 5 boughs swaying 6–10 s on the compositor, layered pinks + canopy wash, sumi-ink trunk, 4 seasons | gen-sakura-tree.mjs, Tree.tsx | done (PH2) |
+| A2 | Mascot | static cat image under the tree | none | M | **beat it**: tanuki with blink, ear twitch (8 s), eyes follow the cursor, wave on click/keyboard | Tanuki.tsx | done (PH2) |
+| A3 | Header framing | fern and flower images at the header top | none | M | **beat it**: original maple + bamboo + blossoms, idle sway, rustle on hover, season colours | Foliage.tsx | done (PH2) |
+| A4 | Particles | 20 CSS particles (`banner-fall` + `banner-sway` = 40 animations) in the banner, always running, never paused off-screen | none (v3 stars) | M | **beat it**: one canvas, ≤40 desktop / 15 phone, gusts every 15–25 s, paused when hidden or off-screen, none under reduced motion, season shapes (petals, fireflies, momiji, snow) | Particles.tsx | done (PH2) |
+| A5 | Annotations | hand-drawn arrows always visible ("Click here to switch the theme or press d", "Watch this") | none | m | **beat it**: brush-stroke arrows for ⌘K and `m`, first visit only, auto-dismiss | Hints.tsx | done (PH2) |
+| A6 | Banner | static artwork image (dark/light variants) | pixel workshop SVG | M | **beat it**: SVG night (moon + halo, stars) / dawn (sun), layered Fuji, torii, flickering stone lanterns, drifting mist, 3-layer parallax, season tints | Banner.tsx | done (PH2) |
+| A7 | 404 | themed page: pixel "404", fern illustrations | plain text page | M | **adapt**: Sakura 404 with display numerals, 迷 seal, falling particles, corner branch; Ink 404 unchanged | not-found.tsx, sakura-art.css | done (PH4) |
+| A8 | Left gutter branch | green leaves in the left gutter | none (no gutters) | m | keep ours (no gutters) | – | – |
+
+### Motion
+| ID | Page / section | heyalok | Ours, before | Sev | Decision | Files | Status |
+|---|---|---|---|---|---|---|---|
+| M1 | Keyframe vocabulary | 41 keyframes (`banner-fall`, `contribution-cell-settle`, `route-index-march`, `scene-*`, `project-art-*`, sonner …) | ONE ports (`one-*`) | m | match names where shared; add `sk-*` for the art | motion.css, sakura-art.css | done (PH3) |
+| M2 | Animations at load / after 3 s | 40 running / 40 running, continuously | 22 / 1 | M | **beat it**: loops run only in view, after first paint | – | done (PH2) |
+| M3 | Contribution settle | `contribution-cell-settle` | `one-settle` +2 ms per cell | m | match | – | already ours |
+| M4 | Entrance | `iso-scene-in` on in-view | settle/quote only | m | **match**: fade + rise 8px, stagger 40 ms, below the fold only (no LCP cost) | SakuraLayer.tsx, sakura-art.css | done (PH3) |
+| M5 | Tokens | ad hoc per component | ONE tokens | m | **beat it**: one motion file with named durations and eases (calm, no bounce) | motion.css | done (PH3) |
+| M6 | Reduced motion | not observed in the captured CSSOM | loops off | M | **beat it**: static art, no particles, no parallax, no entrance | sakura-art.css, Particles.tsx | done (PH2/PH3) |
+| M7 | Paused-loop bug | n/a | fixed in v3 (ONE's order un-paused loops) | M | keep fixed; rule documented in motion.css | motion.css | done (PH3) |
+| M8 | Theme toggle | `d` key, class flip, no transition | `d` + View Transition crossfade | m | keep ours | – | already ours |
+| M9 | Hover | nav none; ⌘K bg tint; links colour; "Run" colour + border | nav colour, borders, underline, card lift | m | match; foliage rustle added | sakura-art.css | done (PH2) |
+
+### Micro details
+| ID | Page / section | heyalok | Ours, before | Sev | Decision | Files | Status |
+|---|---|---|---|---|---|---|---|
+| U1 | ⌘K | blurred backdrop, "Search every blog post…", posts only | pages, projects, actions | M | **beat it**: + Season commands in Sakura | lib/palette.ts, CommandPalette.tsx | done (PH2) |
+| U2 | Sticky header on scroll | fixed, same bg, no shadow | sticky bar | m | match | – | already ours |
+| U3 | Cursor | pointer on links | pointer; crosshair on the koi pond | m | match / adapt | sakura-art.css | done (PH2) |
+| U4 | Copy toast | none observed | toast | m | keep ours | – | – |
+| U5 | Skeleton | `blog-skeleton-sweep` | contribution skeleton | m | match | – | already ours |
+| U6 | Nav icons | icon + label | labels only | m | keep ours (cleaner, named) | – | – |
+| U7 | Socials | icon-only | named text chips | m | keep ours (named links) | – | – |
+| U8 | Kanji / Japanese motifs | none | none | m | **beat it**: decorative seals (D11) | Section.tsx, FooterSakura.tsx | done (PH1/PH2) |
+| U9 | Route transitions | none observed | none (View Transition on mode switch only) | m | keep | – | – |
+
+## Phases (by dependency)
+| Phase | Scope | Commit |
+|---|---|---|
+| PH0 | Rename + fonts (D1–D3) | fceff5b |
+| PH1 | Tokens, primitives, layout: palette (D4, D5), section titles + kanji seals, hero grid with the tree area, art slots, footer pond slot, pixel art removed | see git log |
+| PH2 | Art: tree, banner, particles, foliage, tanuki, koi, hints, seasons + ⌘K | see git log |
+| PH3 | Motion: tokens, entrance, idle start, reduced motion | see git log |
+| PH4 | Micro: weekday labels, Sakura 404, attribute restore (D13) | see git log |
+| PH5 | Verify: tests, axe, Lighthouse, perf trace, screenshots | see git log |
+
+## Verification
+Filled in at the end of PH5: budgets, Lighthouse, perf trace, and what each "beat it" row does better than the reference.
