@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { MODE_QUERY, THEME_KEY, modeCookie, parseMode, resolveTheme, type Mode, type Theme } from "@/lib/mode";
+import { SEASON_KEY, parseSeasonChoice, resolveSeason } from "@/lib/season";
 
 interface ModeContextValue {
   mode: Mode;
@@ -90,6 +91,22 @@ export default function ModeProvider({ initialMode, children }: { initialMode: M
 
   useEffect(() => {
     root().removeAttribute("data-mode-stale");
+    // Some routes (e.g. the 404) re-render <html> on the client and drop what the head
+    // script set before paint. Restore the theme class, the js flag and the season.
+    const r = root();
+    r.classList.add("js");
+    if (!r.classList.contains("light") && !r.classList.contains("dark")) {
+      applyTheme(resolveTheme(storedTheme(), parseMode(r.getAttribute("data-mode")) ?? "ink", systemDark()));
+    }
+    if (!r.getAttribute("data-season")) {
+      let choice: string | null = null;
+      try {
+        choice = localStorage.getItem(SEASON_KEY);
+      } catch {
+        /* storage blocked */
+      }
+      r.setAttribute("data-season", resolveSeason(parseSeasonChoice(choice)));
+    }
     // With no stored theme, Ink follows the OS live.
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {

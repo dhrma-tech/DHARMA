@@ -60,7 +60,19 @@ export default async function ContributionGrid() {
               <span key={w}>{l}</span>
             ))}
           </div>
-          <div className="cg-grid" aria-hidden="true" dangerouslySetInnerHTML={{ __html: cells }} />
+          <div className="cg-body">
+            {/* Weekday labels (Sakura; hidden in Ink so Ink stays unchanged). */}
+            <div className="cg-days" aria-hidden="true">
+              <span />
+              <span>Mon</span>
+              <span />
+              <span>Wed</span>
+              <span />
+              <span>Fri</span>
+              <span />
+            </div>
+            <div className="cg-grid" aria-hidden="true" dangerouslySetInnerHTML={{ __html: cells }} />
+          </div>
         </div>
       </div>
       <div className="cg-caption">
