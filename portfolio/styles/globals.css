@@ -1484,3 +1484,16 @@ a.now-building:hover .now-building-name {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
 }
+
+/* Case studies without a screenshot: the decorative title card is a short strip. */
+.case-cover .cover-card {
+  aspect-ratio: 3 / 1;
+}
+.case-cover .cover,
+.case-cover {
+  max-width: 960px;
+}
+[data-mode="pixel"] .case-cover {
+  width: 100%;
+  margin-inline: auto;
+}

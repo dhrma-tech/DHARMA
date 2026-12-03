@@ -31,13 +31,14 @@ Reading `cookies()` in the root layout would make every page dynamic and slow do
 
 ### 1.3 No-flash inline script (runs first in `<head>`, about 600 B)
 1. **Theme:** reads `localStorage.theme`; if unset, Ink uses the OS setting and Pixel uses dark. It sets `class="light|dark"` and `color-scheme` before the body paints.
-2. **Mode fallback:** if `?mode=` or the cookie disagrees with `data-mode`, which can only happen when a stale cached page or bfcache entry is served, it fixes the attribute and sets `data-mode-stale`. The provider sees that flag after hydration and calls `router.refresh()`, which loads the right variant components.
+2. **Mode fallback:** if `?mode=` or the cookie disagrees with `data-mode`, which can only happen when a stale cached page or bfcache entry is served, it fixes the attribute and sets `data-mode-stale`. The provider reads the mode from `<html>`, so the variant slots follow it after hydration (see the as-built note in §1.4).
 
 `next-themes` is removed. It cannot express "system means dark in Pixel", and its own script would race with ours. A small `ModeThemeProvider` (about 80 lines) replaces it and exposes `useMode()` and `useTheme()`.
 
 ### 1.4 Switching
 - **Controls:** a segmented control `Ink | Pixel` in the header (`role="radiogroup"`, arrow keys, `aria-checked`), the key `m`, and the ⌘K commands "Switch to Pixel mode" / "Switch to Ink mode". Theme uses an icon button with an `aria-label` and the key `d`. Both keys are ignored while typing in inputs, textareas or contenteditable, and when a modifier is held.
-- **Flow:** `document.startViewTransition(async () => { set cookie; set html[data-mode]; router.refresh(); await refresh-settled })`. Mode-scoped CSS applies the moment the attribute flips. The variant components (§3) arrive with the RSC refresh, and the transition waits for both, so the crossfade shows one finished frame.
+- **Flow (as built):** `document.startViewTransition(async () => { set html[data-mode]; set cookie; await next task })`. Mode-scoped CSS applies the moment the attribute flips, and the `Variant` slots (§3) re-render from the same attribute, so the crossfade shows one finished frame.
+- **Why not `router.refresh()`:** `[mode]` is the root layout's segment, so refreshing into the other mode is a root-layout change and Next does a full page load. Instead, each variant slot receives **both** variants as server-rendered props and shows the active one; only its markup is in the HTML. After a switch the client router still holds the old mode's tree, so the next click to an uncached page may do one full load. That load is correct, because the cookie is already set.
 - **Crossfade:** `::view-transition-old/new(root)` at 220 ms with `--ease-soft`.
 - **Reduced motion or no View Transitions API:** the change is applied instantly.
 - **Theme toggle:** also wrapped in a view transition, with the same reduced-motion rule.
@@ -290,6 +291,15 @@ Shared easing tokens: `--ease-soft cubic-bezier(.22,1,.36,1)`, `--ease-std`, `--
 2. The projects part of `docs/content-update.json` is applied in this PR as its own **last** commit: ONE, Cubicle, Bobby and Crabwalk added (Crabwalk's live link hidden), STEVE/ScanRoll/CopyDogg facts updated, featured order = `featuredOrder`. Experience, education and certifications wait for Prompt 2.
 3. Screenshots: all go to a gitignored folder (`docs/screenshots/v3/all/`). Only Home + one case study × 4 combinations are committed.
 4. Covers: real Playwright screenshots for every project with a live URL (copydogg, counselpro, cubicle, bobby). SVG title cards for the rest. This replaces §7.3.
+
+### As built (deviations from the plan, 2026-12-03)
+- **Theme is not React state during hydration.** The server can't know it, and the mismatch forced a re-render that cost about 1 s of TBT in Pixel. The theme icon is CSS-driven; only the lazy palette reads the theme.
+- **Banner loops** start on the first interaction (pointer, key, scroll or touch), only while in view and the tab is visible. Only the large stars twinkle. ONE's `motion.css` puts `animation-play-state: paused` before the `animation` shorthand, which un-pauses the loops; the portfolio copy fixes the order.
+- **Pixel fonts** use `font-display: optional` (no swap re-flow, so CLS 0). They are cached for the next view.
+- **Contribution cells** are one HTML string (no per-cell hydration). The hero scroll fade is a CSS scroll-driven animation, and `framer-motion` was removed.
+- **`content-visibility: auto`** applies to below-the-fold home sections and footers.
+- **Case-study bodies** are unchanged. CounselPro, Gladiator Racing and ISC still lack Problem / What I built / Result; they need your copy (no body text was invented).
+- **Lighthouse (mobile, local `next start`):** Ink 96–99, Pixel 97–99, CLS 0, A11y/BP/SEO 100. See `docs/lighthouse/`.
 
 ## 9. Tests
 - **Unit (vitest):** `parseMode` (cookie, query, invalid values), commit filter, zod schemas over all MDX, contributions parser (GraphQL and HTML fixtures), the existing `one-stats` tests unchanged, and middleware rewrite/redirect cases.

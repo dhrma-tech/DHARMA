@@ -820,3 +820,14 @@
 .footer-px-legal a:hover {
   color: var(--footer-foreground);
 }
+
+/* Long-form pages: the reading column sits centred inside the full-width frames. */
+[data-mode="pixel"] .page > .prose,
+[data-mode="pixel"] .page article > .prose,
+[data-mode="pixel"] .case-facts {
+  width: 100%;
+  margin-inline: auto;
+}
+[data-mode="pixel"] .case-facts {
+  max-width: 760px;
+}

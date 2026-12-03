@@ -44,6 +44,8 @@ for (const mode of MODES) {
       const page = await context.newPage();
       for (const [name, url] of pages) {
         await page.goto(BASE + url, { waitUntil: "networkidle" });
+        // Full-page captures must paint offscreen sections that content-visibility skips.
+        await page.addStyleTag({ content: "*{content-visibility:visible!important}" });
         // Trigger in-view entrances, then return to the top.
         await page.evaluate(async () => {
           for (let y = 0; y < document.body.scrollHeight; y += 600) {
