@@ -1,14 +1,7 @@
 // Builds the Ask Dharma knowledge base from data/ and content/. No `server-only`
 // here: scripts/index-content.ts imports this from plain Node.
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
-import { site } from "@/data/site";
-import { experience } from "@/data/experience";
-import { stack } from "@/data/stack";
-import { certifications } from "@/data/certifications";
-import { education } from "@/data/education";
-import { now } from "@/data/now";
+import { getCertifications, getEducation, getExperience, getProfile, getStack, getStaticNow } from "@/lib/data/profile";
+import { getPost, getPosts, getProject, getProjects } from "@/lib/data/static";
 
 export interface SourceDoc {
   /** Stable id, e.g. 'project:dstack'. Re-indexing replaces all chunks for a source. */
@@ -28,21 +21,21 @@ export function cleanMdx(body: string): string {
     .trim();
 }
 
-function readMdxDir(dir: string) {
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".mdx"))
-    .map((f) => ({ slug: f.replace(/\.mdx$/, ""), ...matter(fs.readFileSync(path.join(dir, f), "utf8")) }));
-}
-
+/** `root` is kept for API compatibility; content is read via lib/data relative to cwd. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function buildSourceDocs(root: string = process.cwd()): SourceDoc[] {
+  const site = getProfile();
+  const now = getStaticNow();
+  const experience = getExperience();
+  const education = getEducation();
+  const stack = getStack();
+  const certifications = getCertifications();
   const docs: SourceDoc[] = [
     {
       source: "about",
       title: "About",
       text: [
-        `${site.name} (${site.shortName}) — ${site.role}.`,
+        `${site.legalName} (${site.name}) — ${site.role}.`,
         site.bio,
         `Based in ${site.location}. Studies ${site.discipline} engineering at ${site.college} (Government College of Engineering, Ratnagiri). Focus: ${site.focus}.`,
         `Availability: ${site.availability}.`,
@@ -52,13 +45,13 @@ export function buildSourceDocs(root: string = process.cwd()): SourceDoc[] {
     {
       source: "now",
       title: "Now",
-      text: `What Dharma is doing now (updated ${now.updated}). Currently building: ${now.building}.\n\n${now.items.map((i) => `- ${i}`).join("\n")}`,
+      text: `What Dharma is doing now. Currently building: ${site.nowBuilding.map((b) => `${b.name} (${b.note})`).join(", ")}.\n\n${now.items.map((i) => `- ${i}`).join("\n")}`,
     },
     {
       source: "experience",
       title: "Experience",
       text: experience
-        .map((e) => `${e.org}\n${e.roles.map((r) => `- ${r.title} (${r.dates}): ${r.description}`).join("\n")}`)
+        .map((e) => `${e.org}\n${e.roles.map((r) => `- ${r.title} (${r.dates}): ${[r.description, ...(r.highlights ?? [])].filter(Boolean).join(" ")}`).join("\n")}`)
         .join("\n\n"),
     },
     {
@@ -78,11 +71,13 @@ export function buildSourceDocs(root: string = process.cwd()): SourceDoc[] {
     },
   ];
 
-  for (const { slug, data, content } of readMdxDir(path.join(root, "content", "projects"))) {
+  for (const { slug } of getProjects()) {
+    const { project: data, body: content } = getProject(slug)!;
     const meta = [
       `Project: ${data.title} — ${data.summary}.`,
       data.description,
-      `Dates: ${data.dates}. Status: ${data.status}. Stack: ${(data.stack ?? []).join(", ")}.`,
+      `Dates: ${data.dates}. Status: ${data.status}. Stack: ${data.stack.join(", ")}.`,
+      ...(data.facts ?? []).map((f) => `- ${f}`),
       data.repo ? `Source: ${data.repo}` : data.private ? "The repository is private." : "",
       data.live ? `Live: ${data.live}` : "",
       `Case study: ${site.siteUrl}/projects/${slug}`,
@@ -90,11 +85,12 @@ export function buildSourceDocs(root: string = process.cwd()): SourceDoc[] {
     docs.push({ source: `project:${slug}`, title: String(data.title), text: `${meta.join("\n")}\n\n${cleanMdx(content)}` });
   }
 
-  for (const { slug, data, content } of readMdxDir(path.join(root, "content", "writing"))) {
+  for (const { slug } of getPosts()) {
+    const { post: data, body: content } = getPost(slug)!;
     docs.push({
       source: `post:${slug}`,
       title: String(data.title),
-      text: `Post: ${data.title} (${data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date}) — ${data.summary}\n\n${cleanMdx(content)}`,
+      text: `Post: ${data.title} (${data.date}) — ${data.summary}\n\n${cleanMdx(content)}`,
     });
   }
 

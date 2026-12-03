@@ -1,4 +1,4 @@
-import { getAllPosts, getAllProjects } from "@/lib/content";
+import { getPosts, getProjects } from "@/lib/data";
 import { getClientIp, hashIp, isSameOrigin, jsonError } from "@/lib/http";
 import { logError } from "@/lib/log";
 import { RULES, rateLimit } from "@/lib/ratelimit";
@@ -11,11 +11,11 @@ export const dynamic = "force-dynamic";
 const ROUTE = "api/views";
 const NO_STORE = { "Cache-Control": "no-store" };
 
-type Ctx = { params: { slug: string } };
+type Ctx = { params: Promise<{ slug: string }> };
 
 /** Only real projects/posts get counters, so the table can't be spammed with junk slugs. */
 function isKnownSlug(slug: string) {
-  return getAllProjects().some((p) => p.slug === slug) || getAllPosts().some((p) => p.slug === slug);
+  return getProjects().some((p) => p.slug === slug) || getPosts().some((p) => p.slug === slug);
 }
 
 function validate(slug: string): Response | null {
@@ -36,7 +36,8 @@ async function readViews(slug: string): Promise<number | null> {
   return data?.views ?? 0;
 }
 
-export async function GET(_req: Request, { params }: Ctx) {
+export async function GET(_req: Request, props: Ctx) {
+  const params = await props.params;
   const invalid = validate(params.slug);
   if (invalid) return invalid;
   const views = await readViews(params.slug);
@@ -44,7 +45,8 @@ export async function GET(_req: Request, { params }: Ctx) {
   return Response.json({ views }, { headers: NO_STORE });
 }
 
-export async function POST(req: Request, { params }: Ctx) {
+export async function POST(req: Request, props: Ctx) {
+  const params = await props.params;
   if (!isSameOrigin(req)) return jsonError(403, "FORBIDDEN", "Cross-origin requests are not allowed.");
   const invalid = validate(params.slug);
   if (invalid) return invalid;

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio: Dharmaraj Aparadh
 
-## Getting Started
+Next.js 16 (App Router, React 19), Tailwind 3, MDX content, Supabase (views, Now, Ask), deployed on Vercel.
+Two display modes, switched like dark/light:
 
-First, run the development server:
+| | **Ink** (default) | **Sakura** |
+|---|---|---|
+| Feel | Calm, professional single column | Full-width bento, Japanese art direction (sakura, sumi-e, ukiyo-e flat colour) |
+| Palette | Paper / ink, accent `#FF4F00` | ONE tokens (`styles/sakura-tokens.css`), black / lavender, blossom pinks, vermilion accent |
+| Type | Inter Tight, Inter, Geist Mono | Shippori Mincho B1 (display), Inter (body), Geist Mono (labels) |
+
+Design and architecture: [`docs/03-two-modes.md`](docs/03-two-modes.md) (mode system) and [`docs/04-sakura-gap.md`](docs/04-sakura-gap.md) (Sakura, measured against heyalok.com).
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | What it does |
+|---|---|
+| `npm run typecheck` / `lint` / `test` | tsc, ESLint 9, vitest (unit) |
+| `npm run build` then `npm run test:e2e` | Playwright against `next start` (mode cookie, `?mode=`, no-flash paint, keys, axe in all 4 combinations) |
+| `npm run lighthouse` | Mobile Lighthouse for Home in both modes → `docs/lighthouse/` (needs a running server on :3100) |
+| `npm run screenshots` | Every page × 1440/390 × ink/sakura × light/dark → `docs/screenshots/v3/all/` (gitignored) |
+| `node scripts/capture-covers.mjs [slug…]` | Real screenshots of live projects → `public/projects/<slug>/cover.jpg` |
+| `npm run index-content` | Rebuild the Ask knowledge base |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How the modes work
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `<html data-mode="ink|sakura">` is rendered on the server. `proxy.ts` rewrites `/x` to the prerendered `/{mode}/x` from `?mode=` (shareable, stored in the `mode` cookie) or the cookie; `/ink/*` and `/sakura/*` redirect to the clean URL. The old name `pixel` (query, cookie or path) still works and is upgraded to `sakura`.
+- Theme is a class on `<html>` (`light` / `dark`) set by a tiny head script before paint (stored theme, else OS in Ink, dark in Sakura).
+- Keys: `m` mode, `d` theme, `Ctrl/⌘ K` command palette. Switching runs in a View Transition (instant under reduced motion).
+- Only three components have per-mode variants (hero, project grid, footer); everything else is one tree styled by `[data-mode]` CSS.
 
-## Learn More
+## Content
 
-To learn more about Next.js, take a look at the following resources:
+All reads go through `lib/data/` (zod-typed: `getProfile`, `getProjects`, `getExperience`, `getNow`, `getStats`, …). Sources today: `data/*.ts`, `content/projects/*.mdx`, `content/bio.mdx`, Supabase, GitHub, ONE `/api/public-stats`. ESLint blocks direct imports of `data/*` elsewhere.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Fonts (all SIL OFL 1.1, self-hosted)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Inter, Inter Tight, Instrument Serif, Shippori Mincho B1 via `next/font/google`; Geist Mono via `next/font/local` (`app/fonts/`, licence alongside).

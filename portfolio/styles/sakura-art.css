@@ -1,0 +1,668 @@
+/* =====================================================================
+   Sakura art: palettes per theme × season, art layout and motion.
+   Original art (generated tree, banner scene, tanuki, koi).
+   Every loop animates transform/opacity on HTML wrappers (compositor);
+   nothing moves under prefers-reduced-motion.
+   ===================================================================== */
+
+/* ---------- Ink: art slots take no space and show nothing ---------- */
+[data-mode="ink"] .sk-sky,
+[data-mode="ink"] .sk-404-branch,
+[data-mode="ink"] .sk-404-num,
+[data-mode="ink"] .not-found-sakura,
+[data-mode="ink"] .cg-days {
+  display: none;
+}
+[data-mode="sakura"] .not-found-ink {
+  display: none;
+}
+
+/* ---------- Contribution grid weekday labels (Sakura) ---------- */
+.cg-body {
+  display: flex;
+  gap: 6px;
+}
+.cg-days {
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell, 11px));
+  gap: var(--cell-gap, 3px);
+  font: 400 9px/1 var(--face-mono);
+  color: var(--c-muted);
+}
+.cg-days span {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Sakura 404 ---------- */
+[data-mode="sakura"] .not-found {
+  position: relative;
+  min-height: 70vh;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+[data-mode="sakura"] .not-found > .page-eyebrow {
+  display: none;
+}
+.sk-404-num {
+  position: relative;
+  font-family: var(--face-display);
+  font-size: clamp(96px, 16vw, 200px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--c-fg);
+}
+.sk-404-branch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(46vw, 280px);
+  pointer-events: none;
+}
+[data-mode="sakura"] .not-found-links {
+  margin-top: 20px;
+}
+
+/* ---------- Palette: night (dark) / dawn (light) + seasons ---------- */
+:root[data-mode="sakura"] {
+  --sumi: #2a2630;
+  --sk-sky-top: #04050d;
+  --sk-sky-bot: #1b1230;
+  --sk-far: #2a2340;
+  --sk-far2: #1f1a31;
+  --sk-snowcap: #d8d2e8;
+  --sk-mid: #15111f;
+  --sk-near: #0a0910;
+  --sk-orb: #f3ead2;
+  --sk-halo: rgba(243, 234, 210, 0.34);
+  --sk-torii: #c8372d;
+  --sk-torii-dark: #7c1f1a;
+  --sk-lantern: #3c3647;
+  --sk-glow: #ffcf7a;
+  --sk-mist: rgba(200, 188, 236, 0.1);
+  --sk-star: #e9e4ff;
+  --snow: #f4f2fb;
+  --tk-fur: #8b6a52;
+  --tk-belly: #e3cdb0;
+  --tk-mask: #3a2b23;
+  --tk-eye: #f6f1e7;
+  --tk-nose: #17110f;
+  --pond-top: rgba(18, 40, 58, 0.55);
+  --pond-bot: rgba(10, 26, 40, 0.95);
+  --ripple: rgba(226, 238, 255, 0.45);
+}
+:root[data-mode="sakura"].light {
+  --sumi: #3b3440;
+  --sk-sky-top: #fde3dc;
+  --sk-sky-bot: #f6ecf6;
+  --sk-far: #c7bad6;
+  --sk-far2: #d6cbe2;
+  --sk-snowcap: #ffffff;
+  --sk-mid: #b2a1c4;
+  --sk-near: #8c7a9c;
+  --sk-orb: #f08f6e;
+  --sk-halo: rgba(240, 143, 110, 0.3);
+  --sk-torii: #d2452f;
+  --sk-torii-dark: #9b2b1f;
+  --sk-lantern: #7d6c8c;
+  --sk-glow: #ffd79a;
+  --sk-mist: rgba(255, 255, 255, 0.55);
+  --sk-star: transparent;
+  --snow: #ffffff;
+  --pond-top: rgba(170, 206, 228, 0.6);
+  --pond-bot: rgba(120, 168, 200, 0.75);
+  --ripple: rgba(70, 110, 150, 0.45);
+}
+/* Seasons: one drawing, four palettes. --bl-0..2 flowers/leaves, --bl-3 canopy wash,
+   --pt-1..3 particles, --leaf-* leaf accents (the tanuki's leaf). */
+:root[data-mode="sakura"],
+:root[data-mode="sakura"][data-season="spring"] {
+  --bl-0: #f7a8c4;
+  --bl-1: #e5578a;
+  --bl-2: #b8325e;
+  --bl-3: #f7a8c4;
+  --pt-1: #f7a8c4;
+  --pt-2: #fbd0df;
+  --pt-3: #e5578a;
+  --leaf-maple: #6f9e55;
+  --leaf-bamboo: #4f7f3c;
+}
+:root[data-mode="sakura"][data-season="summer"] {
+  --bl-0: #8cc06f;
+  --bl-1: #5a9443;
+  --bl-2: #356b2c;
+  --bl-3: #9ccb86;
+  --pt-1: #f4f39a;
+  --pt-2: #d9f27c;
+  --pt-3: #fff6b8;
+  --leaf-maple: #5a9443;
+  --leaf-bamboo: #3f7a34;
+  --sk-sky-bot: #0e1a2e;
+}
+:root[data-mode="sakura"].light[data-season="summer"] {
+  --pt-1: #7fb069;
+  --pt-2: #5a9443;
+  --pt-3: #9ccb86;
+  --sk-sky-top: #e3f1ff;
+  --sk-sky-bot: #f2f6ee;
+}
+:root[data-mode="sakura"][data-season="autumn"] {
+  --bl-0: #f2a65a;
+  --bl-1: #e0562e;
+  --bl-2: #a8321f;
+  --bl-3: #f0b070;
+  --pt-1: #e0562e;
+  --pt-2: #f2a65a;
+  --pt-3: #b8321f;
+  --leaf-maple: #d8442a;
+  --leaf-bamboo: #6f7a3c;
+  --sk-sky-bot: #241422;
+}
+:root[data-mode="sakura"].light[data-season="autumn"] {
+  --sk-sky-top: #fde4c8;
+  --sk-sky-bot: #f8ece4;
+}
+:root[data-mode="sakura"][data-season="winter"] {
+  --bl-0: #d9467a;
+  --bl-1: #d9467a;
+  --bl-2: #d9467a;
+  --bl-3: transparent;
+  --pt-1: #ffffff;
+  --pt-2: #e8ecf8;
+  --pt-3: #ccd6ee;
+  --leaf-maple: #7a5f6e;
+  --leaf-bamboo: #3f6b4a;
+  --sk-sky-bot: #0f1626;
+  --sk-snowcap: #ffffff;
+}
+:root[data-mode="sakura"].light[data-season="winter"] {
+  --pt-1: #ffffff;
+  --pt-2: #dfe6f5;
+  --pt-3: #b9c7e2;
+  --sk-sky-top: #e9eef8;
+  --sk-sky-bot: #f4f1f8;
+}
+
+/* ---------- Banner ---------- */
+.sk-bn-slot {
+  position: relative;
+  height: clamp(160px, 18vw, 250px);
+  overflow: hidden;
+  border: 1px solid var(--c-subtle);
+  border-radius: var(--r-md);
+  /* Static sky before the art loads (and for no-JS): no layout shift when it arrives. */
+  background: linear-gradient(180deg, var(--sk-sky-top), var(--sk-sky-bot));
+}
+.sk-bn {
+  position: absolute;
+  inset: 0;
+  animation: sk-fade-in var(--dur-5) var(--ease-out-soft) both;
+}
+.sk-bn-layer {
+  position: absolute;
+  inset: -6% 0 0;
+  will-change: transform;
+}
+.sk-bn-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sk-star {
+  fill: var(--sk-star);
+}
+.sk-star.tw {
+  animation: sk-twinkle 4.2s ease-in-out infinite;
+}
+.sk-halo-in {
+  stop-color: var(--sk-halo);
+}
+.sk-halo-out {
+  stop-color: transparent;
+}
+.sk-halo {
+  animation: sk-breathe 9s ease-in-out infinite;
+}
+.sk-orb {
+  fill: var(--sk-orb);
+}
+.sk-far2 {
+  fill: var(--sk-far2);
+}
+.sk-fuji {
+  fill: var(--sk-far);
+}
+.sk-snowcap {
+  fill: var(--sk-snowcap);
+}
+.sk-mid {
+  fill: var(--sk-mid);
+}
+.sk-near {
+  fill: var(--sk-near);
+}
+.sk-torii rect,
+.sk-torii path {
+  fill: var(--sk-torii);
+}
+.sk-torii .sk-torii-dark {
+  fill: var(--sk-torii-dark);
+}
+.sk-lantern {
+  fill: var(--sk-lantern);
+}
+.sk-glow-core {
+  fill: var(--sk-glow);
+  animation: sk-flicker 3.3s steps(6, end) infinite;
+}
+.sk-glow {
+  fill: var(--sk-glow);
+  opacity: 0.16;
+  animation: sk-flicker-soft 4.1s ease-in-out infinite;
+}
+.light .sk-glow {
+  opacity: 0.08;
+}
+.sk-mist span {
+  position: absolute;
+  left: -20%;
+  width: 70%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--sk-mist), transparent);
+  filter: blur(6px);
+  animation: sk-drift 38s ease-in-out infinite alternate;
+}
+.sk-mist span:first-child {
+  top: 52%;
+}
+.sk-mist span:last-child {
+  top: 64%;
+  left: 40%;
+  animation-duration: 52s;
+  animation-delay: -20s;
+}
+
+/* ---------- Particles (over the hero) ---------- */
+.sk-sky {
+  position: absolute;
+  inset: 0 0 -40px;
+  z-index: 1;
+  pointer-events: none;
+}
+/* Particles drift over the banner and the gaps, never over text: tiles sit above them. */
+[data-mode="sakura"] .hero-sk-banner {
+  z-index: 0;
+}
+[data-mode="sakura"] .hero-sk .tile {
+  position: relative;
+  z-index: 2;
+}
+[data-mode="sakura"] .not-found > :not(.sk-sky):not(.sk-404-branch) {
+  position: relative;
+  z-index: 2;
+}
+.sk-particles {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Tree + tanuki ---------- */
+.sk-tree-slot {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .sk-tree-slot {
+    position: relative;
+    z-index: 2;
+    display: block;
+    grid-column: span 3;
+    min-height: 100%;
+  }
+  .sk-tree-slot .sk-tree {
+    position: absolute;
+    left: -4%;
+    right: -6%;
+    bottom: -6px;
+  }
+}
+.sk-tree {
+  position: relative;
+  width: 100%;
+  animation: sk-fade-in var(--dur-5) var(--ease-out-soft) both;
+}
+.sk-tree-layer {
+  position: absolute;
+  inset: 0;
+}
+.sk-tree-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-tree-layer.is-bough {
+  will-change: transform;
+  animation: sk-sway var(--sway-dur, 8s) var(--ease-calm) var(--sway-delay, 0s) infinite alternate;
+}
+.sk-ink {
+  fill: var(--sumi);
+}
+.dark .sk-ink {
+  /* Sumi on black: a warm grey that reads as ink, with a faint moonlit edge. */
+  fill: #4a4250;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 0.6;
+}
+.sk-snow {
+  display: none;
+  fill: none;
+  stroke: var(--snow);
+  stroke-linecap: round;
+  stroke-width: 2;
+  opacity: 0.9;
+}
+.bl {
+  opacity: 0.92;
+}
+.bl.s0 {
+  fill: var(--bl-0);
+}
+.bl.s1 {
+  fill: var(--bl-1);
+}
+.bl.s2 {
+  fill: var(--bl-2);
+}
+.bl.s3 {
+  fill: var(--bl-3);
+  opacity: 0.26;
+}
+/* Winter: bare branches, snow caps and a scatter of plum blossoms. */
+[data-season="winter"] .sk-snow {
+  display: inline;
+}
+[data-season="winter"] .bl:not(.plum) {
+  display: none;
+}
+[data-season="winter"] .bl.plum {
+  opacity: 1;
+}
+[data-season="autumn"] .bl.s3 {
+  opacity: 0.3;
+}
+
+.sk-corner-slot {
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  left: -8px;
+  width: min(42vw, 200px);
+  pointer-events: none;
+}
+@media (min-width: 1280px) {
+  .sk-corner-slot {
+    display: none;
+  }
+}
+.sk-tree-corner {
+  transform-origin: 0 0;
+}
+
+.sk-tanuki {
+  position: absolute;
+  z-index: 3;
+  left: 6%;
+  bottom: -2px;
+  width: 82px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: sk-fade-in var(--dur-5) var(--ease-out-soft) 0.3s both;
+}
+.sk-tanuki svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.sk-tanuki:focus-visible {
+  outline: 2px solid var(--c-ring);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.tk-fur {
+  fill: var(--tk-fur);
+}
+.tk-belly {
+  fill: var(--tk-belly);
+}
+.tk-mask {
+  fill: var(--tk-mask);
+}
+.tk-eye {
+  fill: var(--tk-eye);
+}
+.tk-nose {
+  fill: var(--tk-nose);
+}
+.tk-mouth {
+  fill: none;
+  stroke: var(--tk-nose);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.tk-leaf {
+  fill: var(--leaf-maple);
+}
+.tk-pupils {
+  transform: translate(var(--eye-x, 0), var(--eye-y, 0));
+  transition: transform 160ms var(--ease-calm);
+}
+.tk-lids {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: tk-blink 5.2s steps(1, end) infinite;
+}
+.tk-ear-l {
+  transform-box: fill-box;
+  transform-origin: 80% 100%;
+  animation: tk-twitch 8s var(--ease-calm) infinite;
+}
+.tk-paw {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+.sk-tanuki.is-waving .tk-paw {
+  animation: tk-wave 1.2s var(--ease-calm);
+}
+@media (max-width: 1279px) {
+  .sk-tanuki {
+    display: none;
+  }
+}
+
+/* ---------- Koi pond (footer) ---------- */
+.sk-pond {
+  position: relative;
+  height: 150px;
+  margin: -8px -24px 24px;
+  overflow: hidden;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  /* Deep water: lighter at the surface edge, darker towards the floor. */
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--pond-hi) 0%, transparent 60%),
+    linear-gradient(180deg, var(--pond-top), var(--pond-bot));
+  border-bottom: 1px solid color-mix(in srgb, var(--footer-foreground) 12%, transparent);
+}
+:root[data-mode="sakura"] {
+  --pond-hi: rgba(80, 130, 170, 0.22);
+}
+:root[data-mode="sakura"].light {
+  --pond-hi: rgba(255, 255, 255, 0.5);
+}
+.sk-koi {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (max-width: 639px) {
+  .sk-pond {
+    height: 112px;
+  }
+}
+
+/* ---------- Staggered entrance (below the fold, first view) ---------- */
+.js [data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.js [data-reveal="seen"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-5) var(--ease-out-soft),
+    transform var(--dur-5) var(--ease-out-soft);
+  transition-delay: calc(var(--stagger, 0) * 40ms);
+}
+
+/* ---------- Keyframes (Sakura art) ---------- */
+@keyframes sk-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sk-sway {
+  from {
+    transform: rotate(calc(var(--sway-deg, 1deg) * -1));
+  }
+  to {
+    transform: rotate(var(--sway-deg, 1deg));
+  }
+}
+@keyframes sk-leaf-sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+@keyframes sk-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes sk-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes sk-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0.82;
+  }
+  66% {
+    opacity: 0.94;
+  }
+}
+@keyframes sk-flicker-soft {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+@keyframes sk-drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+@keyframes tk-blink {
+  0%,
+  46%,
+  49%,
+  100% {
+    transform: scaleY(0);
+  }
+  47%,
+  48% {
+    transform: scaleY(1);
+  }
+}
+@keyframes tk-twitch {
+  0%,
+  88%,
+  100% {
+    transform: rotate(0);
+  }
+  91% {
+    transform: rotate(-14deg);
+  }
+  94% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes tk-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  60% {
+    transform: rotate(-38deg) translateY(-4px);
+  }
+  40%,
+  80% {
+    transform: rotate(-12deg) translateY(-4px);
+  }
+}
+
+/* ---------- Reduced motion: static art, no particles, no parallax ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sk-bn,
+  .sk-tree,
+  .sk-tanuki,
+  .sk-tree-layer,
+  .sk-star,
+  .sk-halo,
+  .sk-glow,
+  .sk-glow-core,
+  .sk-mist span,
+  .tk-lids,
+  .tk-ear-l,
+  .tk-paw {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

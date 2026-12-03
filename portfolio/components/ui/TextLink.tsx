@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Plain inline link: underline in accent on hover. External URLs open in a new tab. */
+/** Plain inline link: underline in accent on hover. External URLs open in a new tab and say so. */
 export default function TextLink({
   href,
   children,
@@ -16,12 +16,10 @@ export default function TextLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={cn(
-        "text-fg decoration-accent decoration-2 underline-offset-4 transition-colors hover:underline",
-        className
-      )}
+      className={cn("text-link", className)}
     >
       {children}
+      {external && <span className="sr-only"> (opens in new tab)</span>}
     </a>
   );
 }

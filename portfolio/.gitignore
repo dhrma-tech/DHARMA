@@ -34,3 +34,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright / screenshots / lighthouse scratch
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/docs/screenshots/v3/all/
+
+# design captures of other sites: reference only, never committed
+/docs/sakura-ref/
+/docs/screenshots/v4/all/
