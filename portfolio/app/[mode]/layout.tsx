@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import "@/styles/globals.css";
 import "@/styles/sakura-tokens.css";
 import "@/styles/sakura.css";
+import "@/styles/sakura-art.css";
 import "@/styles/motion.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -18,6 +19,8 @@ import FooterInk from "@/components/footer/FooterInk";
 import FooterSakura from "@/components/footer/FooterSakura";
 import { getNow, getPosts, getProfile } from "@/lib/data";
 import { HEAD_SCRIPT, MODES, parseMode } from "@/lib/mode";
+import { SEASON_SCRIPT } from "@/lib/season";
+import SakuraLayer from "@/components/sakura/SakuraLayer";
 import { getNavItems } from "@/lib/nav";
 import { buildPaletteItems } from "@/lib/palette";
 
@@ -81,7 +84,7 @@ export default async function RootLayout({
     <html lang="en" data-mode={mode} suppressHydrationWarning>
       <head>
         {/* Theme class + stale-mode fix before first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT + SEASON_SCRIPT }} />
       </head>
       <body className={fontVars}>
         <a href="#main" className="skip-link">
@@ -97,6 +100,7 @@ export default async function RootLayout({
             />
           </div>
           <PaletteRoot items={paletteItems} />
+          <SakuraLayer />
           <Toaster />
         </ModeProvider>
         <TrackClicks />

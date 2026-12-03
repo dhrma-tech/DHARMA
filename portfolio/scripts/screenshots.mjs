@@ -11,6 +11,7 @@ const args = Object.fromEntries(
 const BASE = args.base ?? "http://localhost:3100";
 const OUT = args.out ?? "docs/screenshots/v3/all";
 const MODES = (args.modes ?? "ink,sakura").split(",");
+const SEASON = args.season;
 const THEMES = (args.themes ?? "light,dark").split(",");
 const WIDTHS = (args.widths ?? "1440,390").split(",").map(Number);
 
@@ -41,9 +42,12 @@ for (const mode of MODES) {
       });
       await context.addCookies([{ name: "mode", value: mode, url: BASE }]);
       await context.addInitScript((t) => localStorage.setItem("theme", t), theme);
+      if (SEASON) await context.addInitScript((se) => localStorage.setItem("sakura-season", se), SEASON);
       const page = await context.newPage();
       for (const [name, url] of pages) {
         await page.goto(BASE + url, { waitUntil: "networkidle" });
+        // Sakura art loads lazily after first paint: wait for it.
+        if (mode === "sakura") await page.waitForSelector("html[data-art=\"on\"]", { timeout: 6000 }).catch(() => {});
         // Full-page captures must paint offscreen sections that content-visibility skips.
         await page.addStyleTag({ content: "*{content-visibility:visible!important}" });
         // Trigger in-view entrances, then return to the top.
@@ -54,8 +58,9 @@ for (const mode of MODES) {
           }
           window.scrollTo(0, 0);
           document.querySelectorAll(".in-view").forEach((el) => el.setAttribute("data-seen", "1"));
+          document.querySelectorAll("[data-reveal]").forEach((el) => el.setAttribute("data-reveal", "seen"));
         });
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(mode === "sakura" ? 900 : 400);
         const dir = path.join(OUT, `${mode}-${theme}`);
         fs.mkdirSync(dir, { recursive: true });
         await page.screenshot({ path: path.join(dir, `${name}-${width}.png`), fullPage: true });

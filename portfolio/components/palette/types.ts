@@ -3,11 +3,14 @@ export type PaletteAction =
   | { type: "external"; href: string }
   | { type: "copy"; text: string; toast: string }
   | { type: "theme" }
-  | { type: "mode" };
+  | { type: "mode" }
+  | { type: "season"; value: "auto" | "spring" | "summer" | "autumn" | "winter" };
 
 export interface PaletteItem {
   id: string;
-  group: "Pages" | "Projects" | "Actions" | "Elsewhere";
+  group: "Pages" | "Projects" | "Actions" | "Sakura" | "Elsewhere";
+  /** Only offered in this mode (e.g. seasons in Sakura). */
+  onlyMode?: "ink" | "sakura";
   label: string;
   /** Right-aligned hint, e.g. a key or a summary. */
   hint?: string;

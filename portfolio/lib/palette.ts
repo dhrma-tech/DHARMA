@@ -26,10 +26,20 @@ export function buildPaletteItems({ hasWriting }: { hasWriting: boolean }): Pale
     { id: "action:theme", group: "Actions", label: "Switch theme", hint: "d", keywords: "dark light", action: { type: "theme" } },
     { id: "action:mode", group: "Actions", label: "Switch mode", hint: "m", keywords: "ink sakura display", action: { type: "mode" } },
   ];
+  // Sakura seasons (the scene follows the month by default).
+  const seasons: PaletteItem[] = (["auto", "spring", "summer", "autumn", "winter"] as const).map((v) => ({
+    id: `season:${v}`,
+    group: "Sakura",
+    label: `Season: ${v}`,
+    hint: v === "auto" ? "follows the month" : { spring: "sakura", summer: "fireflies", autumn: "momiji", winter: "snow + plum" }[v],
+    keywords: "season sakura theme scene",
+    onlyMode: "sakura",
+    action: { type: "season", value: v },
+  }));
   const elsewhere: PaletteItem[] = [
     { id: "ext:github", group: "Elsewhere", label: "GitHub", hint: "dhrma-tech", action: { type: "external", href: profile.socials.github } },
     { id: "ext:linkedin", group: "Elsewhere", label: "LinkedIn", action: { type: "external", href: profile.socials.linkedin } },
     { id: "ext:x", group: "Elsewhere", label: "X", hint: "dhrma_x", keywords: "twitter", action: { type: "external", href: profile.socials.x } },
   ];
-  return [...pages, ...projects, ...actions, ...elsewhere];
+  return [...pages, ...projects, ...actions, ...seasons, ...elsewhere];
 }

@@ -4,9 +4,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useMode, useThemeClass } from "@/components/mode/ModeProvider";
 import { showToast } from "@/components/ui/Toaster";
+import { SEASON_KEY, resolveSeason } from "@/lib/season";
 import { scoreItem, type PaletteItem } from "./types";
 
-const GROUP_ORDER: PaletteItem["group"][] = ["Pages", "Projects", "Actions", "Elsewhere"];
+const GROUP_ORDER: PaletteItem["group"][] = ["Pages", "Projects", "Actions", "Sakura", "Elsewhere"];
 
 /** ⌘K / Ctrl+K palette. Loaded on first open; focus is trapped and restored on close. */
 export default function CommandPalette({ items, onClose }: { items: PaletteItem[]; onClose: () => void }) {
@@ -22,7 +23,7 @@ export default function CommandPalette({ items, onClose }: { items: PaletteItem[
   // Dynamic labels for the two toggles.
   const withLabels = useMemo(
     () =>
-      items.map((it) =>
+      items.filter((it) => !it.onlyMode || it.onlyMode === mode).map((it) =>
         it.action.type === "mode"
           ? { ...it, label: `Switch to ${mode === "ink" ? "Sakura" : "Ink"} mode` }
           : it.action.type === "theme"
@@ -68,6 +69,15 @@ export default function CommandPalette({ items, onClose }: { items: PaletteItem[
       );
     } else if (a.type === "theme") toggleTheme();
     else if (a.type === "mode") toggleMode();
+    else if (a.type === "season") {
+      try {
+        localStorage.setItem(SEASON_KEY, a.value);
+      } catch {
+        /* storage blocked: applies to this page only */
+      }
+      document.documentElement.setAttribute("data-season", resolveSeason(a.value));
+      showToast(a.value === "auto" ? `Season follows the month (${resolveSeason("auto")})` : `Season: ${a.value}`);
+    }
   }
 
   function onKeyDown(e: KeyboardEvent) {
