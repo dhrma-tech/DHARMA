@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// Every featured project (featuredOrder); the bento stretches leftovers so rows stay full.
+// Every featured project (featuredOrder), shown as identical cards in full rows of three.
 const FEATURED_ON_HOME = 6;
 const EXPERIENCE_ON_HOME = 4;
 
@@ -31,7 +31,10 @@ export default async function Home() {
   const profile = getProfile();
   const [now, stats, askOn] = await Promise.all([getNow(), getStats(), isAskAvailable()]);
   const projects = getProjects();
-  const featured = projects.filter((p) => p.featured).slice(0, FEATURED_ON_HOME);
+  // Featured first, then the next projects by order, up to full rows of three (cards are equal size).
+  const picked = projects.filter((p) => p.featured).slice(0, FEATURED_ON_HOME);
+  const fill = (3 - (picked.length % 3)) % 3;
+  const featured = [...picked, ...projects.filter((p) => !p.featured).slice(0, fill)];
   const building = resolveBuilding(profile.nowBuilding, projects);
   const experience = getExperience().slice(0, EXPERIENCE_ON_HOME);
 
@@ -64,7 +67,7 @@ export default async function Home() {
       />
 
       <Section id="projects" label="projects" index={next()} action={<PillLink href="/projects">All {projects.length} projects</PillLink>}>
-        <Variant ink={<ProjectRows projects={featured} />} sakura={<ProjectBento projects={featured} home />} />
+        <Variant ink={<ProjectRows projects={featured} />} sakura={<ProjectBento projects={featured} />} />
       </Section>
 
       <Section id="work" label="work" index={next()} action={<PillLink href="/work">All work</PillLink>}>

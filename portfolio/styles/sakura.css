@@ -399,18 +399,30 @@
   animation: one-ping 2s ease-out infinite;
 }
 
-/* ---------- Project bento ---------- */
+/* ---------- Project grid: every card the same size ----------
+   One column on phones, two on tablets, three on desktop. grid-auto-rows: 1fr makes
+   every row as tall as the tallest card, so all cards match in width and height. */
 .bento {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
   gap: var(--sk-gap);
+}
+@media (min-width: 640px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .pcard {
   position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
-  grid-column: 1 / -1;
   overflow: hidden;
   border: 1px solid var(--c-subtle);
   border-radius: var(--r-md);
@@ -454,9 +466,6 @@
 .pcard-title {
   font: 400 22px/1.15 var(--face-display);
 }
-.pcard-lead .pcard-title {
-  font-size: clamp(28px, 3vw, 36px);
-}
 .stretched::after {
   content: "";
   position: absolute;
@@ -471,6 +480,10 @@
   outline-offset: 2px;
 }
 .pcard-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-size: 15px;
   line-height: 1.55;
   color: var(--c-muted);
@@ -488,23 +501,6 @@
 .pcard-links {
   margin-top: auto;
   padding-top: 4px;
-}
-@media (min-width: 768px) {
-  .pcard {
-    grid-column: span 6;
-  }
-  .pcard-lead {
-    grid-column: 1 / -1;
-  }
-}
-@media (min-width: 1280px) {
-  .pcard {
-    grid-column: span 3;
-  }
-  .pcard-lead {
-    grid-column: span 6;
-    grid-row: span 2;
-  }
 }
 
 /* ---------- Index rows (Sakura) ---------- */
@@ -859,93 +855,3 @@
   max-width: 760px;
 }
 
-/* Bento: no empty cells whatever the count. Tablet rows hold 2 cards after the lead,
-   desktop rows hold 4 after the first block (lead 2×2 + 4). Leftover cards stretch. */
-@media (min-width: 768px) and (max-width: 1279px) {
-  .bento > .pcard:last-child:nth-child(even) {
-    grid-column: 1 / -1;
-  }
-}
-@media (min-width: 1280px) {
-  /* 1 leftover: full row, laid out sideways */
-  .bento > .pcard:last-child:nth-child(4n + 2):nth-child(n + 6) {
-    grid-column: 1 / -1;
-    flex-direction: row;
-  }
-  .bento > .pcard:last-child:nth-child(4n + 2):nth-child(n + 6) .cover {
-    flex: 0 0 40%;
-    border-bottom: 0;
-    border-right: 1px dashed var(--c-subtle);
-  }
-  /* 2 leftovers: half each */
-  .bento > .pcard:nth-last-child(2):nth-child(4n + 2):nth-child(n + 6),
-  .bento > .pcard:nth-last-child(2):nth-child(4n + 2):nth-child(n + 6) + .pcard {
-    grid-column: span 6;
-  }
-  /* 3 leftovers: thirds */
-  .bento > .pcard:nth-last-child(3):nth-child(4n + 2):nth-child(n + 6),
-  .bento > .pcard:nth-last-child(3):nth-child(4n + 2):nth-child(n + 6) ~ .pcard {
-    grid-column: span 4;
-  }
-}
-
-/* Home bento with six featured projects: no half-empty rows at any width.
-   ≥1280: lead (2 rows) + two wide cards beside it, then three equal cards.
-   768–1279: lead full width, two halves, then three equal cards. */
-@media (min-width: 768px) {
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(1) {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    flex-direction: row;
-  }
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(1) .cover {
-    flex: 0 0 50%;
-    border-bottom: 0;
-    border-right: 1px dashed var(--c-subtle);
-  }
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(2),
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(3) {
-    grid-column: span 6;
-  }
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(n + 4) {
-    grid-column: span 4;
-    flex-direction: column;
-  }
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(n + 4) .cover {
-    flex: none;
-    border-right: 0;
-    border-bottom: 1px dashed var(--c-subtle);
-  }
-}
-@media (min-width: 1280px) {
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(1) {
-    grid-column: span 6;
-    grid-row: span 2;
-    flex-direction: column;
-  }
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(1) .cover {
-    flex: none;
-    border-right: 0;
-    border-bottom: 1px dashed var(--c-subtle);
-  }
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(2),
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(3) {
-    flex-direction: row;
-  }
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(2) .cover,
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(3) .cover {
-    flex: 0 0 50%;
-    aspect-ratio: auto;
-    min-height: 100%;
-    border-bottom: 0;
-    border-right: 1px dashed var(--c-subtle);
-  }
-}
-
-@media (min-width: 1280px) {
-  /* Wide cards beside the lead crop their cover from the top-left, not the centre. */
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(2) .cover-img,
-  .bento.bento-home:has(> .pcard:nth-child(6):last-child) > .pcard:nth-child(3) .cover-img {
-    object-position: left top;
-  }
-}

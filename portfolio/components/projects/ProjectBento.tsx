@@ -3,23 +3,17 @@ import type { Project } from "@/lib/data";
 import ProjectCover from "./ProjectCover";
 import ProjectLinks from "./ProjectLinks";
 
-/** Sakura: bento cards with dashed frames; the first card is the big one. */
-export default function ProjectBento({
-  projects,
-  headingLevel = 3,
-  home = false,
-}: {
-  projects: Project[];
-  headingLevel?: 2 | 3;
-  /** Home layout: with six cards, lead + two wide cards, then a row of three. */
-  home?: boolean;
-}) {
+/**
+ * Sakura: a grid of identical cards (same width, same height, same layout): thumbnail,
+ * status/year/category, title, a two-line summary, three stack items and named links.
+ */
+export default function ProjectBento({ projects, headingLevel = 3 }: { projects: Project[]; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ul className={`bento${home ? " bento-home" : ""}`}>
+    <ul className="bento">
       {projects.map((p, i) => (
-        <li key={p.slug} className={`pcard ${i === 0 ? "pcard-lead" : ""}`} data-category={p.category}>
-          <ProjectCover project={p} sizes={i === 0 ? "(min-width: 1280px) 700px, 100vw" : "(min-width: 1280px) 340px, 100vw"} priority={i === 0} />
+        <li key={p.slug} className="pcard" data-category={p.category}>
+          <ProjectCover project={p} sizes="(min-width: 1024px) 460px, (min-width: 640px) 50vw, 100vw" priority={i === 0} />
           <div className="pcard-body">
             <p className="pcard-chips">
               <span className={`chip status status-${p.status.replace(/\s+/g, "-").toLowerCase()}`}>{p.status}</span>
@@ -33,9 +27,9 @@ export default function ProjectBento({
                 {p.title}
               </Link>
             </H>
-            <p className="pcard-summary">{i === 0 ? p.description : p.summary}</p>
+            <p className="pcard-summary">{p.summary}</p>
             <ul className="pcard-stack" aria-label="Stack">
-              {p.stack.slice(0, i === 0 ? 6 : 3).map((s) => (
+              {p.stack.slice(0, 3).map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ul>
