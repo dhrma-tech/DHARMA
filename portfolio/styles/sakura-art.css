@@ -1,12 +1,11 @@
 /* =====================================================================
    Sakura art: palettes per theme × season, art layout and motion.
-   Original art (generated tree, banner scene, tanuki, koi, foliage).
+   Original art (generated tree, banner scene, tanuki, koi).
    Every loop animates transform/opacity on HTML wrappers (compositor);
    nothing moves under prefers-reduced-motion.
    ===================================================================== */
 
 /* ---------- Ink: art slots take no space and show nothing ---------- */
-[data-mode="ink"] .sk-foliage-slot,
 [data-mode="ink"] .sk-sky,
 [data-mode="ink"] .sk-404-branch,
 [data-mode="ink"] .sk-404-num,
@@ -132,7 +131,7 @@
   --ripple: rgba(70, 110, 150, 0.45);
 }
 /* Seasons: one drawing, four palettes. --bl-0..2 flowers/leaves, --bl-3 canopy wash,
-   --pt-1..3 particles, --leaf-* header foliage. */
+   --pt-1..3 particles, --leaf-* leaf accents (the tanuki's leaf). */
 :root[data-mode="sakura"],
 :root[data-mode="sakura"][data-season="spring"] {
   --bl-0: #f7a8c4;
@@ -502,88 +501,6 @@
   }
 }
 
-/* ---------- Header foliage ---------- */
-[data-mode="sakura"] .site-header-inner {
-  position: relative;
-}
-[data-mode="sakura"] .wordmark {
-  margin-left: 30px;
-}
-[data-mode="sakura"] .site-controls {
-  margin-right: 26px;
-}
-@media (max-width: 767px) {
-  [data-mode="sakura"] .wordmark {
-    margin-left: 18px;
-  }
-  [data-mode="sakura"] .site-controls {
-    margin-right: 14px;
-  }
-}
-.sk-foliage-slot {
-  position: absolute;
-  top: -14px;
-  width: 128px;
-  height: 68px;
-  pointer-events: none;
-  z-index: 1;
-}
-.sk-foliage-slot-l {
-  left: -18px;
-}
-.sk-foliage-slot-r {
-  right: -18px;
-}
-.sk-foliage {
-  width: 100%;
-  height: 100%;
-  transform-origin: 0 0;
-  animation: sk-leaf-sway 7.5s var(--ease-calm) infinite alternate;
-  transition: transform var(--dur-4) var(--ease-out-soft);
-}
-.sk-foliage-right {
-  transform-origin: 100% 0;
-  animation-delay: -3s;
-}
-.sk-foliage-right svg {
-  transform: scaleX(-1);
-}
-.sk-foliage svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.site-header:hover .sk-foliage-left {
-  animation-play-state: paused;
-  transform: rotate(-5deg);
-}
-.site-header:hover .sk-foliage-right {
-  animation-play-state: paused;
-  transform: rotate(5deg);
-}
-.sk-leaf-maple {
-  fill: var(--leaf-maple);
-}
-.sk-leaf-maple.alt {
-  fill: var(--bl-1);
-}
-.sk-leaf-bamboo {
-  fill: var(--leaf-bamboo);
-}
-.sk-fl-petal {
-  fill: var(--bl-0);
-}
-.sk-fl-heart {
-  fill: var(--bl-2);
-}
-@media (max-width: 767px) {
-  .sk-foliage-slot {
-    width: 88px;
-    height: 48px;
-    top: -10px;
-  }
-}
-
 /* ---------- Koi pond (footer) ---------- */
 .sk-pond {
   position: relative;
@@ -813,7 +730,6 @@
   .sk-tree,
   .sk-tanuki,
   .sk-tree-layer,
-  .sk-foliage,
   .sk-star,
   .sk-halo,
   .sk-glow,

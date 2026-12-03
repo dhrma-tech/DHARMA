@@ -6,7 +6,6 @@ import Banner from "./Banner";
 import Particles from "./Particles";
 import Tree from "./Tree";
 import Tanuki from "./Tanuki";
-import Foliage from "./Foliage";
 import Koi from "./Koi";
 import Hints from "./Hints";
 import { CORNER_BRANCH, TREE } from "./tree-data";
@@ -21,8 +20,6 @@ export default function SakuraArt() {
   const sky = useSlot("sky");
   const tree = useSlot("tree");
   const corner = useSlot("corner");
-  const headerL = useSlot("header-left");
-  const headerR = useSlot("header-right");
   const pond = useSlot("pond");
 
   // Mount the pieces one per idle slot (banner first) so no single task is long.
@@ -60,8 +57,6 @@ export default function SakuraArt() {
           tree
         )}
       {stage >= 2 && corner && createPortal(<Tree data={CORNER_BRANCH} className="sk-tree-corner" />, corner)}
-      {stage >= 3 && headerL && createPortal(<Foliage side="left" />, headerL)}
-      {stage >= 3 && headerR && createPortal(<Foliage side="right" />, headerR)}
       {stage >= 4 && pond && createPortal(<Koi />, pond)}
       {stage >= 6 && typeof document !== "undefined" && createPortal(<Hints />, document.body)}
     </>

@@ -15,7 +15,7 @@ test.describe("Sakura art", () => {
     await expect(page.locator('[data-sakura-art="banner"]')).toHaveCount(1);
     await expect(page.locator(".sk-tree-slot .sk-tree")).toHaveCount(1);
     await expect(page.locator('[data-sakura-art="tanuki"]')).toBeVisible();
-    await expect(page.locator('[data-sakura-art="foliage"]')).toHaveCount(2);
+    await expect(page.locator(".sk-foliage")).toHaveCount(0); // header kept clean (no leaves/flowers)
     await expect(page.locator('[data-sakura-art="particles"]')).toHaveCount(1);
   });
 

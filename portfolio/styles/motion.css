@@ -12,7 +12,7 @@
   --dur-1: 120ms; /* press, colour */
   --dur-2: 180ms; /* hover, small UI */
   --dur-3: 260ms; /* panels, palette */
-  --dur-4: 380ms; /* foliage rustle */
+  --dur-4: 380ms; /* panels, larger UI */
   --dur-5: 560ms; /* entrances, art fade-in */
   /* Easing: calm and organic, never a bounce. */
   --ease-calm: cubic-bezier(0.37, 0, 0.27, 1); /* in-out, sways and drifts */

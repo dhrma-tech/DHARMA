@@ -4,15 +4,26 @@ import ProjectCover from "./ProjectCover";
 import ProjectLinks from "./ProjectLinks";
 
 /** Ink: calm list. Title, a real separator and the year (never glued), summary, meta, links. */
-export default function ProjectRows({ projects, headingLevel = 3 }: { projects: Project[]; headingLevel?: 2 | 3 }) {
+export default function ProjectRows({
+  projects,
+  headingLevel = 3,
+  thumbnails = true,
+}: {
+  projects: Project[];
+  headingLevel?: 2 | 3;
+  /** false = text-only rows (the landing page). */
+  thumbnails?: boolean;
+}) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ul className="prows">
+    <ul className={`prows${thumbnails ? "" : " prows-plain"}`}>
       {projects.map((p, i) => (
         <li key={p.slug} className="prow" data-category={p.category}>
-          <Link href={`/projects/${p.slug}`} className="prow-thumb" tabIndex={-1} aria-hidden="true">
-            <ProjectCover project={p} sizes="160px" priority={i < 2} />
-          </Link>
+          {thumbnails && (
+            <Link href={`/projects/${p.slug}`} className="prow-thumb" tabIndex={-1} aria-hidden="true">
+              <ProjectCover project={p} sizes="160px" priority={i < 2} />
+            </Link>
+          )}
           <div className="prow-body">
             <H className="prow-title">
               <Link href={`/projects/${p.slug}`}>{p.title}</Link>

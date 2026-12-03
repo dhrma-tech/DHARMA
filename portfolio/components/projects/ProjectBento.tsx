@@ -7,13 +7,22 @@ import ProjectLinks from "./ProjectLinks";
  * Sakura: a grid of identical cards (same width, same height, same layout): thumbnail,
  * status/year/category, title, a two-line summary, three stack items and named links.
  */
-export default function ProjectBento({ projects, headingLevel = 3 }: { projects: Project[]; headingLevel?: 2 | 3 }) {
+export default function ProjectBento({
+  projects,
+  headingLevel = 3,
+  thumbnails = true,
+}: {
+  projects: Project[];
+  headingLevel?: 2 | 3;
+  /** false = text-only cards (the landing page). */
+  thumbnails?: boolean;
+}) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ul className="bento">
+    <ul className={`bento${thumbnails ? "" : " bento-plain"}`}>
       {projects.map((p, i) => (
         <li key={p.slug} className="pcard" data-category={p.category}>
-          <ProjectCover project={p} sizes="(min-width: 1024px) 460px, (min-width: 640px) 50vw, 100vw" priority={i === 0} />
+          {thumbnails && <ProjectCover project={p} sizes="(min-width: 1024px) 460px, (min-width: 640px) 50vw, 100vw" priority={i === 0} />}
           <div className="pcard-body">
             <p className="pcard-chips">
               <span className={`chip status status-${p.status.replace(/\s+/g, "-").toLowerCase()}`}>{p.status}</span>

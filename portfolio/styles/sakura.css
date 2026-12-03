@@ -2,7 +2,7 @@
    Sakura mode. Base tokens come from styles/sakura-tokens.css (ONE's
    tokens.css); this file maps them onto the portfolio's --c-* layer and
    styles the bento layout, ink frames, type and section hooks. The art
-   (tree, banner, particles, tanuki, koi, foliage, seasons) is styled in
+   (tree, banner, particles, tanuki, koi, seasons) is styled in
    styles/sakura-art.css. Everything is scoped to [data-mode="sakura"].
    ===================================================================== */
 
@@ -17,12 +17,12 @@
   --c-accent-text: #ee5a3f;
   --c-ring: #ee5a3f;
   --c-on-accent: #000000;
-  /* Contribution grid: 5-step blossom pinks (contrast vs bg 1.3 → 11.4, monotonic). */
-  --cg-0: #1f1f1f;
-  --cg-1: #4a1d32;
-  --cg-2: #80294f;
-  --cg-3: #c43f74;
-  --cg-4: #f7a8c4;
+  /* Contribution grid: GitHub's own greens (dark). */
+  --cg-0: #161b22;
+  --cg-1: #0e4429;
+  --cg-2: #006d32;
+  --cg-3: #26a641;
+  --cg-4: #39d353;
   --sk-max: 1440px;
   --sk-gap: 16px;
 }
@@ -31,11 +31,12 @@
   --c-accent: #e8452c;
   --c-ring: #b9321f;
   --c-accent-text: #b9321f;
-  --cg-0: #e9e4ea;
-  --cg-1: #f6c3d6;
-  --cg-2: #ec8db1;
-  --cg-3: #d4507f;
-  --cg-4: #9e2350;
+  /* Contribution grid: GitHub's own greens (light). */
+  --cg-0: #ebedf0;
+  --cg-1: #9be9a8;
+  --cg-2: #40c463;
+  --cg-3: #30a14e;
+  --cg-4: #216e39;
 }
 
 [data-mode="sakura"] body {
@@ -417,6 +418,15 @@
   .bento {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+/* Text-only cards (landing page): four equal cards in one row on desktop. */
+@media (min-width: 1024px) {
+  .bento-plain {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.bento-plain .pcard-body {
+  padding: 20px;
 }
 .pcard {
   position: relative;

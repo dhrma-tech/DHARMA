@@ -25,11 +25,12 @@
   --c-accent-text: #b83a00; /* 5.17:1+ for the rare orange text */
   --c-ring: #ff4f00;
   --c-on-accent: #000000;
-  --cg-0: #e7e5e4;
-  --cg-1: color-mix(in srgb, var(--c-fg) 22%, var(--c-bg));
-  --cg-2: color-mix(in srgb, var(--c-fg) 42%, var(--c-bg));
-  --cg-3: color-mix(in srgb, var(--c-fg) 68%, var(--c-bg));
-  --cg-4: var(--c-fg);
+  /* Contribution grid: GitHub's own greens (light). */
+  --cg-0: #ebedf0;
+  --cg-1: #9be9a8;
+  --cg-2: #40c463;
+  --cg-3: #30a14e;
+  --cg-4: #216e39;
   color-scheme: light;
 }
 /* Ink, dark */
@@ -42,7 +43,12 @@
   --c-accent: #ff6a3d;
   --c-accent-text: #ff6a3d;
   --c-ring: #ff6a3d;
-  --cg-0: #1f1f1f;
+  /* Contribution grid: GitHub's own greens (dark). */
+  --cg-0: #161b22;
+  --cg-1: #0e4429;
+  --cg-2: #006d32;
+  --cg-3: #26a641;
+  --cg-4: #39d353;
   color-scheme: dark;
 }
 
@@ -1515,4 +1521,9 @@ a.now-building-name:focus-visible {
 [data-mode="sakura"] .case-cover {
   width: 100%;
   margin-inline: auto;
+}
+
+/* Text-only project rows (landing page): no thumbnail column. */
+.prows-plain .prow {
+  grid-template-columns: minmax(0, 1fr);
 }
