@@ -79,3 +79,24 @@ test("project titles are never glued to their year", async ({ page }) => {
   expect(titles.length).toBeGreaterThan(0);
   for (const t of titles) expect(t).toMatch(/\S · \d{4}$/);
 });
+
+test("now building lists ONE, Crabwalk, Rocky linked to their case studies", async ({ page }) => {
+  for (const mode of ["ink", "pixel"]) {
+    await page.goto(`/?mode=${mode}`);
+    const links = page.locator(".now-building-list a");
+    await expect(links).toHaveCount(3);
+    expect((await links.allTextContents()).map((t) => t.replace("→", "").trim())).toEqual(["ONE", "Crabwalk", "Rocky"]);
+    expect(await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))).toEqual(["/projects/one", "/projects/crabwalk", "/projects/rocky"]);
+    await expect(page.locator(".now-building")).not.toContainText("STEVE");
+  }
+});
+
+test("no stale 'Now updated' date when Now is the fallback", async ({ page }) => {
+  // The test server has no reachable Supabase, so Now is the static fallback.
+  for (const mode of ["ink", "pixel"]) {
+    await page.goto(`/now?mode=${mode}`);
+    await expect(page.locator("footer")).not.toContainText("Now updated");
+    await expect(page.locator(".page-intro time")).toHaveCount(0);
+    await expect(page.locator(".page-intro")).not.toContainText("Updated");
+  }
+});

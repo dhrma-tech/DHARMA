@@ -117,3 +117,19 @@ describe("content validates", () => {
     expect(Array.isArray(getPosts())).toBe(true);
   });
 });
+
+describe("now building + Now date", () => {
+  it("nowBuilding is ONE, Crabwalk, Rocky in order, each with a case study", () => {
+    const p = getProfile();
+    expect(p.nowBuilding.map((b) => b.name)).toEqual(["ONE", "Crabwalk", "Rocky"]);
+    for (const b of p.nowBuilding) expect(getProject(b.slug)).not.toBeNull();
+  });
+
+  it("the fallback Now carries no date (never a stale 'updated')", async () => {
+    // No Supabase env in unit tests → getNow() returns the static fallback.
+    const { getNow } = await import("@/lib/data");
+    const now = await getNow();
+    expect(now.updated).toBeNull();
+    expect(now.items.length).toBeGreaterThan(0);
+  });
+});

@@ -20,10 +20,18 @@ export default async function NowPage() {
   return (
     <main id="main" className="page">
       <PageIntro eyebrow="status" title={TITLE}>
-        <p>
-          Updated <time dateTime={now.updated}>{now.updated}</time>
-          {now.availability && <> · {now.availability}</>}
-        </p>
+        {/* No date when Now is the static fallback: an old date would read as stale. */}
+        {(now.updated || now.availability) && (
+          <p>
+            {now.updated && (
+              <>
+                Updated <time dateTime={now.updated}>{now.updated}</time>
+              </>
+            )}
+            {now.updated && now.availability && " · "}
+            {now.availability}
+          </p>
+        )}
       </PageIntro>
 
       <Section id="focus" label="focus" index={1}>

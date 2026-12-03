@@ -20,7 +20,8 @@ export function parseAvailability(value: string | undefined): string | null {
 /** Now items + hero status from Supabase (cached 5 min), falling back to data/now.ts. */
 export async function getNow(): Promise<NowData> {
   const fallbackNow = getStaticNow();
-  const fallback: NowData = { ...fallbackNow, availability: getProfile().availability };
+  // Fallback copy never carries a date: an old date would read as "stale".
+  const fallback: NowData = { items: fallbackNow.items, updated: null, availability: getProfile().availability };
   const db = getSupabasePublic();
   if (!db) return fallback;
   try {
@@ -40,7 +41,6 @@ export async function getNow(): Promise<NowData> {
       .slice(0, 10);
 
     return {
-      building: map.get("now_building")?.trim() || fallbackNow.building,
       items: items.data.map((row) => row.text as string),
       updated,
       availability: parseAvailability(map.get("open_to_work")),

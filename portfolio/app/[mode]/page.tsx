@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Variant from "@/components/mode/Variant";
 import HeroInk from "@/components/home/HeroInk";
 import HeroPixel from "@/components/home/HeroPixel";
+import { resolveBuilding } from "@/components/home/NowBuilding";
 import Section, { PillLink } from "@/components/ui/Section";
 import ProjectRows from "@/components/projects/ProjectRows";
 import ProjectBento from "@/components/projects/ProjectBento";
@@ -31,7 +32,7 @@ export default async function Home() {
   const [now, stats, askOn] = await Promise.all([getNow(), getStats(), isAskAvailable()]);
   const projects = getProjects();
   const featured = projects.filter((p) => p.featured).slice(0, FEATURED_ON_HOME);
-  const building = projects.find((p) => p.title.toLowerCase() === now.building.trim().toLowerCase()) ?? null;
+  const building = resolveBuilding(profile.nowBuilding, projects);
   const experience = getExperience().slice(0, EXPERIENCE_ON_HOME);
 
   // Section numbers follow what is actually shown.

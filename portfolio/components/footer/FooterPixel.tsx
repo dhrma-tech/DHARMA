@@ -14,7 +14,7 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
 }
 
 /** Pixel: footer with a curved notch on its top edge, link columns and a key legend. */
-export default function FooterPixel({ updated, items }: { updated: string; items: NavItem[] }) {
+export default function FooterPixel({ updated, items }: { updated: string | null; items: NavItem[] }) {
   const p = getProfile();
   return (
     <footer className="footer-px">
@@ -65,10 +65,16 @@ export default function FooterPixel({ updated, items }: { updated: string; items
         </nav>
       </div>
       <p className="footer-px-legal">
-        © {YEAR} {p.name} <span aria-hidden="true">·</span>{" "}
-        <Link href="/now">
-          Now updated <time dateTime={updated}>{updated}</time>
-        </Link>
+        © {YEAR} {p.name}
+        {updated && (
+          <>
+            {" "}
+            <span aria-hidden="true">·</span>{" "}
+            <Link href="/now">
+              Now updated <time dateTime={updated}>{updated}</time>
+            </Link>
+          </>
+        )}
       </p>
     </footer>
   );

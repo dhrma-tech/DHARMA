@@ -4,8 +4,11 @@ import type { NavItem } from "@/lib/nav";
 
 const YEAR = new Date().getFullYear();
 
-/** Ink: one calm line. The date is the Now page's date, the same one /now shows. */
-export default function FooterInk({ updated }: { updated: string; items: NavItem[] }) {
+/**
+ * Ink: one calm line. The date is the Now page's live date; `updated` is null when Now
+ * is the static fallback, and then no date is shown at all.
+ */
+export default function FooterInk({ updated }: { updated: string | null; items: NavItem[] }) {
   const p = getProfile();
   const links = [
     { label: "GitHub", href: p.socials.github },
@@ -17,10 +20,16 @@ export default function FooterInk({ updated }: { updated: string; items: NavItem
     <footer className="footer-ink">
       <div className="footer-ink-inner">
         <p>
-          © {YEAR} {p.name} <span aria-hidden="true">·</span>{" "}
-          <Link href="/now" className="footer-link">
-            Now updated <time dateTime={updated}>{updated}</time>
-          </Link>
+          © {YEAR} {p.name}
+          {updated && (
+            <>
+              {" "}
+              <span aria-hidden="true">·</span>{" "}
+              <Link href="/now" className="footer-link">
+                Now updated <time dateTime={updated}>{updated}</time>
+              </Link>
+            </>
+          )}
         </p>
         <ul aria-label="Elsewhere">
           {links.map((l) => (

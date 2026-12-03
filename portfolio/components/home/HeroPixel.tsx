@@ -1,7 +1,7 @@
 import Image from "next/image";
-import type { NowData, Profile, Project } from "@/lib/data";
+import type { NowData, Profile } from "@/lib/data";
 import BannerSlot from "@/components/art/BannerSlot";
-import NowBuilding from "./NowBuilding";
+import NowBuilding, { type BuildingItem } from "./NowBuilding";
 
 function Social({ href, label }: { href: string; label: string }) {
   return (
@@ -15,7 +15,7 @@ function Social({ href, label }: { href: string; label: string }) {
 }
 
 /** Pixel hero: banner scene, pixel avatar over its corner, intro tile + status tile. */
-export default function HeroPixel({ profile, now, building }: { profile: Profile; now: NowData; building: Project | null }) {
+export default function HeroPixel({ profile, now, building }: { profile: Profile; now: NowData; building: BuildingItem[] }) {
   return (
     <section id="hero" aria-labelledby="hero-name" className="hero-px" data-area="hero">
       <div className="hero-px-banner">
@@ -55,7 +55,7 @@ export default function HeroPixel({ profile, now, building }: { profile: Profile
               {now.availability}
             </p>
           )}
-          <NowBuilding name={now.building} project={building} />
+          <NowBuilding items={building} detailed />
           <p className="px-label hero-px-loc">{profile.location}</p>
         </div>
       </div>

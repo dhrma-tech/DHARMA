@@ -24,6 +24,12 @@ export const site: Site = {
   yearsExperience: 1,
   resumeUrl: "/Profile.pdf",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dharma-phi.vercel.app",
+  // From docs/content-update.json profile.nowBuilding, in this order.
+  nowBuilding: [
+    { name: "ONE", slug: "one", note: "Lock-in OS for career, mind, body and persona" },
+    { name: "Crabwalk", slug: "crabwalk", note: "Leading a Konkan tourism startup with the college ISC" },
+    { name: "Rocky", slug: "rocky", note: "Local-first AI work memory" },
+  ],
   // Home quote block, taken from the bio above.
   quote: {
     text: "Mechatronics means I think in real systems, not just code.",

@@ -45,7 +45,7 @@ export function buildSourceDocs(root: string = process.cwd()): SourceDoc[] {
     {
       source: "now",
       title: "Now",
-      text: `What Dharma is doing now (updated ${now.updated}). Currently building: ${now.building}.\n\n${now.items.map((i) => `- ${i}`).join("\n")}`,
+      text: `What Dharma is doing now. Currently building: ${site.nowBuilding.map((b) => `${b.name} (${b.note})`).join(", ")}.\n\n${now.items.map((i) => `- ${i}`).join("\n")}`,
     },
     {
       source: "experience",

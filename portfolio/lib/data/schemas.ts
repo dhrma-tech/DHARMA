@@ -28,6 +28,8 @@ export const SiteSchema = z.object({
   resumeUrl: z.string(),
   siteUrl: z.url(),
   quote: z.object({ text: z.string().min(1), attribution: z.string().min(1) }),
+  /** What I'm building now, in display order; slug links to /projects/<slug>. */
+  nowBuilding: z.array(z.object({ name: z.string().min(1), slug: z.string().min(1), note: z.string() })).min(1),
 });
 
 /** What pages render. `name` is the one display name used everywhere; `legalName` only in JSON-LD. */
@@ -112,13 +114,13 @@ export const PostFrontmatterSchema = z.object({
 export const PostSchema = PostFrontmatterSchema.extend({ slug: z.string().min(1) });
 
 export const NowSchema = z.object({
-  /** Project name currently being built (links to its case study when titles match). */
-  building: z.string().min(1),
   items: z.array(z.string()),
   /** ISO date, e.g. "2026-10-14" */
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 export const NowDataSchema = NowSchema.extend({
+  /** Live date from Supabase; null when the data is the static fallback, so no stale date is shown. */
+  updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
   /** Hero availability badge; null hides it. */
   availability: z.string().nullable(),
 });

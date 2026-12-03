@@ -1,7 +1,7 @@
 import Image from "next/image";
-import type { NowData, Profile, Project } from "@/lib/data";
+import type { NowData, Profile } from "@/lib/data";
 import CodeTyping from "@/components/hero/CodeTyping";
-import NowBuilding from "./NowBuilding";
+import NowBuilding, { type BuildingItem } from "./NowBuilding";
 
 const LETTER_STAGGER_MS = 20;
 
@@ -23,7 +23,7 @@ function Word({ text, offset }: { text: string; offset: number }) {
  * (alt=""), so text extraction reads "Dharmaraj Aparadh" exactly once. Sizes are pure
  * CSS (container-query units measured for Inter Tight 800), so nothing shifts on load.
  */
-export default function HeroInk({ profile, now, building }: { profile: Profile; now: NowData; building: Project | null }) {
+export default function HeroInk({ profile, now, building }: { profile: Profile; now: NowData; building: BuildingItem[] }) {
   const [first, last] = profile.name.split(" ");
   return (
     <section id="hero" aria-labelledby="hero-name" className="hero-ink" data-area="hero">
@@ -43,7 +43,7 @@ export default function HeroInk({ profile, now, building }: { profile: Profile; 
       </div>
 
       <div className="hero-ink-meta">
-        <NowBuilding name={now.building} project={building} icon={<CodeTyping />} />
+        <NowBuilding items={building} icon={<CodeTyping />} />
         <p className="hero-ink-positioning">{profile.positioning}</p>
         <div className="hero-ink-status">
           <p className="hero-role">{profile.role}</p>
