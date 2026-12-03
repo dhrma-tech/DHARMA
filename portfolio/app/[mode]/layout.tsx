@@ -30,15 +30,17 @@ const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", st
 const geistMono = localFont({ src: "../fonts/GeistMono-Regular.woff2", weight: "400", display: "swap", preload: false, variable: "--font-mono" });
 
 // ---- Pixel fonts: never preloaded. Their families are only referenced under
-// [data-mode="pixel"], so Ink visitors never download them. Both SIL OFL 1.1. ----
-const pixelify = Pixelify_Sans({ subsets: ["latin"], weight: ["400", "600"], display: "swap", preload: false, variable: "--font-pixelify" });
+// [data-mode="pixel"], so Ink visitors never download them. Both SIL OFL 1.1.
+// display "optional": a font that arrives late never re-flows the page (no CLS);
+// it is cached and used from the next view on. ----
+const pixelify = Pixelify_Sans({ subsets: ["latin"], weight: ["400", "600"], display: "optional", preload: false, variable: "--font-pixelify" });
 const geistPixel = localFont({
   src: "../fonts/GeistPixel-Square.woff2",
   weight: "500",
-  display: "swap",
+  display: "optional",
   preload: false,
   variable: "--font-geist-pixel",
-  adjustFontFallback: false,
+  adjustFontFallback: "Arial",
 });
 
 const fontVars = [inter, interTight, instrumentSerif, geistMono, pixelify, geistPixel].map((f) => f.variable).join(" ");
@@ -104,8 +106,13 @@ export default async function RootLayout({
           <Toaster />
         </ModeProvider>
         <TrackClicks />
-        <Analytics />
-        <SpeedInsights />
+        {/* Vercel serves these scripts; off elsewhere so local runs stay error-free. */}
+        {process.env.VERCEL === "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

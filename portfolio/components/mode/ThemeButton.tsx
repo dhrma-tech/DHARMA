@@ -7,12 +7,12 @@ import { useMode } from "./ModeProvider";
  * so the server markup is already right and nothing flickers on hydration.
  */
 export default function ThemeButton({ className }: { className?: string }) {
-  const { theme, toggleTheme } = useMode();
+  const { toggleTheme } = useMode();
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme (press d)`}
+      aria-label="Switch light or dark theme (press d)"
       className={`icon-btn ${className ?? ""}`}
     >
       {/* sun: shown in dark theme (target = light) */}

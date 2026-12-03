@@ -1278,6 +1278,23 @@ a.now-building:hover .now-building-name {
   align-items: center;
   container-type: inline-size;
 }
+/* Name shrinks and fades as the hero scrolls away: CSS scroll-driven, no JS.
+   Browsers without animation-timeline simply skip it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-ink-name {
+      animation: hero-away linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+  }
+}
+@keyframes hero-away {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
 .hero-ink-name {
   width: 100%;
   font-family: var(--face-display);
@@ -1450,4 +1467,20 @@ a.now-building:hover .now-building-name {
     grid-template-columns: 160px minmax(0, 1fr);
     gap: 20px;
   }
+}
+
+/* Below-the-fold home sections: skip style/layout/paint until they near the viewport.
+   Content stays in the DOM and the accessibility tree; find-in-page still works. */
+.home > [data-area="github"],
+.home > [data-area="one"],
+.home > [data-area="ask"],
+.home > [data-area="quote"],
+.home > [data-area="contact"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+.footer-ink,
+.footer-px {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
 }

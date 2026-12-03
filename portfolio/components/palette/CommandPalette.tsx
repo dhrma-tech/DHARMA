@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { useMode } from "@/components/mode/ModeProvider";
+import { useMode, useThemeClass } from "@/components/mode/ModeProvider";
 import { showToast } from "@/components/ui/Toaster";
 import { scoreItem, type PaletteItem } from "./types";
 
@@ -11,7 +11,8 @@ const GROUP_ORDER: PaletteItem["group"][] = ["Pages", "Projects", "Actions", "El
 /** ⌘K / Ctrl+K palette. Loaded on first open; focus is trapped and restored on close. */
 export default function CommandPalette({ items, onClose }: { items: PaletteItem[]; onClose: () => void }) {
   const router = useRouter();
-  const { mode, theme, toggleMode, toggleTheme } = useMode();
+  const { mode, toggleMode, toggleTheme } = useMode();
+  const theme = useThemeClass();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);

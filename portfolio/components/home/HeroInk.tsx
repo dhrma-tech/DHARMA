@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { NowData, Profile, Project } from "@/lib/data";
 import CodeTyping from "@/components/hero/CodeTyping";
-import HeroScrollFade from "@/components/hero/HeroScrollFade";
 import NowBuilding from "./NowBuilding";
 
 const LETTER_STAGGER_MS = 20;
@@ -28,7 +27,7 @@ export default function HeroInk({ profile, now, building }: { profile: Profile; 
   const [first, last] = profile.name.split(" ");
   return (
     <section id="hero" aria-labelledby="hero-name" className="hero-ink" data-area="hero">
-      <HeroScrollFade className="hero-ink-name-wrap">
+      <div className="hero-ink-name-wrap">
         <h1 id="hero-name" className="hero-ink-name">
           <span className="hero-word hero-first">
             <Word text={first} offset={0} />
@@ -41,7 +40,7 @@ export default function HeroInk({ profile, now, building }: { profile: Profile; 
             <Word text={last} offset={first.length} />
           </span>
         </h1>
-      </HeroScrollFade>
+      </div>
 
       <div className="hero-ink-meta">
         <NowBuilding name={now.building} project={building} icon={<CodeTyping />} />

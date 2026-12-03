@@ -42,7 +42,14 @@ export default async function ContributionGrid() {
   const labels = monthLabels(cal);
   const user = new URL(getProfile().socials.github).pathname.slice(1);
   const active = cal.weeks.flat().filter((d) => d.count > 0).length;
+  // Cells go in as one HTML string: React doesn't hydrate 371 nodes, and the RSC
+  // payload carries one string instead of an element tree.
   let i = 0;
+  const cells = cal.weeks
+    .flatMap((week) =>
+      week.map((d) => `<span class="cg-cell l${d.level}${d.date === today ? " today" : ""}" style="--i:${i++}"></span>`)
+    )
+    .join("");
 
   return (
     <InView className="cg" role="figure" aria-label={`${cal.total} GitHub contributions in the last year, active on ${active} days`}>
@@ -53,21 +60,7 @@ export default async function ContributionGrid() {
               <span key={w}>{l}</span>
             ))}
           </div>
-          <div className="cg-grid" aria-hidden="true">
-            {cal.weeks.map((week) =>
-              week.map((d) => {
-                const idx = i++;
-                return (
-                  <span
-                    key={d.date}
-                    className={`cg-cell l${d.level}${d.date === today ? " today" : ""}`}
-                    style={{ "--i": idx } as React.CSSProperties}
-                    title={`${d.count === 0 ? "No" : d.count} contribution${d.count === 1 ? "" : "s"} on ${d.date}`}
-                  />
-                );
-              })
-            )}
-          </div>
+          <div className="cg-grid" aria-hidden="true" dangerouslySetInnerHTML={{ __html: cells }} />
         </div>
       </div>
       <div className="cg-caption">

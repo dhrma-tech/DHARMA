@@ -5,7 +5,6 @@ import { MODE_QUERY, THEME_KEY, modeCookie, parseMode, resolveTheme, type Mode, 
 
 interface ModeContextValue {
   mode: Mode;
-  theme: Theme;
   setMode: (mode: Mode) => void;
   toggleMode: () => void;
   toggleTheme: () => void;
@@ -14,6 +13,15 @@ interface ModeContextValue {
 }
 
 const ModeContext = createContext<ModeContextValue | null>(null);
+
+/** Current theme from the <html> class. Only for client-mounted UI (e.g. the palette). */
+export function useThemeClass(): Theme {
+  return useSyncExternalStore<Theme>(
+    subscribe,
+    () => (document.documentElement.classList.contains("dark") ? "dark" : "light"),
+    () => "light"
+  );
+}
 
 export function useMode() {
   const ctx = useContext(ModeContext);
@@ -37,8 +45,12 @@ function withTransition(update: () => Promise<void> | void) {
   doc.startViewTransition(update);
 }
 
-/** <html> is the source of truth: data-mode (server-rendered) and the theme class (head script). */
-function subscribe(onChange: () => void) {
+/**
+ * <html> is the source of truth: data-mode (server-rendered) and the theme class (head
+ * script). The theme is deliberately not React state during hydration: the server can't
+ * know it, and a mismatch would force a re-render. Use useThemeClass() after mount.
+ */
+export function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(root(), { attributes: true, attributeFilter: ["class", "data-mode"] });
   return () => observer.disconnect();
@@ -73,12 +85,6 @@ export default function ModeProvider({ initialMode, children }: { initialMode: M
     subscribe,
     () => parseMode(root().getAttribute("data-mode")) ?? initialMode,
     () => initialMode
-  );
-  // Unknown on the server; the real class after hydration.
-  const theme = useSyncExternalStore<Theme>(
-    subscribe,
-    () => (root().classList.contains("dark") ? "dark" : "light"),
-    () => "light"
   );
   const [paletteOpen, setPaletteOpen] = useState(false);
 
@@ -146,8 +152,8 @@ export default function ModeProvider({ initialMode, children }: { initialMode: M
   }, [toggleMode, toggleTheme]);
 
   const value = useMemo(
-    () => ({ mode, theme, setMode, toggleMode, toggleTheme, paletteOpen, setPaletteOpen }),
-    [mode, theme, setMode, toggleMode, toggleTheme, paletteOpen]
+    () => ({ mode, setMode, toggleMode, toggleTheme, paletteOpen, setPaletteOpen }),
+    [mode, setMode, toggleMode, toggleTheme, paletteOpen]
   );
   return <ModeContext.Provider value={value}>{children}</ModeContext.Provider>;
 }

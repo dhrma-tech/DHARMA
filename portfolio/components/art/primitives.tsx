@@ -34,7 +34,22 @@ export function R({
 }
 
 /** Deterministic star field (same seed → same sky on server and client). */
-export function Stars({ n = 28, seed = 7, maxY = 120, x0 = 0, x1 = 800 }: { n?: number; seed?: number; maxY?: number; x0?: number; x1?: number }) {
+/** Only the big stars twinkle (few animated nodes = cheap); `still` turns twinkling off. */
+export function Stars({
+  n = 28,
+  seed = 7,
+  maxY = 120,
+  x0 = 0,
+  x1 = 800,
+  still = false,
+}: {
+  n?: number;
+  seed?: number;
+  maxY?: number;
+  x0?: number;
+  x1?: number;
+  still?: boolean;
+}) {
   const rnd = makeRng(seed);
   return (
     <g>
@@ -50,8 +65,8 @@ export function Stars({ n = 28, seed = 7, maxY = 120, x0 = 0, x1 = 800 }: { n?: 
             w={big ? 4 : 2}
             h={big ? 4 : 2}
             f={V("particle")}
-            cls="anim-twinkle"
-            s={{ "--dur": `${(2 + rnd() * 3).toFixed(2)}s`, animationDelay: `-${(rnd() * 4).toFixed(2)}s` }}
+            cls={big && !still ? "anim-twinkle" : undefined}
+            s={big && !still ? { "--dur": `${(2 + rnd() * 3).toFixed(2)}s`, animationDelay: `-${(rnd() * 4).toFixed(2)}s` } : undefined}
           />
         );
       })}
@@ -64,8 +79,8 @@ export function Frame({ children, label }: { children: ReactNode; label: string 
   return (
     <svg className="scene" viewBox="0 28 800 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
       <rect x={-2400} y={-200} width={5600} height={700} fill={V("scene-sky")} />
-      <Stars n={26} x0={-1600} x1={-8} maxY={150} seed={11} />
-      <Stars n={26} x0={808} x1={2400} maxY={150} seed={23} />
+      <Stars n={26} x0={-1600} x1={-8} maxY={150} seed={11} still />
+      <Stars n={26} x0={808} x1={2400} maxY={150} seed={23} still />
       {children}
     </svg>
   );

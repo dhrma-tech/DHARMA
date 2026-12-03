@@ -226,23 +226,6 @@
   }
 }
 
-/* Loop utility classes for SVG scenes (paused unless the gate is on) */
-.anim-sway,
-.anim-float,
-.anim-steam,
-.anim-blink,
-.anim-type,
-.anim-tick,
-.anim-breathe,
-.anim-pop,
-.anim-twinkle,
-.anim-glide,
-.anim-dash,
-.anim-scroll,
-.anim-sun {
-  animation-play-state: paused;
-  transform-box: fill-box;
-}
 
 .anim-sway {
   animation: one-sway var(--dur, 4s) ease-in-out infinite alternate;
@@ -288,6 +271,28 @@
 }
 .anim-sun {
   animation: one-rise-sun var(--dur, 12s) ease-in-out infinite alternate;
+}
+
+/* Paused unless the gate is on. Declared after the shorthands above, because the
+   `animation` shorthand resets animation-play-state (ONE's original order let loops run ungated). */
+.anim-sway,
+.anim-float,
+.anim-steam,
+.anim-blink,
+.anim-type,
+.anim-tick,
+.anim-breathe,
+.anim-pop,
+.anim-twinkle,
+.anim-glide,
+.anim-dash,
+.anim-scroll,
+.anim-sun {
+  animation-play-state: paused;
+  transform-box: fill-box;
+}
+.anim-tick {
+  transform-box: view-box;
 }
 
 [data-anim="on"] .anim-sway,
