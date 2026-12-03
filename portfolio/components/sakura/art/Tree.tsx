@@ -23,13 +23,8 @@ export default function Tree({ data, className, label }: { data: TreeData; class
             } as CSSProperties
           }
         >
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax meet">
-            <path d={l.ink} className="sk-ink" />
-            {l.snow && <path d={l.snow} className="sk-snow" />}
-            {l.blossoms.map(([x, y, r, s, p], k) => (
-              <circle key={k} cx={x} cy={y} r={r} className={`bl s${s}${p ? " plum" : ""}`} />
-            ))}
-          </svg>
+          {/* Markup generated at build time (trusted, no user input). */}
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax meet" dangerouslySetInnerHTML={{ __html: l.svg }} />
         </div>
       ))}
     </div>

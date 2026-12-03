@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Banner from "./Banner";
 import Particles from "./Particles";
@@ -25,6 +25,22 @@ export default function SakuraArt() {
   const headerR = useSlot("header-right");
   const pond = useSlot("pond");
 
+  // Mount the pieces one per idle slot (banner first) so no single task is long.
+  const [stage, setStage] = useState(0);
+  useEffect(() => {
+    if (stage >= 6) return;
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    let id: number | undefined;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const next = () => setStage((v) => v + 1);
+    if (w.requestIdleCallback) id = w.requestIdleCallback(next, { timeout: 400 });
+    else t = setTimeout(next, 60);
+    return () => {
+      if (id !== undefined) w.cancelIdleCallback?.(id);
+      clearTimeout(t);
+    };
+  }, [stage]);
+
   useEffect(() => {
     (window as unknown as { __sakuraArt?: boolean }).__sakuraArt = true;
     document.documentElement.setAttribute("data-art", "on");
@@ -34,8 +50,8 @@ export default function SakuraArt() {
   return (
     <>
       {banner && createPortal(<Banner />, banner)}
-      {sky && createPortal(<Particles />, sky)}
-      {tree &&
+      {stage >= 5 && sky && createPortal(<Particles />, sky)}
+      {stage >= 1 && tree &&
         createPortal(
           <>
             <Tree data={TREE} />
@@ -43,11 +59,11 @@ export default function SakuraArt() {
           </>,
           tree
         )}
-      {corner && createPortal(<Tree data={CORNER_BRANCH} className="sk-tree-corner" />, corner)}
-      {headerL && createPortal(<Foliage side="left" />, headerL)}
-      {headerR && createPortal(<Foliage side="right" />, headerR)}
-      {pond && createPortal(<Koi />, pond)}
-      {typeof document !== "undefined" && createPortal(<Hints />, document.body)}
+      {stage >= 2 && corner && createPortal(<Tree data={CORNER_BRANCH} className="sk-tree-corner" />, corner)}
+      {stage >= 3 && headerL && createPortal(<Foliage side="left" />, headerL)}
+      {stage >= 3 && headerR && createPortal(<Foliage side="right" />, headerR)}
+      {stage >= 4 && pond && createPortal(<Koi />, pond)}
+      {stage >= 6 && typeof document !== "undefined" && createPortal(<Hints />, document.body)}
     </>
   );
 }

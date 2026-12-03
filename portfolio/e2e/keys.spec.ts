@@ -11,11 +11,11 @@ test.describe("keyboard", () => {
     await expect(html).toHaveAttribute("data-mode", "ink");
     await page.keyboard.press("m");
     await expect(html).toHaveAttribute("data-mode", "sakura");
-    await expect(page.locator(".banner")).toHaveCount(1);
+    await expect(page.locator(".sk-bn-slot")).toHaveCount(1);
     expect((await context.cookies()).find((c) => c.name === "mode")?.value).toBe("sakura");
     await page.keyboard.press("m");
     await expect(html).toHaveAttribute("data-mode", "ink");
-    await expect(page.locator(".banner")).toHaveCount(0);
+    await expect(page.locator(".sk-bn-slot")).toHaveCount(0);
   });
 
   test("d toggles the theme and stores it", async ({ page }) => {

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Inter_Tight, Instrument_Serif, Shippori_Mincho_B1 } from "next/font/google";
+import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
 import "@/styles/sakura-tokens.css";
@@ -32,15 +32,28 @@ const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", st
 // Self-hosted (SIL OFL, app/fonts/GeistMono-LICENSE.txt). Below the fold: no preload.
 const geistMono = localFont({ src: "../fonts/GeistMono-Regular.woff2", weight: "400", display: "swap", preload: false, variable: "--font-mono" });
 
-// ---- Sakura fonts (SIL OFL 1.1, self-hosted by next/font) ----
-// Display: Shippori Mincho B1, Latin subset only (name, section titles, quote, big
-// numbers). Body/UI: Inter (shared with Ink, already preloaded). Labels: Geist Mono.
+// ---- Sakura fonts (SIL OFL 1.1, self-hosted) ----
+// Display: Shippori Mincho B1, Latin subset only, weight 500 (one 32 KB file; file and
+// licence in app/fonts, from @fontsource/shippori-mincho-b1). Via next/font/google this
+// CJK family ships as ~140 unicode-range slices that would all be preloaded, so the Latin
+// files are hosted locally instead. Body/UI: Inter (shared with Ink). Labels: Geist Mono.
 // Chosen over Instrument Serif and Fraunces after a 3-way render (docs/04-sakura-gap.md).
-// next/font preloads per route and both modes share one route, so Ink also preloads
-// this one display file (Lighthouse unchanged).
-const sakuraDisplay = Shippori_Mincho_B1({ subsets: ["latin"], weight: ["500", "700"], display: "swap", variable: "--font-sakura-display" });
+const sakuraDisplay = localFont({
+  src: "../fonts/ShipporiMinchoB1-Latin-500.woff2",
+  weight: "500",
+  style: "normal",
+  // optional: preloaded, so it is normally ready for first paint; if not, the fallback
+  // stays for that view and nothing re-flows (CLS 0).
+  display: "optional",
+  variable: "--font-sakura-display",
+  adjustFontFallback: "Times New Roman",
+});
 
-const fontVars = [inter, interTight, instrumentSerif, geistMono, sakuraDisplay].map((f) => f.variable).join(" ");
+// Same Geist Mono file for Sakura's labels, but display "optional": Sakura shows mono
+// labels above the fold, and a late swap there re-flowed the hero (CLS). Ink keeps "swap".
+const sakuraMono = localFont({ src: "../fonts/GeistMono-Regular.woff2", weight: "400", display: "optional", preload: false, variable: "--font-sakura-mono" });
+
+const fontVars = [inter, interTight, instrumentSerif, geistMono, sakuraDisplay, sakuraMono].map((f) => f.variable).join(" ");
 
 export const dynamicParams = false;
 export function generateStaticParams() {

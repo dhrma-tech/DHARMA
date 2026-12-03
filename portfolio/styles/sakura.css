@@ -40,9 +40,9 @@
 
 [data-mode="sakura"] body {
   --face-display: var(--font-sakura-display), "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
-  --face-label: var(--font-mono), ui-monospace, monospace;
+  --face-label: var(--font-sakura-mono), ui-monospace, monospace;
   --face-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --face-mono: var(--font-mono), ui-monospace, monospace;
+  --face-mono: var(--font-sakura-mono), ui-monospace, monospace;
   --face-wordmark: var(--font-sakura-display), Georgia, serif;
 }
 
