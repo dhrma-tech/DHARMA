@@ -512,28 +512,6 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-.sk-pond-sound {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 0 10px;
-  border: 1px solid color-mix(in srgb, var(--footer-foreground) 22%, transparent);
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--footer) 70%, transparent);
-  backdrop-filter: blur(4px);
-  font: 500 11px/1 var(--face-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--footer-foreground);
-  cursor: pointer;
-}
-.sk-pond-sound[aria-pressed="true"] {
-  border-color: var(--c-accent);
-}
 @media (max-width: 639px) {
   .sk-pond {
     height: 112px;

@@ -34,7 +34,8 @@ Values are as computed by Chromium. heyalok reports colours in `lab()` / `oklab(
 | D17 | No kanji anywhere; the footer key legend (⌘K / M / D) and the first-visit brush hints are removed. The shortcuts still work. | Owner's request (2026-12-03). |
 | D18 | **Sakura is the default mode** (`DEFAULT_MODE`). Ink is one click or `m` away, and a stored choice still wins. | Owner's request (2026-12-03). |
 | D19 | Home gets a Certifications section (3 tiles, link to all). Home sections are shortened: 4 projects with no stack chips, 3 work items, 3 commits, 3 certifications. | Owner's request (2026-12-03): a shorter landing page. |
-| D20 | Koi pond rewritten: koi have a follow-the-leader spine that undulates, tapered bodies, translucent fins, kohaku/shōwa/ogon/asagi patterns, soft floor shadows, caustic light, lily pads with lotus, sparkles. Clicks and mouse moves make ripples that the fish flee. **Sound** is synthesised with Web Audio (no files): a drop on each click, plus an ambient water bed behind a "Pond sound" toggle (`aria-pressed`, remembered, off by default, paused when the tab is hidden). | Owner's request (2026-12-03). No audio plays before a user gesture, so there is no autoplay. |
+| D20 | Koi pond rewritten: koi have a follow-the-leader spine that undulates, tapered bodies, translucent fins, kohaku/shōwa/ogon/asagi patterns, soft floor shadows, caustic light, lily pads with lotus, sparkles. Clicks and mouse moves make ripples that the fish flee. No sound (added, then removed at the owner's request). | Owner's request (2026-12-03). |
+| D21 | The Home quote section ("Mechatronics means…") is removed, with its styles and the `profile.quote` field. | Owner's request (2026-12-03). |
 
 ## Gap table
 Severity: **M** = major, **m** = minor. Decision: *match* / *adapt* / *beat it* / *keep ours*.

@@ -68,7 +68,7 @@ test("hero name appears exactly once in the text", async ({ page }) => {
   for (const mode of ["ink", "sakura"]) {
     await page.goto(`/?mode=${mode}`);
     const text = await page.locator("main").innerText();
-    expect(text.match(/Dharmaraj Aparadh/g)?.length ?? 0).toBeLessThanOrEqual(2); // hero + quote attribution
+    expect(text.match(/Dharmaraj Aparadh/g)?.length ?? 0).toBeLessThanOrEqual(2); // hero + footer
     const h1 = await page.locator("h1").allTextContents();
     expect(h1).toHaveLength(1);
     expect(h1[0].replace(/\s+/g, " ").trim()).toBe("Dharmaraj Aparadh");

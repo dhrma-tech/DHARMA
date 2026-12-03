@@ -27,7 +27,6 @@ export const SiteSchema = z.object({
   yearsExperience: z.number(),
   resumeUrl: z.string(),
   siteUrl: z.url(),
-  quote: z.object({ text: z.string().min(1), attribution: z.string().min(1) }),
   /** What I'm building now, in display order; slug links to /projects/<slug>. */
   nowBuilding: z.array(z.object({ name: z.string().min(1), slug: z.string().min(1), note: z.string() })).min(1),
 });

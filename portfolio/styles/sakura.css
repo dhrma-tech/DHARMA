@@ -617,45 +617,6 @@
   }
 }
 
-/* ---------- Quote (Sakura): big, centred, words fade in ---------- */
-[data-mode="sakura"] .quote-sec {
-  padding: 56px 24px;
-  border-block: 1px dashed var(--c-subtle);
-}
-[data-mode="sakura"] .quote {
-  text-align: center;
-}
-[data-mode="sakura"] .quote blockquote p {
-  max-width: 900px;
-  margin: 0 auto;
-  font-size: clamp(24px, 3vw, 36px);
-  line-height: 1.3;
-}
-[data-mode="sakura"] .quote .word {
-  display: inline-block;
-  white-space: pre;
-}
-[data-mode="sakura"] .quote[data-seen="1"] .word {
-  animation: one-fade 280ms var(--ease-soft) both;
-  animation-delay: calc(var(--w) * 60ms);
-}
-[data-mode="sakura"] .quote figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-[data-mode="sakura"] .quote figcaption::before,
-[data-mode="sakura"] .quote figcaption::after {
-  content: "";
-  width: 48px;
-  height: 1px;
-  background: var(--c-subtle);
-}
-
 /* ---------- Contact / buttons ---------- */
 [data-mode="sakura"] .contact-lead {
   font-family: var(--face-display);

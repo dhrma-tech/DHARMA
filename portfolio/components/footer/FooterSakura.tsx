@@ -18,7 +18,7 @@ export default function FooterSakura({ updated, items }: { updated: string | nul
   const p = getProfile();
   return (
     <footer className="footer-sk">
-      <div className="sk-pond" data-art-slot="pond" />
+      <div className="sk-pond" data-art-slot="pond" aria-hidden="true" />
       <div className="footer-sk-inner">
         <div className="footer-sk-brand">
           <p className="sk-display footer-sk-name">{p.name}</p>

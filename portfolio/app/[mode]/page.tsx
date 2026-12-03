@@ -12,7 +12,6 @@ import ContributionGrid, { ContributionSkeleton } from "@/components/sections/Co
 import RecentlyShipped from "@/components/sections/RecentlyShipped";
 import LiveFromOne from "@/components/LiveFromOne";
 import Ask from "@/components/Ask";
-import QuoteBlock from "@/components/sections/QuoteBlock";
 import Contact from "@/components/Contact";
 import Certifications from "@/components/sections/Certifications";
 import { getCertifications, getExperience, getNow, getProfile, getProjects, getStats, isAskAvailable } from "@/lib/data";
@@ -101,8 +100,6 @@ export default async function Home() {
       )}
 
       {askOn && <Ask index={next()} />}
-
-      <QuoteBlock text={profile.quote.text} attribution={profile.quote.attribution} />
 
       <Contact index={next()} />
     </main>

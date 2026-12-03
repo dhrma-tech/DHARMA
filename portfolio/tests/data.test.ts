@@ -118,7 +118,6 @@ describe("content validates", () => {
     const p = getProfile();
     expect(p.name).toBe("Dharmaraj Aparadh");
     expect(p.legalName).toContain("Aparadh");
-    expect(p.quote.text.length).toBeGreaterThan(0);
   });
 
   it("data files parse", () => {

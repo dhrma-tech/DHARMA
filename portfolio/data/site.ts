@@ -29,9 +29,4 @@ export const site: Site = {
     { name: "Crabwalk", slug: "crabwalk", note: "Leading a Konkan tourism startup with the college ISC" },
     { name: "Rocky", slug: "rocky", note: "Local-first AI work memory" },
   ],
-  // Home quote block, taken from the bio above.
-  quote: {
-    text: "Mechatronics means I think in real systems, not just code.",
-    attribution: "Dharmaraj Aparadh",
-  },
 };

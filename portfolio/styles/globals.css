@@ -891,20 +891,6 @@ a.now-building-name:focus-visible {
   --cell: 9px;
 }
 
-/* ---------- Quote ---------- */
-.quote blockquote p {
-  font-family: var(--face-display);
-  text-wrap: balance;
-}
-.quote .word {
-  display: inline;
-}
-.quote figcaption {
-  margin-top: 16px;
-  font: 400 13px/1.4 var(--face-label);
-  color: var(--c-muted);
-}
-
 /* ---------- Contact ---------- */
 .contact-lead {
   font: 800 clamp(36px, 6vw, 48px) / 1.05 var(--face-display);
@@ -1276,17 +1262,6 @@ a.now-building-name:focus-visible {
 [data-mode="ink"] .page .sec {
   padding-inline: 0;
 }
-[data-mode="ink"] .quote-sec {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 48px 24px;
-}
-[data-mode="ink"] .quote blockquote p {
-  font-size: clamp(26px, 4vw, 34px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
 
 /* Hero (Ink) */
 .hero-ink {
@@ -1499,7 +1474,6 @@ a.now-building-name:focus-visible {
 .home > [data-area="github"],
 .home > [data-area="one"],
 .home > [data-area="ask"],
-.home > [data-area="quote"],
 .home > [data-area="contact"] {
   content-visibility: auto;
   contain-intrinsic-size: auto 480px;

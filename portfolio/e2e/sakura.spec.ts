@@ -42,18 +42,10 @@ test.describe("Sakura art", () => {
 });
 
 test.describe("seasons", () => {
-  test("koi pond: click makes a ripple, sound toggle is a remembered pressed button", async ({ page }) => {
+  test("koi pond is decorative and has no sound control", async ({ page }) => {
     await page.goto("/");
-    const btn = page.getByRole("button", { name: "Pond sound" });
-    await expect(btn).toHaveAttribute("aria-pressed", "false", { timeout: 15000 });
-    const pond = page.locator(".sk-koi");
-    await pond.scrollIntoViewIfNeeded();
-    await pond.click({ position: { x: 200, y: 60 } });
-    await btn.click();
-    await expect(btn).toHaveAttribute("aria-pressed", "true");
-    expect(await page.evaluate(() => localStorage.getItem("pond-sound"))).toBe("on");
-    await page.reload();
-    await expect(page.getByRole("button", { name: "Pond sound" })).toHaveAttribute("aria-pressed", "true", { timeout: 15000 });
+    await expect(page.locator("[data-sakura-art=koi]")).toBeAttached({ timeout: 15000 });
+    await expect(page.locator(".sk-pond button")).toHaveCount(0);
   });
 
   test("default season follows the month, set before paint", async ({ page }) => {

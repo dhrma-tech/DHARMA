@@ -15,7 +15,7 @@ function useReveal(active: boolean) {
     if (!active) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const vh = window.innerHeight;
-    const els = Array.from(document.querySelectorAll<HTMLElement>("main .sec, main .tile, main .pcard, main .index-table > li, main .quote, main .page-intro ~ *"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>("main .sec, main .tile, main .pcard, main .index-table > li, main .page-intro ~ *"));
     const pending: HTMLElement[] = [];
     for (const el of els) {
       // Only below the fold: content already on screen is never hidden (no LCP cost).

@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { makeRng } from "@/lib/rng";
-import { plop, startAmbient, stopAmbient } from "./pond-audio";
 import { useActive, useReducedMotion } from "./useArt";
 
 // Koi pond: koi with a flexible spine (the body undulates as they swim), tapered bodies,
@@ -275,36 +274,10 @@ function lilyPad(ctx: CanvasRenderingContext2D, x: number, y: number, r: number,
   ctx.restore();
 }
 
-const SOUND_KEY = "pond-sound";
-
 export default function Koi() {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const active = useActive(ref);
-  // Remembered sound choice (client-only chunk, so reading storage here is safe). Browsers
-  // still hold audio until the visitor's first click or key press.
-  const [sound, setSound] = useState(() => {
-    try {
-      return localStorage.getItem(SOUND_KEY) === "on";
-    } catch {
-      return false;
-    }
-  });
-
-  useEffect(() => {
-    if (!sound || !active) {
-      stopAmbient();
-      return;
-    }
-    const onVis = () => (document.visibilityState === "visible" ? startAmbient() : stopAmbient());
-    startAmbient();
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      document.removeEventListener("visibilitychange", onVis);
-      stopAmbient();
-    };
-  }, [sound, active]);
-
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
@@ -394,7 +367,6 @@ export default function Koi() {
     const onDown = (e: PointerEvent) => {
       const p = local(e);
       ripples.push({ ...p, t0: performance.now(), big: true });
-      plop();
       if (reduced || !active) frame(performance.now(), 0);
     };
     let lastTrail = 0;
@@ -436,27 +408,5 @@ export default function Koi() {
     };
   }, [reduced, active]);
 
-  const toggle = () => {
-    const next = !sound;
-    setSound(next);
-    if (next) plop(0.6);
-    try {
-      localStorage.setItem(SOUND_KEY, next ? "on" : "off");
-    } catch {
-      /* storage blocked */
-    }
-  };
-
-  return (
-    <>
-      <canvas ref={ref} className="sk-koi" aria-hidden="true" data-sakura-art="koi" />
-      <button type="button" className="sk-pond-sound" aria-pressed={sound} title={sound ? "Turn pond sound off" : "Turn pond sound on"} onClick={toggle} data-sakura-art="pond-sound">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M11 5 6 9H3v6h3l5 4z" />
-          {sound ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="m22 9-6 6M16 9l6 6" />}
-        </svg>
-        <span>Pond sound</span>
-      </button>
-    </>
-  );
+  return <canvas ref={ref} className="sk-koi" aria-hidden="true" data-sakura-art="koi" />;
 }
