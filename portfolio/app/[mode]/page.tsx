@@ -22,7 +22,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const FEATURED_ON_HOME = 5;
+// Every featured project (featuredOrder); the bento stretches leftovers so rows stay full.
+const FEATURED_ON_HOME = 6;
 const EXPERIENCE_ON_HOME = 4;
 
 export default async function Home() {

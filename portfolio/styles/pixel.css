@@ -831,3 +831,33 @@
 [data-mode="pixel"] .case-facts {
   max-width: 760px;
 }
+
+/* Bento: no empty cells whatever the count. Tablet rows hold 2 cards after the lead,
+   desktop rows hold 4 after the first block (lead 2×2 + 4). Leftover cards stretch. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .bento > .pcard:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1280px) {
+  /* 1 leftover: full row, laid out sideways */
+  .bento > .pcard:last-child:nth-child(4n + 2):nth-child(n + 6) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .bento > .pcard:last-child:nth-child(4n + 2):nth-child(n + 6) .cover {
+    flex: 0 0 40%;
+    border-bottom: 0;
+    border-right: 1px dashed var(--c-subtle);
+  }
+  /* 2 leftovers: half each */
+  .bento > .pcard:nth-last-child(2):nth-child(4n + 2):nth-child(n + 6),
+  .bento > .pcard:nth-last-child(2):nth-child(4n + 2):nth-child(n + 6) + .pcard {
+    grid-column: span 6;
+  }
+  /* 3 leftovers: thirds */
+  .bento > .pcard:nth-last-child(3):nth-child(4n + 2):nth-child(n + 6),
+  .bento > .pcard:nth-last-child(3):nth-child(4n + 2):nth-child(n + 6) ~ .pcard {
+    grid-column: span 4;
+  }
+}
