@@ -46,7 +46,7 @@ export default async function ContributionGrid() {
 
   return (
     <InView className="cg" role="figure" aria-label={`${cal.total} GitHub contributions in the last year, active on ${active} days`}>
-      <div className="cg-scroll">
+      <div className="cg-scroll" tabIndex={0} role="region" aria-label="Contribution calendar (scrolls sideways)">
         <div className="cg-inner">
           <div className="cg-months" aria-hidden="true">
             {labels.map((l, w) => (

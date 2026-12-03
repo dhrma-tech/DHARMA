@@ -1,0 +1,81 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("keyboard", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+  });
+
+  test("m toggles the mode and stores it", async ({ page, context }) => {
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-mode", "ink");
+    await page.keyboard.press("m");
+    await expect(html).toHaveAttribute("data-mode", "pixel");
+    await expect(page.locator(".banner")).toHaveCount(1);
+    expect((await context.cookies()).find((c) => c.name === "mode")?.value).toBe("pixel");
+    await page.keyboard.press("m");
+    await expect(html).toHaveAttribute("data-mode", "ink");
+    await expect(page.locator(".banner")).toHaveCount(0);
+  });
+
+  test("d toggles the theme and stores it", async ({ page }) => {
+    const html = page.locator("html");
+    const before = (await html.getAttribute("class"))?.includes("dark") ? "dark" : "light";
+    const after = before === "dark" ? "light" : "dark";
+    await page.keyboard.press("d");
+    await expect(html).toHaveClass(new RegExp(`\\b${after}\\b`));
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe(after);
+  });
+
+  test("the segmented control switches mode and reports state", async ({ page }) => {
+    const pixel = page.getByRole("radio", { name: "Pixel" });
+    await pixel.click();
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "pixel");
+    await expect(pixel).toHaveAttribute("aria-checked", "true");
+    await expect(page.getByRole("radio", { name: "Ink" })).toHaveAttribute("aria-checked", "false");
+  });
+
+  test("Ctrl+K opens the palette, typing does not trigger m/d, Esc closes and restores focus", async ({ page }) => {
+    await page.getByRole("button", { name: /command palette/i }).focus();
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog", { name: "Command palette" });
+    await expect(dialog).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "Search commands" })).toBeFocused();
+    await page.keyboard.type("md");
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "ink");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /command palette/i })).toBeFocused();
+  });
+
+  test("palette navigates to a project and can switch mode", async ({ page }) => {
+    await page.keyboard.press("Control+k");
+    await expect(page.getByRole("combobox", { name: "Search commands" })).toBeFocused();
+    await page.keyboard.type("steve");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/projects\/steve$/);
+    await page.keyboard.press("Control+k");
+    await expect(page.getByRole("combobox", { name: "Search commands" })).toBeFocused();
+    await page.keyboard.type("switch to pixel");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "pixel");
+  });
+});
+
+test("hero name appears exactly once in the text", async ({ page }) => {
+  for (const mode of ["ink", "pixel"]) {
+    await page.goto(`/?mode=${mode}`);
+    const text = await page.locator("main").innerText();
+    expect(text.match(/Dharmaraj Aparadh/g)?.length ?? 0).toBeLessThanOrEqual(2); // hero + quote attribution
+    const h1 = await page.locator("h1").allTextContents();
+    expect(h1).toHaveLength(1);
+    expect(h1[0].replace(/\s+/g, " ").trim()).toBe("Dharmaraj Aparadh");
+  }
+});
+
+test("project titles are never glued to their year", async ({ page }) => {
+  await page.goto("/projects?mode=ink");
+  const titles = await page.locator(".prow-title").allTextContents();
+  expect(titles.length).toBeGreaterThan(0);
+  for (const t of titles) expect(t).toMatch(/\S · \d{4}$/);
+});

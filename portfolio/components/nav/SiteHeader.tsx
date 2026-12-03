@@ -14,7 +14,7 @@ export default function SiteHeader({ items }: { items: NavItem[] }) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link href="/" className="wordmark" aria-label="Dharmaraj Aparadh, home">
+        <Link href="/" className="wordmark" aria-label="@dharma: Dharmaraj Aparadh, home">
           @dharma
         </Link>
         <nav aria-label="Primary" className="site-nav">

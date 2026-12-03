@@ -20,17 +20,16 @@ export function PaletteButton({ className }: { className?: string }) {
     <button
       type="button"
       onClick={() => setPaletteOpen(true)}
-      aria-label="Open command palette (Ctrl+K or ⌘K)"
       aria-haspopup="dialog"
+      title="Command palette (Ctrl+K or ⌘K)"
       className={`palette-btn ${className ?? ""}`}
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <circle cx="11" cy="11" r="7" />
         <path d="m20 20-3.5-3.5" />
       </svg>
-      <kbd className="kbd" aria-hidden="true">
-        ⌘K
-      </kbd>
+      <span className="sr-only">Open command palette</span>
+      <kbd className="kbd">⌘K</kbd>
     </button>
   );
 }

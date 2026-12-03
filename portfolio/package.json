@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "index-content": "tsx --tsconfig tsconfig.json scripts/index-content.ts"
+    "index-content": "tsx --tsconfig tsconfig.json scripts/index-content.ts",
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.30.0",
