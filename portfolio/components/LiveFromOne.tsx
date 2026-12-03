@@ -1,64 +1,35 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { ago, parseOneStats, type OneStats } from "@/lib/oneStats";
-
-const ONE_URL = process.env.NEXT_PUBLIC_ONE_URL?.replace(/\/$/, "") ?? "";
+import { ago } from "@/lib/oneStats";
+import type { OneStats } from "@/lib/data";
 
 /**
- * Live from ONE: a few stat chips + "updated 3 min ago" + a 12-week mini grid.
- * Data comes from ONE's public endpoint, which only exposes stats switched on in ONE.
- * Fails silently: if ONE is down, unset or returns nothing, the widget renders nothing.
+ * Live from ONE: stat chips, current focus, "updated N min ago" and a 12-week mini grid.
+ * Fed on the server by getStats().one (ISR, 5 min). ONE only exposes stats Dharma
+ * switched on; if ONE is unset, down or empty the data is null and nothing renders.
  */
-export default function LiveFromOne() {
-  const [stats, setStats] = useState<OneStats | null>(null);
-
-  useEffect(() => {
-    if (!ONE_URL) return;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    fetch(`${ONE_URL}/api/public-stats`, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((body) => setStats(parseOneStats(body)))
-      .catch(() => setStats(null))
-      .finally(() => clearTimeout(timer));
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, []);
-
+export default function LiveFromOne({ stats, headingLevel = 3 }: { stats: OneStats | null; headingLevel?: 2 | 3 }) {
   if (!stats) return null;
   const updated = ago(stats.updatedAt);
-
+  const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <div className="mt-10" aria-label="Live progress from ONE">
-      <h3 className="mb-3 font-mono text-[13px] text-muted">
-        live from ONE
+    <div className="one-live" aria-label="Live progress from ONE">
+      <H className="sub-label">
+        Live from ONE
         {updated ? <span> · updated {updated}</span> : null}
-      </h3>
-      {stats.focus ? <p className="mb-3 text-[15px]">{stats.focus}</p> : null}
+      </H>
+      {stats.focus ? <p className="one-focus">{stats.focus}</p> : null}
       {stats.chips.length ? (
-        <ul className="flex flex-wrap gap-2">
+        <ul className="one-chips">
           {stats.chips.map((c) => (
-            <li key={c.key} className="rounded-md border border-subtle bg-surface px-3 py-1.5 text-[14px]">
-              <span className="font-mono text-fg">{c.value}</span> <span className="text-muted">{c.label}</span>
+            <li key={c.key} className="chip">
+              <span className="one-chip-value">{c.value}</span> <span className="one-chip-label">{c.label}</span>
             </li>
           ))}
         </ul>
       ) : null}
       {stats.grid.length ? (
-        <div
-          className="mt-4 grid w-max grid-flow-col grid-rows-7 gap-[3px]"
-          role="img"
-          aria-label={`${stats.grid.filter((l) => l > 0).length} active days in the last ${stats.grid.length} days`}
-        >
+        <div className="one-grid" role="img" aria-label={`${stats.grid.filter((l) => l > 0).length} active days in the last ${stats.grid.length} days`}>
           {stats.grid.map((l, i) => (
-            <span
-              key={i}
-              className="block h-[9px] w-[9px] rounded-[2px]"
-              style={{ backgroundColor: l === 0 ? "rgb(var(--subtle))" : `rgb(var(--accent) / ${0.25 + l * 0.18})` }}
-            />
+            <span key={i} className={`cg-cell static l${l}`} />
           ))}
         </div>
       ) : null}

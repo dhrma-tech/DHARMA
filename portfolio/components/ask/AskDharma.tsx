@@ -5,7 +5,6 @@ import { useRef, useState, type FormEvent } from "react";
 import { track } from "@vercel/analytics";
 import { SOURCES_HEADER, STARTER_QUESTIONS, isRefusal } from "@/lib/ai/constants";
 import type { SourceLink } from "@/lib/ai/prompt";
-import { PREFILL_EVENT, type PrefillDetail } from "@/components/contact/prefill";
 
 type State =
   | { status: "idle" }
@@ -30,13 +29,13 @@ function readSources(res: Response): SourceLink[] {
   }
 }
 
-function handOffToContact(question: string) {
-  const detail: PrefillDetail = { message: `Hi Dharma — I asked your site: "${question}"\n\n`, source: "ask-dharma-handoff" };
-  window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail }));
-  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+/** mailto: with the unanswered question in the body; the visitor sends it themselves. */
+function handOffHref(email: string, question: string) {
+  const params = new URLSearchParams({ subject: "Question from your portfolio", body: `Hi Dharma, I asked your site: "${question}"\n\n` });
+  return `mailto:${email}?${params.toString().replace(/\+/g, "%20")}`;
 }
 
-export default function AskDharma() {
+export default function AskDharma({ email }: { email: string }) {
   const [state, setState] = useState<State>({ status: "idle" });
   const [input, setInput] = useState("");
   const abortRef = useRef<AbortController | null>(null);
@@ -151,13 +150,13 @@ export default function AskDharma() {
           </>
         )}
         {(refused || state.status === "error") && (
-          <button
-            type="button"
-            onClick={() => handOffToContact(state.question)}
-            className="mt-3 text-[15px] text-fg underline decoration-accent decoration-2 underline-offset-4"
+          <a
+            href={handOffHref(email, state.question)}
+            onClick={() => track("contact_submit", { source: "ask-dharma-handoff" })}
+            className="mt-3 inline-block text-[15px] text-fg underline decoration-accent decoration-2 underline-offset-4"
           >
-            Ask Dharma directly →
-          </button>
+            Email Dharma this question →
+          </a>
         )}
       </div>
     </div>

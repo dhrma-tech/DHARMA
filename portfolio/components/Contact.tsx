@@ -1,34 +1,34 @@
-import { site } from "@/data/site";
+import { getProfile } from "@/lib/data";
 import Section from "@/components/ui/Section";
-import TextLink from "@/components/ui/TextLink";
-import ContactForm from "@/components/contact/ContactForm";
+import CopyEmail from "@/components/ui/CopyEmail";
 
-const SOCIALS = [
-  { label: "GitHub", href: site.socials.github },
-  { label: "LinkedIn", href: site.socials.linkedin },
-  { label: "X", href: site.socials.x },
-  { label: "Resume", href: site.resumeUrl },
-];
-
-export default function Contact() {
+/** No form: mailto, copy-to-clipboard, socials and the resume. Works without JS. */
+export default function Contact({ index }: { index?: number }) {
+  const p = getProfile();
+  const socials = [
+    { label: "GitHub", href: p.socials.github },
+    { label: "LinkedIn", href: p.socials.linkedin },
+    { label: "X", href: p.socials.x },
+  ];
   return (
-    <Section id="contact" label="contact">
-      <p className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-fg sm:text-5xl">
-        Let&apos;s build something.
+    <Section id="contact" label="contact" index={index}>
+      <p className="contact-lead">Let&apos;s build something.</p>
+      <p className="contact-email">
+        <a href={`mailto:${p.email}`}>{p.email}</a>
       </p>
-      <a
-        href={`mailto:${site.email}`}
-        className="mt-6 inline-block break-all text-xl font-medium text-fg underline decoration-subtle decoration-2 underline-offset-[6px] transition-colors hover:decoration-accent sm:text-2xl"
-      >
-        {site.email}
-      </a>
-
-      <ContactForm />
-
-      <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-1">
-        {SOCIALS.map((link) => (
-          <li key={link.label}>
-            <TextLink href={link.href}>{link.label}</TextLink>
+      <div className="contact-actions">
+        <CopyEmail email={p.email} className="btn" />
+        <a href={p.resumeUrl} className="btn btn-ghost">
+          Resume (PDF)
+        </a>
+      </div>
+      <ul className="contact-socials" aria-label="Elsewhere">
+        {socials.map((s) => (
+          <li key={s.label}>
+            <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-link">
+              {s.label}
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
           </li>
         ))}
       </ul>

@@ -1,21 +1,25 @@
 export interface NavItem {
   label: string;
   href: string;
-  /** Section id used for active-state tracking; absent for page links. */
-  section?: string;
 }
 
-const ALL_ITEMS: NavItem[] = [
-  { label: "About", href: "#about", section: "about" },
-  { label: "Projects", href: "#projects", section: "projects" },
-  { label: "Work", href: "#work", section: "work" },
-  { label: "Writing", href: "#writing", section: "writing" },
-  { label: "Stack", href: "#stack", section: "stack" },
-  { label: "Contact", href: "#contact", section: "contact" },
-  { label: "Resume", href: "/resume" },
-];
+/** One name per page, used in the nav, palette, footer, titles and sitemap. */
+export const PAGES = {
+  home: { label: "Home", href: "/" },
+  projects: { label: "Projects", href: "/projects" },
+  work: { label: "Work", href: "/work" },
+  writing: { label: "Writing", href: "/writing" },
+  about: { label: "About", href: "/about" },
+  now: { label: "Now", href: "/now" },
+} as const satisfies Record<string, NavItem>;
 
-/** Writing is hidden until at least one post exists (spec §4). */
+/** Writing stays hidden until the first post exists (the page itself always resolves). */
 export function getNavItems({ hasWriting }: { hasWriting: boolean }): NavItem[] {
-  return ALL_ITEMS.filter((item) => hasWriting || item.section !== "writing");
+  const { home, projects, work, writing, about, now } = PAGES;
+  return [home, projects, work, ...(hasWriting ? [writing] : []), about, now];
+}
+
+/** Active when the path is the item or below it ("/" only matches itself). */
+export function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }

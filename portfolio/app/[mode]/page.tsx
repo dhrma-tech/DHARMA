@@ -1,0 +1,94 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Variant from "@/components/mode/Variant";
+import HeroInk from "@/components/home/HeroInk";
+import HeroPixel from "@/components/home/HeroPixel";
+import Section, { PillLink } from "@/components/ui/Section";
+import ProjectRows from "@/components/projects/ProjectRows";
+import ProjectBento from "@/components/projects/ProjectBento";
+import ExperienceIndex from "@/components/sections/ExperienceIndex";
+import ContributionGrid, { ContributionSkeleton } from "@/components/sections/ContributionGrid";
+import RecentlyShipped from "@/components/sections/RecentlyShipped";
+import LiveFromOne from "@/components/LiveFromOne";
+import Ask from "@/components/Ask";
+import QuoteBlock from "@/components/sections/QuoteBlock";
+import Contact from "@/components/Contact";
+import { getExperience, getNow, getProfile, getProjects, getStats, isAskAvailable } from "@/lib/data";
+
+// Now, availability, GitHub and ONE stats are live; refresh every 5 minutes.
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const FEATURED_ON_HOME = 5;
+const EXPERIENCE_ON_HOME = 4;
+
+export default async function Home() {
+  const profile = getProfile();
+  const [now, stats, askOn] = await Promise.all([getNow(), getStats(), isAskAvailable()]);
+  const projects = getProjects();
+  const featured = projects.filter((p) => p.featured).slice(0, FEATURED_ON_HOME);
+  const building = projects.find((p) => p.title.toLowerCase() === now.building.trim().toLowerCase()) ?? null;
+  const experience = getExperience().slice(0, EXPERIENCE_ON_HOME);
+
+  // Section numbers follow what is actually shown.
+  let n = 0;
+  const next = () => ++n;
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.legalName,
+    alternateName: profile.name,
+    url: profile.siteUrl,
+    image: `${profile.siteUrl}/profile.jpeg`,
+    jobTitle: profile.role,
+    description: profile.tagline,
+    email: `mailto:${profile.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Ratnagiri", addressRegion: "Maharashtra", addressCountry: "IN" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Government College of Engineering, Ratnagiri" },
+    sameAs: [profile.socials.github, profile.socials.linkedin, profile.socials.x],
+  };
+
+  return (
+    <main id="main" className="home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+
+      <Variant
+        ink={<HeroInk profile={profile} now={now} building={building} />}
+        pixel={<HeroPixel profile={profile} now={now} building={building} />}
+      />
+
+      <Section id="projects" label="projects" index={next()} action={<PillLink href="/projects">All {projects.length} projects</PillLink>}>
+        <Variant ink={<ProjectRows projects={featured} />} pixel={<ProjectBento projects={featured} />} />
+      </Section>
+
+      <Section id="work" label="work" index={next()} action={<PillLink href="/work">All work</PillLink>}>
+        <ExperienceIndex entries={experience} />
+      </Section>
+
+      {(stats.contributions || stats.shipped.length > 0) && (
+        <Section id="github" label="github" index={next()}>
+          <Suspense fallback={<ContributionSkeleton />}>
+            <ContributionGrid />
+          </Suspense>
+          <RecentlyShipped />
+        </Section>
+      )}
+
+      {stats.one && (
+        <Section id="one" label="live from ONE" index={next()}>
+          <LiveFromOne stats={stats.one} />
+        </Section>
+      )}
+
+      {askOn && <Ask index={next()} />}
+
+      <QuoteBlock text={profile.quote.text} attribution={profile.quote.attribution} />
+
+      <Contact index={next()} />
+    </main>
+  );
+}

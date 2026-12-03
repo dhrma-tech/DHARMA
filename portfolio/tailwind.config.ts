@@ -1,46 +1,36 @@
 import type { Config } from "tailwindcss";
 
+// Colours map to the neutral --c-* layer that each display mode (Ink / Pixel) fills.
+// color-mix keeps Tailwind's /<alpha> modifiers working with hex and translucent tokens.
+const c = (name: string) => `color-mix(in srgb, var(--c-${name}) calc(<alpha-value> * 100%), transparent)`;
+
 const config: Config = {
   darkMode: "class",
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./components/**/*.{js,ts,jsx,tsx,mdx}", "./app/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        bg: "rgb(var(--bg) / <alpha-value>)",
-        fg: "rgb(var(--fg) / <alpha-value>)",
-        muted: "rgb(var(--muted) / <alpha-value>)",
-        subtle: "rgb(var(--subtle) / <alpha-value>)",
-        surface: "rgb(var(--surface) / <alpha-value>)",
-        accent: "rgb(var(--accent) / <alpha-value>)",
+        bg: c("bg"),
+        fg: c("fg"),
+        muted: c("muted"),
+        subtle: c("subtle"),
+        surface: c("surface"),
+        accent: c("accent"),
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-inter)", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--face-body)"],
+        display: ["var(--face-display)"],
+        mono: ["var(--face-mono)"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       animation: {
-        type: "type 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both",
-        blink: "blink 1s steps(1, end) infinite",
-        rise: "rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
-        pop: "pop 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        type: "one-type-x 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both",
+        blink: "one-blink 1s steps(1, end) infinite",
       },
       keyframes: {
-        rise: {
-          "0%": { transform: "translateY(0.35em)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
-        pop: {
-          "0%": { transform: "scale(0.9)", opacity: "0" },
-          "100%": { transform: "scale(1)", opacity: "1" },
-        },
-        eq: {
-          "0%": { transform: "scaleY(0.25)" },
-          "100%": { transform: "scaleY(1)" },
+        "one-type-x": {
+          "0%": { transform: "scaleX(0)" },
+          "60%, 100%": { transform: "scaleX(1)" },
         },
       },
     },
