@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { NowData, Profile } from "@/lib/data";
-import BannerSlot from "@/components/art/BannerSlot";
 import NowBuilding, { type BuildingItem } from "./NowBuilding";
 
 function Social({ href, label }: { href: string; label: string }) {
@@ -14,21 +13,19 @@ function Social({ href, label }: { href: string; label: string }) {
   );
 }
 
-/** Sakura hero: banner scene, sakura avatar over its corner, intro tile + status tile. */
+/**
+ * Sakura hero: banner scene, portrait over its corner, intro + status tiles and (≥1280px)
+ * the sakura tree with the tanuki in its own grid area. The art itself is lazy (SakuraArt)
+ * and portals into the [data-art-slot] boxes, which reserve the space (no layout shift).
+ */
 export default function HeroSakura({ profile, now, building }: { profile: Profile; now: NowData; building: BuildingItem[] }) {
   return (
     <section id="hero" aria-labelledby="hero-name" className="hero-sk" data-area="hero">
+      <div className="sk-sky" data-art-slot="sky" aria-hidden="true" />
       <div className="hero-sk-banner">
-        <BannerSlot />
-        <Image
-          src="/avatar-pixel.png"
-          alt={`Sakura portrait of ${profile.name}`}
-          width={96}
-          height={96}
-          priority
-          unoptimized
-          className="hero-sk-avatar"
-        />
+        <div className="sk-bn-slot" data-art-slot="banner" aria-hidden="true" />
+        <div className="sk-corner-slot" data-art-slot="corner" aria-hidden="true" />
+        <Image src="/profile.jpeg" alt={`Portrait of ${profile.name}`} width={112} height={112} priority sizes="112px" className="hero-sk-avatar" />
       </div>
       <div className="hero-sk-grid">
         <div className="tile hero-sk-intro">
@@ -58,6 +55,7 @@ export default function HeroSakura({ profile, now, building }: { profile: Profil
           <NowBuilding items={building} detailed />
           <p className="sk-label hero-sk-loc">{profile.location}</p>
         </div>
+        <div className="sk-tree-slot" data-art-slot="tree" />
       </div>
     </section>
   );

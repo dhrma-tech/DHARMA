@@ -1,8 +1,9 @@
 /* =====================================================================
-   Pixel mode. Tokens come from styles/sakura-tokens.css (ONE's tokens.css);
-   this file maps them onto the portfolio's --c-* layer and styles the
-   bento layout, blueprint frames, pixel type and motion hooks.
-   Everything is scoped to [data-mode="sakura"].
+   Sakura mode. Base tokens come from styles/sakura-tokens.css (ONE's
+   tokens.css); this file maps them onto the portfolio's --c-* layer and
+   styles the bento layout, ink frames, type and section hooks. The art
+   (tree, banner, particles, tanuki, koi, foliage, seasons) is styled in
+   styles/sakura-art.css. Everything is scoped to [data-mode="sakura"].
    ===================================================================== */
 
 :root[data-mode="sakura"] {
@@ -11,21 +12,30 @@
   --c-muted: var(--muted-foreground);
   --c-subtle: var(--border);
   --c-surface: var(--card);
-  --c-accent: #ff4f00; /* 6.37:1 on #000 */
-  --c-accent-text: #ff4f00;
-  --c-ring: #ff4f00;
+  /* Vermilion (shu-iro) accent, tuned for AA: 5.27:1 on #171717 cards, 6.2:1 on #000. */
+  --c-accent: #ee5a3f;
+  --c-accent-text: #ee5a3f;
+  --c-ring: #ee5a3f;
   --c-on-accent: #000000;
-  --cg-0: var(--contrib-0);
-  --cg-1: var(--contrib-1);
-  --cg-2: var(--contrib-2);
-  --cg-3: var(--contrib-3);
-  --cg-4: var(--contrib-4);
+  /* Contribution grid: 5-step blossom pinks (contrast vs bg 1.3 → 11.4, monotonic). */
+  --cg-0: #1f1f1f;
+  --cg-1: #4a1d32;
+  --cg-2: #80294f;
+  --cg-3: #c43f74;
+  --cg-4: #f7a8c4;
   --sk-max: 1440px;
   --sk-gap: 16px;
 }
 :root[data-mode="sakura"].light {
-  /* #FF4F00 is 2.96:1 on lavender: fills/dots keep it, text uses the darker orange. */
-  --c-accent-text: #b83a00;
+  /* #E8452C is 3.5:1 on lavender: fills, dots and the focus ring only; text uses #B9321F (5.3:1). */
+  --c-accent: #e8452c;
+  --c-ring: #b9321f;
+  --c-accent-text: #b9321f;
+  --cg-0: #e9e4ea;
+  --cg-1: #f6c3d6;
+  --cg-2: #ec8db1;
+  --cg-3: #d4507f;
+  --cg-4: #9e2350;
 }
 
 [data-mode="sakura"] body {
@@ -36,7 +46,7 @@
   --face-wordmark: var(--font-sakura-display), Georgia, serif;
 }
 
-/* Shared Pixel type helpers */
+/* Shared Sakura type helpers */
 .sk-display {
   font-family: var(--face-display);
   font-weight: 400;
@@ -181,19 +191,34 @@
   color: var(--c-accent-text);
 }
 [data-mode="sakura"] .sec-label {
-  font-family: var(--face-label);
-  font-size: 12px;
+  font-family: var(--face-display);
+  font-size: clamp(22px, 2vw, 26px);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: capitalize;
   color: var(--c-fg);
+}
+/* Kanji numeral as a small seal (decorative only, aria-hidden in the markup). */
+[data-mode="sakura"] .sec-kanji {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  vertical-align: 2px;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 70%, transparent);
+  border-radius: 3px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", var(--face-display), serif;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--c-accent-text);
 }
 [data-mode="sakura"] .sec-title {
   gap: 8px;
 }
-[data-mode="sakura"] .sec-title .sec-idx::after {
-  content: " ·";
-  color: var(--c-muted);
+[data-mode="sakura"] .sec-title {
+  align-items: baseline;
 }
 
 /* Pill: "SHOW ALL →" */
@@ -266,40 +291,31 @@
   }
 }
 
-/* ---------- Hero (Pixel) ---------- */
+/* ---------- Hero (Sakura) ---------- */
+.hero-sk {
+  position: relative;
+}
 .hero-sk-banner {
   position: relative;
 }
-.banner {
-  position: relative;
-  height: clamp(150px, 17vw, 240px);
-  overflow: hidden;
-  border: 1px dashed var(--c-subtle);
-  border-radius: var(--r-md);
-  background: var(--scene-sky);
-}
-.banner svg.scene {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
 .hero-sk-avatar {
   position: absolute;
+  z-index: 3;
   left: 24px;
-  bottom: -44px;
-  width: 96px;
-  height: 96px;
+  bottom: -48px;
+  width: 104px;
+  height: 104px;
   border: 4px solid var(--c-bg);
-  border-radius: var(--r-md);
+  border-radius: 50%;
   background: var(--c-surface);
-  image-rendering: pixelated;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--c-accent);
 }
 .hero-sk-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--sk-gap);
-  margin-top: 56px;
+  margin-top: 60px;
 }
 .hero-sk-intro {
   grid-column: 1 / -1;
@@ -319,10 +335,21 @@
     grid-column: span 4;
   }
 }
+/* ≥1280: the tree grows in its own grid area beside the tiles (no empty gutter, no narrow column). */
+@media (min-width: 1280px) {
+  .hero-sk-intro {
+    grid-column: span 6;
+  }
+  .hero-sk-status {
+    grid-column: span 3;
+  }
+}
 .hero-sk-name {
   margin-top: 6px;
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1;
+  font-size: clamp(40px, 5.4vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 .hero-sk-positioning {
@@ -480,7 +507,7 @@
   }
 }
 
-/* ---------- Index rows (Pixel) ---------- */
+/* ---------- Index rows (Sakura) ---------- */
 [data-mode="sakura"] .index-table {
   border: 1px dashed var(--c-subtle);
 }
@@ -565,7 +592,7 @@
   }
 }
 
-/* ---------- Contribution grid (Pixel): settle, +2ms per cell ---------- */
+/* ---------- Contribution grid (Sakura): settle, +2ms per cell ---------- */
 [data-mode="sakura"] .cg[data-seen="1"] .cg-grid {
   animation: none;
 }
@@ -599,7 +626,7 @@
   }
 }
 
-/* ---------- Quote (Pixel): big, centred, words fade in ---------- */
+/* ---------- Quote (Sakura): big, centred, words fade in ---------- */
 [data-mode="sakura"] .quote-sec {
   padding: 56px 24px;
   border-block: 1px dashed var(--c-subtle);
@@ -748,7 +775,7 @@
   font: 400 20px/1.25 var(--face-display);
 }
 
-/* ---------- Footer (Pixel): curved notch on the top edge ---------- */
+/* ---------- Footer (Sakura): curved notch on the top edge ---------- */
 .footer-sk {
   position: relative;
   margin-top: 64px;

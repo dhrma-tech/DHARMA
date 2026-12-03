@@ -2,6 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
+/** Decorative kanji numerals for Sakura section marks (aria-hidden, never carry meaning). */
+const KANJI = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+
 /**
  * One section markup for both modes.
  * Ink: lowercase mono label as the h2, calm column.
@@ -38,6 +41,7 @@ export default function Section({
           {index !== undefined && (
             <span className="sec-idx" aria-hidden="true">
               {String(index).padStart(2, "0")}
+              {KANJI[index] && <span className="sec-kanji">{KANJI[index]}</span>}
             </span>
           )}
           <span className="sec-label">{label}</span>
@@ -49,7 +53,7 @@ export default function Section({
   );
 }
 
-/** "Show all projects →" link: plain text link in Ink, pill with nudging arrow in Pixel. */
+/** "Show all projects →" link: plain text link in Ink, pill with nudging arrow in Sakura. */
 export function PillLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link href={href} className="pill">

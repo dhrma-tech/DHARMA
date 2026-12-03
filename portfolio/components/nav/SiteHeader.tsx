@@ -14,6 +14,9 @@ export default function SiteHeader({ items }: { items: NavItem[] }) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
+        {/* Sakura header framing (leaves + blossoms) portals in here; empty in Ink. */}
+        <span className="sk-foliage-slot sk-foliage-slot-l" data-art-slot="header-left" aria-hidden="true" />
+        <span className="sk-foliage-slot sk-foliage-slot-r" data-art-slot="header-right" aria-hidden="true" />
         <Link href="/" className="wordmark" aria-label="@dharma: Dharmaraj Aparadh, home">
           @dharma
         </Link>

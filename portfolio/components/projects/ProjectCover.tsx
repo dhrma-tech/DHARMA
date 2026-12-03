@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/lib/data";
-import { makeRng } from "@/components/art/primitives";
+import { makeRng } from "@/lib/rng";
 
 /**
  * Real screenshot when the project has one (live sites, captured with Playwright),
