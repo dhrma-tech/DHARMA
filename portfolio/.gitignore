@@ -43,3 +43,4 @@ next-env.d.ts
 
 # design captures of other sites: reference only, never committed
 /docs/sakura-ref/
+/docs/screenshots/v4/all/

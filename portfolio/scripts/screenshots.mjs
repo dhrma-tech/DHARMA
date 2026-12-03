@@ -42,6 +42,8 @@ for (const mode of MODES) {
       });
       await context.addCookies([{ name: "mode", value: mode, url: BASE }]);
       await context.addInitScript((t) => localStorage.setItem("theme", t), theme);
+      // Screenshots show the steady state, not the first-visit hints.
+      await context.addInitScript(() => localStorage.setItem("sakura-hints-seen", "1"));
       if (SEASON) await context.addInitScript((se) => localStorage.setItem("sakura-season", se), SEASON);
       const page = await context.newPage();
       for (const [name, url] of pages) {

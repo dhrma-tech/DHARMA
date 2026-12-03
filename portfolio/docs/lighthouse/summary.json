@@ -7,16 +7,16 @@
     "seo": 100,
     "LCP": "0.9 s",
     "CLS": "0",
-    "TBT": "90 ms"
+    "TBT": "80 ms"
   },
   {
-    "mode": "pixel",
+    "mode": "sakura",
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
     "LCP": "0.9 s",
     "CLS": "0",
-    "TBT": "50 ms"
+    "TBT": "80 ms"
   }
 ]
