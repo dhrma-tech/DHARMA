@@ -1,7 +1,28 @@
-/* Motion. Keyframes and .anim-* loop utilities are ported from
-   dhrma-tech/ONE apps/web/src/styles/motion.css (same names, same easing), so the
-   portfolio and ONE move alike. Only transform and opacity animate. Loops run only
-   inside [data-anim="on"] (in view + tab visible) and never under reduced motion. */
+/* Motion: one file, named tokens.
+   Keyframes and .anim-* loop utilities are ported from dhrma-tech/ONE
+   apps/web/src/styles/motion.css (same names, same easing) so the portfolio and
+   ONE move alike; the Sakura art keyframes live in styles/sakura-art.css and use
+   the tokens below. Only transform and opacity animate. Loops run only inside
+   [data-anim="on"] (in view + tab visible) and never under reduced motion.
+   Ordering rule (bug fixed from ONE): a paused state must be declared AFTER the
+   `animation` shorthand, because the shorthand resets animation-play-state. */
+
+:root {
+  /* Durations */
+  --dur-1: 120ms; /* press, colour */
+  --dur-2: 180ms; /* hover, small UI */
+  --dur-3: 260ms; /* panels, palette */
+  --dur-4: 380ms; /* foliage rustle */
+  --dur-5: 560ms; /* entrances, art fade-in */
+  /* Easing: calm and organic, never a bounce. */
+  --ease-calm: cubic-bezier(0.37, 0, 0.27, 1); /* in-out, sways and drifts */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1); /* entrances (ONE's signature ease) */
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1); /* UI state changes */
+  /* Entrance: fade + rise 8px, staggered 40 ms (styles/sakura-art.css). */
+  --rise: 8px;
+  --stagger-step: 40ms;
+}
+
 
 @keyframes one-settle {
   from {
