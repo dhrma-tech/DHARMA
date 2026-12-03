@@ -24,7 +24,7 @@ export default function CommandPalette({ items, onClose }: { items: PaletteItem[
     () =>
       items.map((it) =>
         it.action.type === "mode"
-          ? { ...it, label: `Switch to ${mode === "ink" ? "Pixel" : "Ink"} mode` }
+          ? { ...it, label: `Switch to ${mode === "ink" ? "Sakura" : "Ink"} mode` }
           : it.action.type === "theme"
             ? { ...it, label: `Switch to ${theme === "dark" ? "light" : "dark"} theme` }
             : it

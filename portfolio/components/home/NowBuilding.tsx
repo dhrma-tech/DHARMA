@@ -15,7 +15,7 @@ export function resolveBuilding(nowBuilding: Profile["nowBuilding"], projects: P
   return nowBuilding.map((b) => ({ name: b.name, note: b.note, href: slugs.has(b.slug) ? `/projects/${b.slug}` : null }));
 }
 
-/** "Now building: ONE · Crabwalk · Rocky". `detailed` adds each project's one-line note (Pixel tile). */
+/** "Now building: ONE · Crabwalk · Rocky". `detailed` adds each project's one-line note (Sakura tile). */
 export default function NowBuilding({ items, icon, detailed = false }: { items: BuildingItem[]; icon?: ReactNode; detailed?: boolean }) {
   return (
     <div className={`now-building ${detailed ? "now-building-detailed" : ""}`}>

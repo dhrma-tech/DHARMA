@@ -8,7 +8,7 @@ import { useMode } from "./ModeProvider";
  * payload; only the active one reaches the DOM, so switching needs no refetch.
  * Pixel-only heavy parts (the banner scene) load lazily inside their own client slot.
  */
-export default function Variant({ ink, pixel }: { ink: ReactNode; pixel: ReactNode }) {
+export default function Variant({ ink, sakura }: { ink: ReactNode; sakura: ReactNode }) {
   const { mode } = useMode();
-  return <>{mode === "pixel" ? pixel : ink}</>;
+  return <>{mode === "sakura" ? sakura : ink}</>;
 }

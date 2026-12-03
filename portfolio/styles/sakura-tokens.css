@@ -1,17 +1,17 @@
 /* source: dhrma-tech/ONE apps/web/src/styles/tokens.css
    Copied verbatim (values and token names unchanged). Only the selectors are re-scoped:
-     :root, :root[data-theme="dark"]  ->  :root[data-mode="pixel"], :root[data-mode="pixel"].dark
-     :root[data-theme="light"]        ->  :root[data-mode="pixel"].light
-     :root (type/space/motion)        ->  :root[data-mode="pixel"]
-     [data-section=…]                 ->  [data-mode="pixel"] [data-section=…]
+     :root, :root[data-theme="dark"]  ->  :root[data-mode="sakura"], :root[data-mode="sakura"].dark
+     :root[data-theme="light"]        ->  :root[data-mode="sakura"].light
+     :root (type/space/motion)        ->  :root[data-mode="sakura"]
+     [data-section=…]                 ->  [data-mode="sakura"] [data-section=…]
    because the portfolio switches theme with a class and mode with data-mode on <html>.
-   The portfolio's own mapping onto its --c-* layer lives in styles/pixel.css. */
+   The portfolio's own mapping onto its --c-* layer lives in styles/sakura.css. */
 
 /* ONE design tokens. Dark (pure black) is the default; light lavender is the toggle.
    Values follow the observed heyalok.com semantic palette (see docs/DESIGN-ANALYSIS.md). */
 
-:root[data-mode="pixel"],
-:root[data-mode="pixel"].dark {
+:root[data-mode="sakura"],
+:root[data-mode="sakura"].dark {
   color-scheme: dark;
   --background: #000;
   --foreground: #fafafa;
@@ -63,7 +63,7 @@
   --accent-settings: #a1a1a1;
 }
 
-:root[data-mode="pixel"].light {
+:root[data-mode="sakura"].light {
   color-scheme: light;
   --background: #f8f0fa;
   --foreground: #171318;
@@ -115,7 +115,7 @@
   --accent-settings: #6c676d;
 }
 
-:root[data-mode="pixel"] {
+:root[data-mode="sakura"] {
   /* Section accent: overridden by [data-section] wrappers */
   --accent: var(--accent-home);
 
@@ -172,21 +172,21 @@
   --safe-right: env(safe-area-inset-right, 0px);
 }
 
-[data-mode="pixel"] [data-section="career"] {
+[data-mode="sakura"] [data-section="career"] {
   --accent: var(--accent-career);
 }
-[data-mode="pixel"] [data-section="mind"] {
+[data-mode="sakura"] [data-section="mind"] {
   --accent: var(--accent-mind);
 }
-[data-mode="pixel"] [data-section="body"] {
+[data-mode="sakura"] [data-section="body"] {
   --accent: var(--accent-body);
 }
-[data-mode="pixel"] [data-section="persona"] {
+[data-mode="sakura"] [data-section="persona"] {
   --accent: var(--accent-persona);
 }
-[data-mode="pixel"] [data-section="home"] {
+[data-mode="sakura"] [data-section="home"] {
   --accent: var(--accent-home);
 }
-[data-mode="pixel"] [data-section="settings"] {
+[data-mode="sakura"] [data-section="settings"] {
   --accent: var(--accent-settings);
 }

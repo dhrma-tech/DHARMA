@@ -5,8 +5,8 @@ const PAGES = ["/", "/projects", "/projects/steve", "/projects/copydogg", "/work
 const COMBOS = [
   { mode: "ink", theme: "light" },
   { mode: "ink", theme: "dark" },
-  { mode: "pixel", theme: "light" },
-  { mode: "pixel", theme: "dark" },
+  { mode: "sakura", theme: "light" },
+  { mode: "sakura", theme: "dark" },
 ] as const;
 
 for (const { mode, theme } of COMBOS) {

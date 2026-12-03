@@ -1,5 +1,7 @@
 # 03 · Two modes: Ink and Pixel
 
+> **2026-12-03, v4:** the artistic mode "Pixel" was renamed **Sakura** and rebuilt with a Japanese art direction; pixel fonts and pixel art were removed. `?mode=pixel`, a `pixel` cookie and `/pixel/*` URLs still work and are upgraded to `sakura`. This document is kept as the v3 decision record; the current design is in [`04-sakura-gap.md`](04-sakura-gap.md).
+
 Branch: `redesign/v3` (on top of `feat/live-from-one` d100ec2, so the Live-from-ONE widget is kept).
 Sources read: `docs/WEB-PRESENCE-PLAN.md` §1, §2, §5, §5a · `ONE/docs/DESIGN-ANALYSIS.md` · `ONE/apps/web/src/styles/{tokens,motion,ui}.css` · `ONE/apps/web/src/art/scenes.tsx` · all of `portfolio/`.
 heyalok.com was not re-opened. The ONE analysis covers everything this plan needs.

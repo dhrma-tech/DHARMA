@@ -13,22 +13,22 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-/** Pixel: footer with a curved notch on its top edge, link columns and a key legend. */
-export default function FooterPixel({ updated, items }: { updated: string | null; items: NavItem[] }) {
+/** Sakura: footer with a curved notch on its top edge, link columns and a key legend. */
+export default function FooterSakura({ updated, items }: { updated: string | null; items: NavItem[] }) {
   const p = getProfile();
   return (
-    <footer className="footer-px">
-      <div className="footer-px-inner">
-        <div className="footer-px-brand">
-          <p className="px-display footer-px-name">{p.name}</p>
-          <p className="footer-px-role">{p.role}</p>
-          <p className="px-label footer-px-keys" aria-hidden="true">
+    <footer className="footer-sk">
+      <div className="footer-sk-inner">
+        <div className="footer-sk-brand">
+          <p className="sk-display footer-sk-name">{p.name}</p>
+          <p className="footer-sk-role">{p.role}</p>
+          <p className="sk-label footer-sk-keys" aria-hidden="true">
             <kbd className="kbd">⌘K</kbd> search <kbd className="kbd">m</kbd> mode <kbd className="kbd">d</kbd> theme
           </p>
         </div>
-        <nav aria-label="Footer" className="footer-px-cols">
+        <nav aria-label="Footer" className="footer-sk-cols">
           <div>
-            <h2 className="px-label">Pages</h2>
+            <h2 className="sk-label">Pages</h2>
             <ul>
               {items.map((i) => (
                 <li key={i.href}>
@@ -38,7 +38,7 @@ export default function FooterPixel({ updated, items }: { updated: string | null
             </ul>
           </div>
           <div>
-            <h2 className="px-label">Elsewhere</h2>
+            <h2 className="sk-label">Elsewhere</h2>
             <ul>
               <li>
                 <Ext href={p.socials.github}>GitHub</Ext>
@@ -52,7 +52,7 @@ export default function FooterPixel({ updated, items }: { updated: string | null
             </ul>
           </div>
           <div>
-            <h2 className="px-label">Contact</h2>
+            <h2 className="sk-label">Contact</h2>
             <ul>
               <li>
                 <a href={`mailto:${p.email}`}>Email</a>
@@ -64,7 +64,7 @@ export default function FooterPixel({ updated, items }: { updated: string | null
           </div>
         </nav>
       </div>
-      <p className="footer-px-legal">
+      <p className="footer-sk-legal">
         © {YEAR} {p.name}
         {updated && (
           <>

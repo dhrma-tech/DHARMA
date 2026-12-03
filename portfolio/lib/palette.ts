@@ -24,7 +24,7 @@ export function buildPaletteItems({ hasWriting }: { hasWriting: boolean }): Pale
     { id: "action:copy-email", group: "Actions", label: "Copy email", hint: profile.email, keywords: "contact mail", action: { type: "copy", text: profile.email, toast: "Email copied" } },
     { id: "action:resume", group: "Actions", label: "Open resume", hint: "PDF", keywords: "cv", action: { type: "external", href: profile.resumeUrl } },
     { id: "action:theme", group: "Actions", label: "Switch theme", hint: "d", keywords: "dark light", action: { type: "theme" } },
-    { id: "action:mode", group: "Actions", label: "Switch mode", hint: "m", keywords: "ink pixel display", action: { type: "mode" } },
+    { id: "action:mode", group: "Actions", label: "Switch mode", hint: "m", keywords: "ink sakura display", action: { type: "mode" } },
   ];
   const elsewhere: PaletteItem[] = [
     { id: "ext:github", group: "Elsewhere", label: "GitHub", hint: "dhrma-tech", action: { type: "external", href: profile.socials.github } },

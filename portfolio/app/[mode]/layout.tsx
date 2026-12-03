@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Inter_Tight, Instrument_Serif, Pixelify_Sans } from "next/font/google";
+import { Inter, Inter_Tight, Instrument_Serif, Shippori_Mincho_B1 } from "next/font/google";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
-import "@/styles/pixel-tokens.css";
-import "@/styles/pixel.css";
+import "@/styles/sakura-tokens.css";
+import "@/styles/sakura.css";
 import "@/styles/motion.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -15,7 +15,7 @@ import PaletteRoot from "@/components/palette/PaletteRoot";
 import Toaster from "@/components/ui/Toaster";
 import TrackClicks from "@/components/analytics/TrackClicks";
 import FooterInk from "@/components/footer/FooterInk";
-import FooterPixel from "@/components/footer/FooterPixel";
+import FooterSakura from "@/components/footer/FooterSakura";
 import { getNow, getPosts, getProfile } from "@/lib/data";
 import { HEAD_SCRIPT, MODES, parseMode } from "@/lib/mode";
 import { getNavItems } from "@/lib/nav";
@@ -29,21 +29,15 @@ const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", st
 // Self-hosted (SIL OFL, app/fonts/GeistMono-LICENSE.txt). Below the fold: no preload.
 const geistMono = localFont({ src: "../fonts/GeistMono-Regular.woff2", weight: "400", display: "swap", preload: false, variable: "--font-mono" });
 
-// ---- Pixel fonts: never preloaded. Their families are only referenced under
-// [data-mode="pixel"], so Ink visitors never download them. Both SIL OFL 1.1.
-// display "optional": a font that arrives late never re-flows the page (no CLS);
-// it is cached and used from the next view on. ----
-const pixelify = Pixelify_Sans({ subsets: ["latin"], weight: ["400", "600"], display: "optional", preload: false, variable: "--font-pixelify" });
-const geistPixel = localFont({
-  src: "../fonts/GeistPixel-Square.woff2",
-  weight: "500",
-  display: "optional",
-  preload: false,
-  variable: "--font-geist-pixel",
-  adjustFontFallback: "Arial",
-});
+// ---- Sakura fonts (SIL OFL 1.1, self-hosted by next/font) ----
+// Display: Shippori Mincho B1, Latin subset only (name, section titles, quote, big
+// numbers). Body/UI: Inter (shared with Ink, already preloaded). Labels: Geist Mono.
+// Chosen over Instrument Serif and Fraunces after a 3-way render (docs/04-sakura-gap.md).
+// next/font preloads per route and both modes share one route, so Ink also preloads
+// this one display file (Lighthouse unchanged).
+const sakuraDisplay = Shippori_Mincho_B1({ subsets: ["latin"], weight: ["500", "700"], display: "swap", variable: "--font-sakura-display" });
 
-const fontVars = [inter, interTight, instrumentSerif, geistMono, pixelify, geistPixel].map((f) => f.variable).join(" ");
+const fontVars = [inter, interTight, instrumentSerif, geistMono, sakuraDisplay].map((f) => f.variable).join(" ");
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -99,7 +93,7 @@ export default async function RootLayout({
             {children}
             <Variant
               ink={<FooterInk updated={now.updated} items={navItems} />}
-              pixel={<FooterPixel updated={now.updated} items={navItems} />}
+              sakura={<FooterSakura updated={now.updated} items={navItems} />}
             />
           </div>
           <PaletteRoot items={paletteItems} />

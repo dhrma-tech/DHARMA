@@ -105,7 +105,7 @@ export default function ModeProvider({ initialMode, children }: { initialMode: M
     withTransition(async () => {
       root().setAttribute("data-mode", next);
       document.cookie = modeCookie(next);
-      // Pixel defaults to dark only when the visitor never picked a theme.
+      // Sakura defaults to dark only when the visitor never picked a theme.
       if (!storedTheme()) applyTheme(resolveTheme(null, next, systemDark()));
       await nextTask();
     });
@@ -118,7 +118,7 @@ export default function ModeProvider({ initialMode, children }: { initialMode: M
   }, []);
 
   const toggleMode = useCallback(() => {
-    setMode(root().getAttribute("data-mode") === "pixel" ? "ink" : "pixel");
+    setMode(root().getAttribute("data-mode") === "sakura" ? "ink" : "sakura");
   }, [setMode]);
 
   const toggleTheme = useCallback(() => {

@@ -27,7 +27,7 @@ describe("isShippable", () => {
     "",
   ])("drops %j", (m) => expect(isShippable(m)).toBe(false));
 
-  it.each(["feat(now): Live from ONE widget", "Add pixel banner scene", "fix: hero alt leak", "perf: lazy palette"])(
+  it.each(["feat(now): Live from ONE widget", "Add sakura banner scene", "fix: hero alt leak", "perf: lazy palette"])(
     "keeps %j",
     (m) => expect(isShippable(m)).toBe(true)
   );

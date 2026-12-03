@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 /**
  * One section markup for both modes.
  * Ink: lowercase mono label as the h2, calm column.
- * Pixel: dashed blueprint frame with + corners and a "01 · PROJECTS" index eyebrow.
+ * Sakura: dashed blueprint frame with + corners and a "01 · PROJECTS" index eyebrow.
  */
 export default function Section({
   id,
@@ -18,7 +18,7 @@ export default function Section({
 }: {
   id: string;
   label: string;
-  /** Pixel index number, e.g. 1 → "01". */
+  /** Sakura index number, e.g. 1 → "01". */
   index?: number;
   /** Right side of the head, e.g. a "Show all projects →" pill. */
   action?: ReactNode;

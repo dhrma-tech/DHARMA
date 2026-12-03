@@ -36,7 +36,7 @@ export default function ProjectsPage() {
         <p>{DESCRIPTION}</p>
       </PageIntro>
       <ProjectFilter counts={counts}>
-        <Variant ink={<ProjectRows projects={projects} headingLevel={2} />} pixel={<ProjectBento projects={projects} headingLevel={2} />} />
+        <Variant ink={<ProjectRows projects={projects} headingLevel={2} />} sakura={<ProjectBento projects={projects} headingLevel={2} />} />
       </ProjectFilter>
     </main>
   );

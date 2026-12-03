@@ -24,7 +24,7 @@ export default function ProjectCover({ project, sizes, priority }: { project: Pr
   return <TitleCard project={project} />;
 }
 
-/** Decorative card: title, year and a pixel strip seeded by the slug. */
+/** Decorative card: title, year and a sakura strip seeded by the slug. */
 function TitleCard({ project }: { project: Project }) {
   const rnd = makeRng(Array.from(project.slug).reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 233280, 7));
   const cells = Array.from({ length: 24 }, (_, i) => ({ x: 24 + i * 12, h: 4 + Math.round(rnd() * 5) * 4, on: rnd() > 0.55 }));

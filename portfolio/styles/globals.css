@@ -4,7 +4,7 @@
 
 /* =====================================================================
    Tokens. Components and Tailwind read only the neutral --c-* layer;
-   each mode fills it (Ink here, Pixel in styles/pixel.css).
+   each mode fills it (Ink here, Pixel in styles/sakura.css).
    ===================================================================== */
 :root {
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1499,7 +1499,7 @@ a.now-building-name:focus-visible {
   contain-intrinsic-size: auto 480px;
 }
 .footer-ink,
-.footer-px {
+.footer-sk {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
 }
@@ -1512,7 +1512,7 @@ a.now-building-name:focus-visible {
 .case-cover {
   max-width: 960px;
 }
-[data-mode="pixel"] .case-cover {
+[data-mode="sakura"] .case-cover {
   width: 100%;
   margin-inline: auto;
 }

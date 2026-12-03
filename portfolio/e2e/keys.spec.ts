@@ -10,9 +10,9 @@ test.describe("keyboard", () => {
     const html = page.locator("html");
     await expect(html).toHaveAttribute("data-mode", "ink");
     await page.keyboard.press("m");
-    await expect(html).toHaveAttribute("data-mode", "pixel");
+    await expect(html).toHaveAttribute("data-mode", "sakura");
     await expect(page.locator(".banner")).toHaveCount(1);
-    expect((await context.cookies()).find((c) => c.name === "mode")?.value).toBe("pixel");
+    expect((await context.cookies()).find((c) => c.name === "mode")?.value).toBe("sakura");
     await page.keyboard.press("m");
     await expect(html).toHaveAttribute("data-mode", "ink");
     await expect(page.locator(".banner")).toHaveCount(0);
@@ -28,10 +28,10 @@ test.describe("keyboard", () => {
   });
 
   test("the segmented control switches mode and reports state", async ({ page }) => {
-    const pixel = page.getByRole("radio", { name: "Pixel" });
-    await pixel.click();
-    await expect(page.locator("html")).toHaveAttribute("data-mode", "pixel");
-    await expect(pixel).toHaveAttribute("aria-checked", "true");
+    const sakura = page.getByRole("radio", { name: "Sakura" });
+    await sakura.click();
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "sakura");
+    await expect(sakura).toHaveAttribute("aria-checked", "true");
     await expect(page.getByRole("radio", { name: "Ink" })).toHaveAttribute("aria-checked", "false");
   });
 
@@ -56,14 +56,14 @@ test.describe("keyboard", () => {
     await expect(page).toHaveURL(/\/projects\/steve$/);
     await page.keyboard.press("Control+k");
     await expect(page.getByRole("combobox", { name: "Search commands" })).toBeFocused();
-    await page.keyboard.type("switch to pixel");
+    await page.keyboard.type("switch to sakura");
     await page.keyboard.press("Enter");
-    await expect(page.locator("html")).toHaveAttribute("data-mode", "pixel");
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "sakura");
   });
 });
 
 test("hero name appears exactly once in the text", async ({ page }) => {
-  for (const mode of ["ink", "pixel"]) {
+  for (const mode of ["ink", "sakura"]) {
     await page.goto(`/?mode=${mode}`);
     const text = await page.locator("main").innerText();
     expect(text.match(/Dharmaraj Aparadh/g)?.length ?? 0).toBeLessThanOrEqual(2); // hero + quote attribution
@@ -81,7 +81,7 @@ test("project titles are never glued to their year", async ({ page }) => {
 });
 
 test("now building lists ONE, Crabwalk, Rocky linked to their case studies", async ({ page }) => {
-  for (const mode of ["ink", "pixel"]) {
+  for (const mode of ["ink", "sakura"]) {
     await page.goto(`/?mode=${mode}`);
     const links = page.locator(".now-building-list a");
     await expect(links).toHaveCount(3);
@@ -93,7 +93,7 @@ test("now building lists ONE, Crabwalk, Rocky linked to their case studies", asy
 
 test("no stale 'Now updated' date when Now is the fallback", async ({ page }) => {
   // The test server has no reachable Supabase, so Now is the static fallback.
-  for (const mode of ["ink", "pixel"]) {
+  for (const mode of ["ink", "sakura"]) {
     await page.goto(`/now?mode=${mode}`);
     await expect(page.locator("footer")).not.toContainText("Now updated");
     await expect(page.locator(".page-intro time")).toHaveCount(0);

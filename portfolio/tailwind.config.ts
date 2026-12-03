@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Colours map to the neutral --c-* layer that each display mode (Ink / Pixel) fills.
+// Colours map to the neutral --c-* layer that each display mode (Ink / Sakura) fills.
 // color-mix keeps Tailwind's /<alpha> modifiers working with hex and translucent tokens.
 const c = (name: string) => `color-mix(in srgb, var(--c-${name}) calc(<alpha-value> * 100%), transparent)`;
 

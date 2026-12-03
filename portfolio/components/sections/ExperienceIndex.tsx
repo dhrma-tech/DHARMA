@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Experience } from "@/lib/data";
 
 /**
- * Numbered index rows: Ink shows a calm list, Pixel adds the index number, the
+ * Numbered index rows: Ink shows a calm list, Sakura adds the index number, the
  * marching underline and the arrow circle. Each row links to its entry on /work.
  */
 export default function ExperienceIndex({ entries }: { entries: Experience[] }) {

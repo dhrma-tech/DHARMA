@@ -1,6 +1,6 @@
 import InView from "@/components/ui/InView";
 
-/** Big centred quote; in Pixel the words fade in one by one when it scrolls into view. */
+/** Big centred quote; in Sakura the words fade in one by one when it scrolls into view. */
 export default function QuoteBlock({ text, attribution }: { text: string; attribution: string }) {
   const words = text.split(/\s+/);
   return (

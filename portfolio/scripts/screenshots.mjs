@@ -1,6 +1,6 @@
-// Full-page screenshots of every page in all 4 combinations (ink|pixel × light|dark)
+// Full-page screenshots of every page in all 4 combinations (ink|sakura × light|dark)
 // at 1440 and 390 px. Needs a running server (default http://localhost:3100).
-//   node scripts/screenshots.mjs [--base URL] [--out DIR] [--only home,projects] [--modes ink,pixel] [--themes light,dark] [--widths 1440,390]
+//   node scripts/screenshots.mjs [--base URL] [--out DIR] [--only home,projects] [--modes ink,sakura] [--themes light,dark] [--widths 1440,390]
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
@@ -10,7 +10,7 @@ const args = Object.fromEntries(
 );
 const BASE = args.base ?? "http://localhost:3100";
 const OUT = args.out ?? "docs/screenshots/v3/all";
-const MODES = (args.modes ?? "ink,pixel").split(",");
+const MODES = (args.modes ?? "ink,sakura").split(",");
 const THEMES = (args.themes ?? "light,dark").split(",");
 const WIDTHS = (args.widths ?? "1440,390").split(",").map(Number);
 

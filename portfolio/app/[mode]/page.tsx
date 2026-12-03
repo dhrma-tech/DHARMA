@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Variant from "@/components/mode/Variant";
 import HeroInk from "@/components/home/HeroInk";
-import HeroPixel from "@/components/home/HeroPixel";
+import HeroSakura from "@/components/home/HeroSakura";
 import { resolveBuilding } from "@/components/home/NowBuilding";
 import Section, { PillLink } from "@/components/ui/Section";
 import ProjectRows from "@/components/projects/ProjectRows";
@@ -60,11 +60,11 @@ export default async function Home() {
 
       <Variant
         ink={<HeroInk profile={profile} now={now} building={building} />}
-        pixel={<HeroPixel profile={profile} now={now} building={building} />}
+        sakura={<HeroSakura profile={profile} now={now} building={building} />}
       />
 
       <Section id="projects" label="projects" index={next()} action={<PillLink href="/projects">All {projects.length} projects</PillLink>}>
-        <Variant ink={<ProjectRows projects={featured} />} pixel={<ProjectBento projects={featured} home />} />
+        <Variant ink={<ProjectRows projects={featured} />} sakura={<ProjectBento projects={featured} home />} />
       </Section>
 
       <Section id="work" label="work" index={next()} action={<PillLink href="/work">All work</PillLink>}>

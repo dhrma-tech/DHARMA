@@ -14,7 +14,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const summary = [];
 // A fresh Chrome per mode: a second run in the same browser measured consistently slower.
-for (const mode of (args.modes ?? "ink,pixel").split(",")) {
+for (const mode of (args.modes ?? "ink,sakura").split(",")) {
   const chrome = await launch({ chromePath: chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
   try {
     const url = `${BASE}/?mode=${mode}`;

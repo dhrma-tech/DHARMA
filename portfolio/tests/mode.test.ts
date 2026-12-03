@@ -1,33 +1,36 @@
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
-import { HEAD_SCRIPT, modeCookie, parseMode, resolveMode, resolveTheme } from "@/lib/mode";
+import { HEAD_SCRIPT, isModeAlias, modeCookie, parseMode, resolveMode, resolveTheme } from "@/lib/mode";
 import { proxy } from "@/proxy";
 
 describe("mode parsing", () => {
-  it("accepts only ink and pixel", () => {
+  it("accepts ink and sakura, maps the legacy pixel alias to sakura", () => {
     expect(parseMode("ink")).toBe("ink");
-    expect(parseMode("pixel")).toBe("pixel");
-    expect(parseMode("Pixel")).toBeNull();
+    expect(parseMode("sakura")).toBe("sakura");
+    expect(parseMode("pixel")).toBe("sakura");
+    expect(isModeAlias("pixel")).toBe(true);
+    expect(isModeAlias("sakura")).toBe(false);
+    expect(parseMode("Sakura")).toBeNull();
     expect(parseMode("bogus")).toBeNull();
     expect(parseMode(undefined)).toBeNull();
   });
 
   it("?mode= beats the cookie, the cookie beats the default", () => {
-    expect(resolveMode("pixel", "ink")).toBe("pixel");
-    expect(resolveMode(null, "pixel")).toBe("pixel");
-    expect(resolveMode("bogus", "pixel")).toBe("pixel");
+    expect(resolveMode("sakura", "ink")).toBe("sakura");
+    expect(resolveMode(null, "sakura")).toBe("sakura");
+    expect(resolveMode("bogus", "sakura")).toBe("sakura");
     expect(resolveMode(null, undefined)).toBe("ink");
   });
 
-  it("theme: stored wins; otherwise Ink follows the OS and Pixel is dark", () => {
-    expect(resolveTheme("light", "pixel", true)).toBe("light");
-    expect(resolveTheme(null, "pixel", false)).toBe("dark");
+  it("theme: stored wins; otherwise Ink follows the OS and Sakura is dark", () => {
+    expect(resolveTheme("light", "sakura", true)).toBe("light");
+    expect(resolveTheme(null, "sakura", false)).toBe("dark");
     expect(resolveTheme(null, "ink", false)).toBe("light");
     expect(resolveTheme(null, "ink", true)).toBe("dark");
   });
 
   it("writes a long-lived, lax, site-wide cookie", () => {
-    expect(modeCookie("pixel")).toMatch(/^mode=pixel; Path=\/; Max-Age=\d+; SameSite=Lax$/);
+    expect(modeCookie("sakura")).toMatch(/^mode=sakura; Path=\/; Max-Age=\d+; SameSite=Lax$/);
   });
 
   it("head script is small", () => {
@@ -46,24 +49,42 @@ describe("proxy", () => {
   });
 
   it("uses the cookie", () => {
-    expect(rewriteOf(proxy(req("/work", "mode=pixel")))).toBe("https://example.test/pixel/work");
+    expect(rewriteOf(proxy(req("/work", "mode=sakura")))).toBe("https://example.test/sakura/work");
   });
 
   it("?mode= overrides the cookie and stores it", () => {
-    const res = proxy(req("/about?mode=pixel", "mode=ink"));
-    expect(rewriteOf(res)).toBe("https://example.test/pixel/about?mode=pixel");
-    expect(res.headers.get("set-cookie")).toMatch(/mode=pixel/);
+    const res = proxy(req("/about?mode=sakura", "mode=ink"));
+    expect(rewriteOf(res)).toBe("https://example.test/sakura/about?mode=sakura");
+    expect(res.headers.get("set-cookie")).toMatch(/mode=sakura/);
   });
 
   it("ignores an invalid ?mode=", () => {
-    const res = proxy(req("/?mode=neon", "mode=pixel"));
-    expect(rewriteOf(res)).toBe("https://example.test/pixel?mode=neon");
+    const res = proxy(req("/?mode=neon", "mode=sakura"));
+    expect(rewriteOf(res)).toBe("https://example.test/sakura?mode=neon");
     expect(res.headers.get("set-cookie")).toBeNull();
   });
 
-  it("redirects prefixed URLs to the clean one", () => {
-    const res = proxy(req("/pixel/projects/steve"));
+  it("legacy ?mode=pixel redirects to ?mode=sakura", () => {
+    const res = proxy(req("/projects?mode=pixel"));
     expect(res.status).toBe(308);
-    expect(res.headers.get("location")).toBe("https://example.test/projects/steve?mode=pixel");
+    expect(res.headers.get("location")).toBe("https://example.test/projects?mode=sakura");
+  });
+
+  it("a legacy pixel cookie is served as sakura and upgraded", () => {
+    const res = proxy(req("/work", "mode=pixel"));
+    expect(rewriteOf(res)).toBe("https://example.test/sakura/work");
+    expect(res.headers.get("set-cookie")).toMatch(/mode=sakura/);
+  });
+
+  it("legacy /pixel/* URLs redirect to the clean URL in sakura", () => {
+    const res = proxy(req("/pixel/now"));
+    expect(res.status).toBe(308);
+    expect(res.headers.get("location")).toBe("https://example.test/now?mode=sakura");
+  });
+
+  it("redirects prefixed URLs to the clean one", () => {
+    const res = proxy(req("/sakura/projects/steve"));
+    expect(res.status).toBe(308);
+    expect(res.headers.get("location")).toBe("https://example.test/projects/steve?mode=sakura");
   });
 });

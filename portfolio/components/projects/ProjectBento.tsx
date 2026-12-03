@@ -3,7 +3,7 @@ import type { Project } from "@/lib/data";
 import ProjectCover from "./ProjectCover";
 import ProjectLinks from "./ProjectLinks";
 
-/** Pixel: bento cards with dashed frames; the first card is the big one. */
+/** Sakura: bento cards with dashed frames; the first card is the big one. */
 export default function ProjectBento({
   projects,
   headingLevel = 3,
