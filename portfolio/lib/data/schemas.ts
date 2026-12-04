@@ -1,5 +1,5 @@
-// Typed contracts for every content read. Today the data comes from data/*.ts and
-// content/*.mdx; later it comes from ONE's public API. Keep these shapes stable.
+// Typed contracts for every content read. Profile and projects come from ONE's public
+// API (lib/data/one.ts) merged over data/*.ts and content/*.mdx. Keep these shapes stable.
 import { z } from "zod";
 
 export const SocialsSchema = z.object({
@@ -57,7 +57,8 @@ export const EducationSchema = z.object({
 export const CertificationSchema = z.object({
   name: z.string().min(1),
   issuer: z.string().min(1),
-  date: z.string().min(1),
+  /** "May 2026"; empty when ONE has no issue date. */
+  date: z.string(),
   url: z.url().optional(),
   logo: z.string().optional(),
   credentialId: z.string().optional(),
@@ -65,7 +66,13 @@ export const CertificationSchema = z.object({
 
 export const StackGroupSchema = z.object({ label: z.string().min(1), items: z.array(z.string()).min(1) });
 
-export const ProjectCategorySchema = z.enum(["AI", "Web"]);
+/** ONE's categories. The project filter offers AI and Web; the rest show under All. */
+export const ProjectCategorySchema = z.enum(["AI", "Web", "Hardware", "Tool", "Other"]);
+/** "AI & Workflows" for AI, the category name otherwise. */
+export function categoryLabel(category: z.infer<typeof ProjectCategorySchema>): string {
+  return category === "AI" ? "AI & Workflows" : category;
+}
+
 export const ProjectStatusSchema = z.enum(["In progress", "Shipped", "Archived"]);
 
 /** Frontmatter of content/projects/*.mdx */
@@ -99,9 +106,21 @@ export const ProjectLinkSchema = z.object({
   href: z.url(),
 });
 
+export const ProjectStatsSchema = z.object({
+  stars: z.number().nullable(),
+  lastPush: z.string().nullable(),
+  commits30d: z.number().nullable(),
+});
+
 export const ProjectSchema = ProjectFrontmatterSchema.extend({
   slug: z.string().min(1),
+  /** ONE may list a project before its stack is filled in. */
+  stack: z.array(z.string()),
   links: z.array(ProjectLinkSchema),
+  /** 0–100 from ONE's Build board. */
+  progress: z.number().optional(),
+  /** GitHub stats from ONE's sync; only for public repos. */
+  stats: ProjectStatsSchema.optional(),
 });
 
 export const PostFrontmatterSchema = z.object({
@@ -118,7 +137,7 @@ export const NowSchema = z.object({
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 export const NowDataSchema = NowSchema.extend({
-  /** Live date from Supabase; null when the data is the static fallback, so no stale date is shown. */
+  /** Live date from the database; null when the data is the static fallback, so no stale date is shown. */
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
   /** Hero availability badge; null hides it. */
   availability: z.string().nullable(),
@@ -168,6 +187,7 @@ export type ProjectCategory = z.infer<typeof ProjectCategorySchema>;
 export type ProjectStatus = z.infer<typeof ProjectStatusSchema>;
 export type ProjectFrontmatter = z.infer<typeof ProjectFrontmatterSchema>;
 export type ProjectLink = z.infer<typeof ProjectLinkSchema>;
+export type ProjectStats = z.infer<typeof ProjectStatsSchema>;
 export type Project = z.infer<typeof ProjectSchema>;
 export type PostFrontmatter = z.infer<typeof PostFrontmatterSchema>;
 export type Post = z.infer<typeof PostSchema>;

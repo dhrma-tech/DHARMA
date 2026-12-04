@@ -48,8 +48,8 @@ describe("generated tree", () => {
 });
 
 describe("palette", () => {
-  it("offers the five season commands, Sakura-only", () => {
-    const seasons = buildPaletteItems({ hasWriting: false }).filter((i) => i.action.type === "season");
+  it("offers the five season commands, Sakura-only", async () => {
+    const seasons = (await buildPaletteItems({ hasWriting: false })).filter((i) => i.action.type === "season");
     expect(seasons.map((s) => s.label)).toEqual(["Season: auto", "Season: spring", "Season: summer", "Season: autumn", "Season: winter"]);
     expect(seasons.every((s) => s.onlyMode === "sakura")).toBe(true);
   });

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   getCertifications,
   getEducation,
@@ -11,6 +11,8 @@ import {
   projectLinks,
 } from "@/lib/data";
 import { fromContributionsHtml, fromGraphQL, isShippable } from "@/lib/data/github-parse";
+import { getLocalCertifications, getLocalEducation, getLocalExperience, getLocalStack } from "@/lib/data/profile";
+import { getLocalProjects } from "@/lib/data/static";
 import { ContributionCalendarSchema, ProjectSchema } from "@/lib/data/schemas";
 
 describe("isShippable", () => {
@@ -87,57 +89,63 @@ describe("projectLinks", () => {
 });
 
 describe("content validates", () => {
-  it("ONE and Voltic are not on the site", () => {
-    expect(getProject("one")).toBeNull();
-    expect(getProject("voltic")).toBeNull();
+  beforeAll(() => {
+    // Unit tests never call ONE: profile and projects come from data/snapshot.json.
+    delete process.env.ONE_API_URL;
   });
 
-  it("every project has a thumbnail (screenshot or drawn cover)", () => {
-    for (const p of getProjects()) {
+  it("Voltic is not on the site", async () => {
+    expect(await getProject("voltic")).toBeNull();
+  });
+
+  it("every MDX case study has a thumbnail (screenshot or drawn cover) with alt text", () => {
+    for (const { project: p } of getLocalProjects()) {
       expect(p.cover, p.slug).toMatch(/^\/projects\/[a-z0-9-]+\/cover\.(jpg|webp)$/);
       expect(p.coverAlt, p.slug).toBeTruthy();
     }
   });
 
-  it("every project MDX passes the schema and is sorted by order", () => {
-    const projects = getProjects();
+  it("every project passes the schema and is sorted by order", async () => {
+    const projects = await getProjects();
     expect(projects.length).toBeGreaterThan(0);
-    for (const p of projects) expect(ProjectSchema.safeParse(p).success).toBe(true);
+    for (const p of projects) expect(ProjectSchema.safeParse(p).success, p.slug).toBe(true);
     const orders = projects.map((p) => p.order);
     expect([...orders].sort((a, b) => a - b)).toEqual(orders);
-    expect(getProject(projects[0].slug)?.body.length).toBeGreaterThan(0);
-    expect(getProject("does-not-exist")).toBeNull();
+    const withMdx = projects.find((p) => getLocalProjects().some((e) => e.project.slug === p.slug))!;
+    expect((await getProject(withMdx.slug))?.body.length).toBeGreaterThan(0);
+    expect(await getProject("does-not-exist")).toBeNull();
   });
 
-  it("filters by featured and category", () => {
-    expect(getProjects({ featured: true }).every((p) => p.featured)).toBe(true);
-    expect(getProjects({ category: "AI" }).every((p) => p.category === "AI")).toBe(true);
+  it("filters by featured and category", async () => {
+    expect((await getProjects({ featured: true })).every((p) => p.featured)).toBe(true);
+    expect((await getProjects({ category: "AI" })).every((p) => p.category === "AI")).toBe(true);
   });
 
-  it("profile uses one display name and keeps the legal name", () => {
-    const p = getProfile();
+  it("profile uses one display name and keeps the legal name", async () => {
+    const p = await getProfile();
     expect(p.name).toBe("Dharmaraj Aparadh");
     expect(p.legalName).toContain("Aparadh");
   });
 
-  it("data files parse", () => {
-    expect(getExperience().length).toBeGreaterThan(0);
-    expect(getEducation().length).toBeGreaterThan(0);
-    expect(getCertifications().length).toBeGreaterThan(0);
-    expect(getStack().length).toBeGreaterThan(0);
+  it("data files parse", async () => {
+    expect((await getExperience()).length).toBeGreaterThan(0);
+    expect((await getEducation()).length).toBeGreaterThan(0);
+    expect((await getCertifications()).length).toBeGreaterThan(0);
+    expect((await getStack()).length).toBeGreaterThan(0);
     expect(Array.isArray(getPosts())).toBe(true);
+    for (const f of [getLocalExperience, getLocalEducation, getLocalCertifications, getLocalStack]) expect(f().length).toBeGreaterThan(0);
   });
 });
 
 describe("now building + Now date", () => {
-  it("nowBuilding is Crabwalk, Rocky in order, each with a case study", () => {
-    const p = getProfile();
-    expect(p.nowBuilding.map((b) => b.name)).toEqual(["Crabwalk", "Rocky"]);
-    for (const b of p.nowBuilding) expect(getProject(b.slug)).not.toBeNull();
+  it("every Now-building entry links to a project page", async () => {
+    const p = await getProfile();
+    expect(p.nowBuilding.length).toBeGreaterThan(0);
+    for (const b of p.nowBuilding) expect(await getProject(b.slug), b.slug).not.toBeNull();
   });
 
   it("the fallback Now carries no date (never a stale 'updated')", async () => {
-    // No Supabase env in unit tests → getNow() returns the static fallback.
+    // No PORTFOLIO_DATABASE_URL in unit tests → getNow() returns the static fallback.
     const { getNow } = await import("@/lib/data");
     const now = await getNow();
     expect(now.updated).toBeNull();

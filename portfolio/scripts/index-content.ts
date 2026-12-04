@@ -1,19 +1,19 @@
 // Rebuilds the Ask Dharma knowledge base: `npm run index-content`.
-// Reads .env.local for GEMINI_API_KEY, NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+// Reads .env.local for GEMINI_API_KEY, PORTFOLIO_DATABASE_URL and (optional) ONE_API_URL.
 import { config } from "dotenv";
-import { createClient } from "@supabase/supabase-js";
+import postgres from "postgres";
 import { GoogleGenAI } from "@google/genai";
 import { reindex } from "@/lib/ai/reindex";
 
 config({ path: ".env.local" });
 
-const { GEMINI_API_KEY, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-if (!GEMINI_API_KEY || !NEXT_PUBLIC_SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-  console.error("Missing GEMINI_API_KEY, NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env.local");
+const { GEMINI_API_KEY, PORTFOLIO_DATABASE_URL } = process.env;
+if (!GEMINI_API_KEY || !PORTFOLIO_DATABASE_URL) {
+  console.error("Missing GEMINI_API_KEY or PORTFOLIO_DATABASE_URL in .env.local");
   process.exit(1);
 }
 
-const db = createClient(NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const db = postgres(PORTFOLIO_DATABASE_URL, { prepare: false, max: 1 });
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 reindex(ai, db)
@@ -23,5 +23,6 @@ reindex(ai, db)
   })
   .catch((err) => {
     console.error(err);
-    process.exit(1);
-  });
+    process.exitCode = 1;
+  })
+  .finally(() => db.end());

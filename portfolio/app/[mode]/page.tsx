@@ -31,13 +31,18 @@ const CERTIFICATIONS_ON_HOME = 3;
 const COMMITS_ON_HOME = 3;
 
 export default async function Home() {
-  const profile = getProfile();
-  const [now, stats, askOn] = await Promise.all([getNow(), getStats(), isAskAvailable()]);
-  const projects = getProjects();
+  const [profile, now, stats, askOn, projects, allExperience, certifications] = await Promise.all([
+    getProfile(),
+    getNow(),
+    getStats(),
+    isAskAvailable(),
+    getProjects(),
+    getExperience(),
+    getCertifications(),
+  ]);
   const deployed = projects.filter((p) => p.live).slice(0, PROJECTS_ON_HOME);
   const building = resolveBuilding(profile.nowBuilding, projects);
-  const experience = getExperience().slice(0, EXPERIENCE_ON_HOME);
-  const certifications = getCertifications();
+  const experience = allExperience.slice(0, EXPERIENCE_ON_HOME);
 
   // Section numbers follow what is actually shown.
   let n = 0;

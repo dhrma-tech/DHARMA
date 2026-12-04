@@ -1,0 +1,621 @@
+{
+  "profile": {
+    "v": 1,
+    "updated_at": "2026-12-04T03:10:26.182788+00:00",
+    "profile": {
+      "name": "Dharmaraj Aparadh",
+      "handle": "dhrma-tech",
+      "legal_name": "Dharmaraj Sunil Aparadh",
+      "role": "AI Product Engineer",
+      "headline": "Mechatronics student who ships AI products end to end.",
+      "positioning": "I build AI-native products from idea to deployment: LLM integration, RAG over real data, agent workflows and full-stack web apps. I build with Claude Code and ship in public.",
+      "location": "Ratnagiri, Maharashtra, India",
+      "availability": "Open to internships",
+      "public_email": "aparadhdharmaraj@gmail.com",
+      "socials": {
+        "x": "https://x.com/dhrma_x",
+        "github": "https://github.com/dhrma-tech",
+        "linkedin": "https://www.linkedin.com/in/dharma-a-921432260/"
+      },
+      "site_url": "https://dharma-phi.vercel.app",
+      "now_building": [
+        {
+          "slug": "one",
+          "name": "ONE",
+          "note": "Lock-in OS for career, mind, body and persona"
+        },
+        {
+          "slug": "crabwalk",
+          "name": "Crabwalk",
+          "note": "Leading a Konkan tourism startup with the college ISC"
+        },
+        {
+          "slug": "rocky",
+          "name": "Rocky",
+          "note": "Local-first AI work memory"
+        }
+      ],
+      "skills": [
+        {
+          "label": "Build",
+          "items": [
+            "Claude Code",
+            "TypeScript",
+            "React",
+            "Next.js",
+            "Vite",
+            "Tailwind",
+            "Framer Motion",
+            "Tauri",
+            "Electron"
+          ]
+        },
+        {
+          "label": "AI",
+          "items": [
+            "Claude API",
+            "Gemini API",
+            "MCP",
+            "RAG",
+            "Agents",
+            "Ollama",
+            "Pyodide"
+          ]
+        },
+        {
+          "label": "Data & Ship",
+          "items": [
+            "Supabase",
+            "PostgreSQL",
+            "Prisma",
+            "SQLite",
+            "IndexedDB (Dexie)",
+            "Vitest",
+            "Playwright",
+            "Vercel",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "label": "Learning",
+          "items": [
+            "Python"
+          ]
+        }
+      ]
+    },
+    "experience": [
+      {
+        "org": "Innovation & Startup Cell, LSP Government College of Engineering, Ratnagiri",
+        "title": "Web Design & Development Head",
+        "start_date": "2026-05-01",
+        "end_date": null,
+        "bullets": [
+          "Designed and built the Cell's full-stack website: frontend, backend and responsive UI.",
+          "Lead web design and development, the Cell's digital presence and tech support for events and startup programs.",
+          "Sat on the interview panel for the Cell's core committee selections."
+        ]
+      },
+      {
+        "org": "Innovation & Startup Cell, LSP Government College of Engineering, Ratnagiri",
+        "title": "Technical Team Member",
+        "start_date": "2025-11-01",
+        "end_date": "2026-05-01",
+        "bullets": [
+          "Supported the Cell's website, digital systems and event tech."
+        ]
+      },
+      {
+        "org": "Crabwalk (startup, with the Innovation & Startup Cell)",
+        "title": "Team Lead",
+        "start_date": "2026-10-01",
+        "end_date": null,
+        "bullets": [
+          "Leading the team building Crabwalk, a Konkan travel platform starting in Ratnagiri.",
+          "Backend complete; field data collection underway."
+        ]
+      },
+      {
+        "org": "Innovex, E-Cell of LSP Government College of Engineering (NEC)",
+        "title": "Member",
+        "start_date": "2026-08-01",
+        "end_date": null,
+        "bullets": [
+          "Run E-Cell activities under the National Entrepreneurship Challenge (NEC).",
+          "Represented the college in an NEC peer discussion with teams from NIT Kurukshetra, KLE SCBA Dharwad, Shivalik College of Engineering and Paavai College of Engineering."
+        ]
+      },
+      {
+        "org": "Team Gladiator (ATVC)",
+        "title": "Powertrain Team Leader",
+        "start_date": "2025-11-01",
+        "end_date": "2026-11-01",
+        "bullets": [
+          "Led the powertrain team for the Aravalli Terrain Vehicle Championship build.",
+          "Built and maintained the team website."
+        ]
+      },
+      {
+        "org": "Mechatronix Students Association, LSPGCOER",
+        "title": "Design Team Member",
+        "start_date": "2025-09-01",
+        "end_date": "2026-09-01",
+        "bullets": [
+          "Designed visuals for events, social media and student activities with consistent branding."
+        ]
+      },
+      {
+        "org": "Jawahar Navodaya Vidyalaya",
+        "title": "School Captain",
+        "start_date": "2022-09-01",
+        "end_date": "2023-09-01",
+        "bullets": [
+          "Led student activities, coordinated between teachers and students, and ran school events."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "school": "LSP Government College of Engineering, Ratnagiri",
+        "degree": "B.Tech, Mechatronics Engineering (Major), Electronics Engineering (Minor)",
+        "start_date": "2025-09-01",
+        "end_date": null,
+        "detail": "Clubs, hackathons (Smart India Hackathon 2026: cleared the college round) and bootcamps."
+      },
+      {
+        "school": "PM SHRI Jawahar Navodaya Vidyalaya",
+        "degree": "Class X",
+        "start_date": "2017-07-01",
+        "end_date": "2024-03-01",
+        "detail": "94.6% in Class X. School Captain."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Claude Code 101",
+        "issuer": "Anthropic",
+        "issued_on": "2026-05-01",
+        "credential_id": "8zdpaj3qvtdy",
+        "url": "https://verify.skilljar.com/c/8zdpaj3qvtdy"
+      },
+      {
+        "name": "Programming for Everybody (Getting Started with Python)",
+        "issuer": "University of Michigan (Coursera)",
+        "issued_on": "2026-06-01",
+        "credential_id": "ECF4C6I0DOGV",
+        "url": "https://www.coursera.org/account/accomplishments/verify/ECF4C6I0DOGV"
+      },
+      {
+        "name": "Full Stack Dev MasterClass",
+        "issuer": "United Latino Students Association",
+        "issued_on": "2025-10-01",
+        "credential_id": "E2853160Dy7151Pxz7",
+        "url": null
+      },
+      {
+        "name": "Gemini Kickstart Workshop",
+        "issuer": "Google",
+        "issued_on": "2025-09-01",
+        "credential_id": null,
+        "url": null
+      }
+    ]
+  },
+  "projects": {
+    "v": 1,
+    "updated_at": "2026-12-04T03:12:23.176+00:00",
+    "projects": [
+      {
+        "slug": "one",
+        "name": "ONE",
+        "one_liner": "Lock-in OS for career, mind, body and persona",
+        "description": "A distraction-free, local-first app that holds everything I need to level up: study paths, a curated video library, chess training, gym and diet logs, speaking drills and networking, with daily progress tracking. No AI, no feeds, no infinite scroll.",
+        "stack": [
+          "React 18",
+          "Vite",
+          "TypeScript",
+          "Supabase",
+          "Dexie",
+          "Workbox PWA",
+          "Tauri 2",
+          "MCP"
+        ],
+        "category": "Web",
+        "public_status": "In progress",
+        "live_url": null,
+        "screenshot_url": null,
+        "featured": true,
+        "featured_order": 1,
+        "dates": "Nov 2026 – Present",
+        "facts": [
+          "5 installable PWAs from one origin (ONE, Career, Mind, Body, Persona) plus a Windows desktop app",
+          "76 tables, local-first IndexedDB synced to Supabase with row-level security",
+          "Claude connector (remote MCP) to read and edit everything; live Obsidian mirror",
+          "Sync hub: every repo's .one/project.json feeds the portfolio and GitHub profile",
+          "WCAG 2.1 AA checks on every route, unit and end-to-end tests in CI"
+        ],
+        "progress": 0,
+        "repo": "https://github.com/dhrma-tech/ONE",
+        "stats": {
+          "stars": 0,
+          "last_push": "2026-12-04T03:11:11+00:00",
+          "commits_30d": 59
+        }
+      },
+      {
+        "slug": "rocky",
+        "name": "Rocky",
+        "one_liner": "Local-first AI work memory",
+        "description": "A local-first, open-source memory and approval layer for your work. It remembers your meetings, lectures, messages, documents and apps, answers with verified citations, and waits for your approval before anything is written.",
+        "stack": [
+          "TypeScript",
+          "Electron",
+          "Ollama",
+          "Claude API",
+          "SQLite",
+          "MCP"
+        ],
+        "category": "AI",
+        "public_status": "In progress",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/rocky/cover.webp",
+        "featured": true,
+        "featured_order": 2,
+        "dates": "Oct 2026 – Present",
+        "facts": [],
+        "progress": 0,
+        "repo": "https://github.com/dhrma-tech/Rocky",
+        "stats": {
+          "stars": 0,
+          "last_push": "2026-12-04T03:07:07+00:00",
+          "commits_30d": 19
+        }
+      },
+      {
+        "slug": "cubicle",
+        "name": "Cubicle",
+        "one_liner": "The videos AI engineers keep recommending",
+        "description": "A free, login-free video library for learning AI, ML and AI engineering. Every video is kept only if multiple Hacker News users, a course syllabus or a trusted channel vouch for it. Thumbnails are frames from inside the video, not clickbait.",
+        "stack": [
+          "React 18",
+          "Vite",
+          "TypeScript",
+          "Vercel Functions",
+          "Python data pipeline"
+        ],
+        "category": "AI",
+        "public_status": "Shipped",
+        "live_url": "https://dev-tube-eight.vercel.app",
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/cubicle/cover.jpg",
+        "featured": true,
+        "featured_order": 3,
+        "dates": "Nov 2026",
+        "facts": [
+          "Scanned 275,113 Hacker News comments linking to YouTube across 239 months",
+          "Final catalogue: 6,647 videos from 692 channels in 99 topics",
+          "Syllabus of 12 sections and 104 topics, 6 interview-prep tracks",
+          "Repo created at 5:06 PM, site live by 10:00 PM the same day, built with Claude Code"
+        ],
+        "progress": 100,
+        "repo": "https://github.com/dhrma-tech/Cubicle",
+        "stats": {
+          "stars": 0,
+          "last_push": "2026-12-03T07:35:15+00:00",
+          "commits_30d": 93
+        }
+      },
+      {
+        "slug": "bobby",
+        "name": "Bobby",
+        "one_liner": "A chess coach that learns how you play",
+        "description": "A single-player chess trainer in the browser. It plays at your level, explains every move without an LLM, and keeps all data on your device.",
+        "stack": [
+          "React 18",
+          "Vite",
+          "TypeScript",
+          "Stockfish 18 WASM",
+          "Pyodide",
+          "python-chess",
+          "Dexie"
+        ],
+        "category": "Web",
+        "public_status": "Shipped",
+        "live_url": "https://bobby-chess.vercel.app",
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/bobby/cover.jpg",
+        "featured": true,
+        "featured_order": 4,
+        "dates": "Nov 2026",
+        "facts": [
+          "Stockfish 18 weakened to your rating, Glicko-2 rating with daily difficulty adjustment",
+          "Coach built from engine evaluations and python-chess pattern checks, no LLM, no API key",
+          "22,010 puzzles, 70 tablebase endgames, 3,865 opening lines, 64 lessons verified at build time",
+          "Installable PWA, works offline, nothing sent to a server"
+        ],
+        "progress": 100,
+        "repo": "https://github.com/dhrma-tech/BOBBY",
+        "stats": {
+          "stars": 1,
+          "last_push": "2026-11-24T14:07:02+00:00",
+          "commits_30d": 25
+        }
+      },
+      {
+        "slug": "copydogg",
+        "name": "CopyDogg",
+        "one_liner": "AI writing in your own voice",
+        "description": "An open-source writing tool that learns how you write, then turns a few-word idea into posts, replies and emails that already sound like you.",
+        "stack": [
+          "Next.js 16",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Claude API",
+          "Gemini API"
+        ],
+        "category": "AI",
+        "public_status": "Shipped",
+        "live_url": "https://copy-dogg.vercel.app",
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/copydogg/cover.jpg",
+        "featured": true,
+        "featured_order": 5,
+        "dates": "Sep 2026 – Oct 2026",
+        "facts": [
+          "Voice profile from a few old posts: tone dials, hard rules, per-platform notes",
+          "Five modes: Write, Reply, Rewrite, Notes, Check; formats for X, LinkedIn, Instagram, Threads, Reddit, newsletters, email",
+          "Local-first: one JSON file on your machine, no telemetry; bring your own Claude or Gemini key, or demo mode"
+        ],
+        "progress": 100,
+        "repo": "https://github.com/dhrma-tech/CopyDogg",
+        "stats": {
+          "stars": 2,
+          "last_push": "2026-10-02T10:58:03+00:00",
+          "commits_30d": 0
+        }
+      },
+      {
+        "slug": "steve",
+        "name": "STEVE",
+        "one_liner": "Multi-agent operating system for startups",
+        "description": "Eight always-on AI departments (Engineering, Marketing, Sales, Design, Support, Ops, Finance, Legal) do the work of building a startup while the founder reviews and approves.",
+        "stack": [
+          "Next.js 16",
+          "React 19",
+          "Prisma 7",
+          "TypeScript"
+        ],
+        "category": "AI",
+        "public_status": "In progress",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/steve/cover.webp",
+        "featured": true,
+        "featured_order": 6,
+        "dates": "May 2026 – Present",
+        "facts": [
+          "Real tool-use LLM loop with 14 tool modules (GitHub, Vercel, Supabase, Stripe and more)",
+          "Agent-to-agent delegation, human approval gates on risky actions, persistent per-agent memory",
+          "94 API routes, 30-model multi-tenant schema; every integration runs in sandbox or live mode",
+          "Pre-launch prototype; still ahead: production database, automated tests, real users"
+        ],
+        "progress": 0,
+        "repo": "https://github.com/dhrma-tech/STEVE",
+        "stats": {
+          "stars": 1,
+          "last_push": "2026-10-02T05:58:47+00:00",
+          "commits_30d": 0
+        }
+      },
+      {
+        "slug": "crabwalk",
+        "name": "Crabwalk",
+        "one_liner": "The Konkan, explored right",
+        "description": "A travel platform for the Konkan coast, starting in Ratnagiri: verified beaches, forts, temples, stays and food with honest verdict ratings, and trip plans that respect tides, ghat roads and monsoon closures. In English, Hindi and Marathi. Built as a startup with the college Innovation & Startup Cell; I lead the team.",
+        "stack": [
+          "TypeScript",
+          "Supabase",
+          "PMTiles maps"
+        ],
+        "category": "Web",
+        "public_status": "In progress",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/crabwalk/cover.webp",
+        "featured": false,
+        "featured_order": 7,
+        "dates": "Oct 2026 – Present",
+        "facts": [
+          "Every listing visited and photographed by the field team, no stock photos",
+          "Offline vector maps with tides, trails and safety alerts",
+          "Deterministic day planner with budget, group voting and PDF / Google Maps export"
+        ],
+        "progress": 0,
+        "repo": "https://github.com/dhrma-tech/Crabwalk",
+        "stats": {
+          "stars": 0,
+          "last_push": "2026-12-02T14:12:08+00:00",
+          "commits_30d": 259
+        }
+      },
+      {
+        "slug": "dstack",
+        "name": "DStack",
+        "one_liner": "CLI workflow orchestration",
+        "description": "A CLI-native, API-first workflow orchestration system that turns a rough product idea into a structured AI-assisted build pipeline.",
+        "stack": [
+          "TypeScript",
+          "pnpm monorepo",
+          "Gemini API",
+          "Vitest"
+        ],
+        "category": "AI",
+        "public_status": "In progress",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/dstack/cover.webp",
+        "featured": false,
+        "featured_order": 8,
+        "dates": "May 2026 – Present",
+        "facts": [],
+        "progress": 0,
+        "repo": "https://github.com/dhrma-tech/DSTACK",
+        "stats": {
+          "stars": 1,
+          "last_push": "2026-09-30T16:27:23+00:00",
+          "commits_30d": 0
+        }
+      },
+      {
+        "slug": "vexor-ai",
+        "name": "Vexor.AI",
+        "one_liner": "AI test-suite generator",
+        "description": "An interactive web platform that acts as a sparring partner for your code — paste in functions and the AI generates a test suite that challenges your logic and surfaces edge cases.",
+        "stack": [
+          "JavaScript",
+          "Node.js",
+          "Express",
+          "Groq · Llama 3.3 70B",
+          "isolated-vm",
+          "Monaco"
+        ],
+        "category": "AI",
+        "public_status": "Archived",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/vexor-ai/cover.webp",
+        "featured": false,
+        "featured_order": 9,
+        "dates": "Sep 2025 – Oct 2025",
+        "facts": [],
+        "progress": 0,
+        "repo": "https://github.com/dhrma-tech/Vexor.AI",
+        "stats": {
+          "stars": 0,
+          "last_push": "2026-04-28T18:24:58+00:00",
+          "commits_30d": 0
+        }
+      },
+      {
+        "slug": "career-copilot",
+        "name": "Career Copilot",
+        "one_liner": "AI career roadmaps",
+        "description": "A personalized, AI-powered website that guides students through their career and education journey with an LLM (started on Gemini 1.5 Flash, now Groq Llama 3.1).",
+        "stack": [
+          "JavaScript",
+          "Node.js",
+          "Express",
+          "Groq · Llama 3.1 8B",
+          "localStorage"
+        ],
+        "category": "AI",
+        "public_status": "Archived",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/career-copilot/cover.webp",
+        "featured": false,
+        "featured_order": 10,
+        "dates": "Sep 2025 – Oct 2025",
+        "facts": [],
+        "progress": 0,
+        "repo": "https://github.com/dhrma-tech/career_copilot",
+        "stats": {
+          "stars": 0,
+          "last_push": "2026-04-28T18:24:30+00:00",
+          "commits_30d": 0
+        }
+      },
+      {
+        "slug": "innovation-and-startup-cell",
+        "name": "Innovation and Startup Cell",
+        "one_liner": "Full-stack site for GCOE's ISC",
+        "description": "Complete full-stack website for the Innovation & Startup Cell of Government College of Engineering Ratnagiri.",
+        "stack": [
+          "TypeScript"
+        ],
+        "category": "Web",
+        "public_status": "Shipped",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/innovation-and-startup-cell/cover.webp",
+        "featured": false,
+        "featured_order": 11,
+        "dates": "2026",
+        "facts": [],
+        "progress": 100,
+        "repo": null,
+        "stats": null
+      },
+      {
+        "slug": "counselpro",
+        "name": "CounselPro",
+        "one_liner": "Admission guidance platform",
+        "description": "A student counseling and admission guidance platform that helps colleges manage student inquiries, counselor workflows, and admission records.",
+        "stack": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Supabase",
+          "Zustand",
+          "Zod"
+        ],
+        "category": "Web",
+        "public_status": "Shipped",
+        "live_url": "https://counsel-pro.vercel.app",
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/counselpro/cover.jpg",
+        "featured": false,
+        "featured_order": 12,
+        "dates": "2026",
+        "facts": [],
+        "progress": 100,
+        "repo": "https://github.com/dhrma-tech/CounselPro",
+        "stats": {
+          "stars": 0,
+          "last_push": "2026-11-01T11:36:27+00:00",
+          "commits_30d": 0
+        }
+      },
+      {
+        "slug": "scanroll",
+        "name": "ScanRoll",
+        "one_liner": "Open-source QR attendance for colleges",
+        "description": "Open-source QR code attendance system for colleges with student, teacher, HOD, and admin roles.",
+        "stack": [
+          "TypeScript",
+          "Supabase"
+        ],
+        "category": "Web",
+        "public_status": "Shipped",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/scanroll/cover.webp",
+        "featured": false,
+        "featured_order": 13,
+        "dates": "Apr 2026 – May 2026",
+        "facts": [
+          "Attendance marked in under 10 seconds",
+          "30-second rotating QR codes plus a 3-layer anti-proxy check",
+          "Dashboards for students, teachers, HODs and admins on Supabase Auth with row-level security"
+        ],
+        "progress": 100,
+        "repo": "https://github.com/dhrma-tech/ScanRoll",
+        "stats": {
+          "stars": 0,
+          "last_push": "2026-05-02T15:57:06+00:00",
+          "commits_30d": 0
+        }
+      },
+      {
+        "slug": "gladiator-racing",
+        "name": "Gladiator Racing",
+        "one_liner": "Team Gladiator ATVC site",
+        "description": "Website for Team Gladiator, LSP Government College of Engineering Ratnagiri's team competing in the Aravalli Terrain Vehicle Championship.",
+        "stack": [
+          "HTML"
+        ],
+        "category": "Web",
+        "public_status": "Shipped",
+        "live_url": null,
+        "screenshot_url": "https://dharma-phi.vercel.app/projects/gladiator-racing/cover.webp",
+        "featured": false,
+        "featured_order": 14,
+        "dates": "2025",
+        "facts": [],
+        "progress": 100,
+        "repo": null,
+        "stats": null
+      }
+    ]
+  }
+}

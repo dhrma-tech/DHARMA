@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/lib/data";
+import { categoryLabel } from "@/lib/data/schemas";
 import ProjectCover from "./ProjectCover";
 import ProjectLinks from "./ProjectLinks";
 
@@ -33,7 +34,7 @@ export default function ProjectBento({
                 <span className="chip">
                   <time dateTime={String(p.year)}>{p.year}</time>
                 </span>
-                <span className="chip">{p.category === "AI" ? "AI & Workflows" : "Web"}</span>
+                <span className="chip">{categoryLabel(p.category)}</span>
               </p>
             )}
             <H className="pcard-title">

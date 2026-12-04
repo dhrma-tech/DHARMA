@@ -16,7 +16,13 @@ export default function Certifications({ items }: { items: Certification[] }) {
               {c.name}
             </p>
             <p className="cert-meta">
-              {c.issuer} <span aria-hidden="true">·</span> {c.date}
+              {c.issuer}
+              {c.date && (
+                <>
+                  {" "}
+                  <span aria-hidden="true">·</span> {c.date}
+                </>
+              )}
             </p>
           </div>
           {c.url && (

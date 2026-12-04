@@ -8,8 +8,8 @@ const YEAR = new Date().getFullYear();
  * Ink: one calm line. The date is the Now page's live date; `updated` is null when Now
  * is the static fallback, and then no date is shown at all.
  */
-export default function FooterInk({ updated }: { updated: string | null; items: NavItem[] }) {
-  const p = getProfile();
+export default async function FooterInk({ updated }: { updated: string | null; items: NavItem[] }) {
+  const p = await getProfile();
   const links = [
     { label: "GitHub", href: p.socials.github },
     { label: "LinkedIn", href: p.socials.linkedin },

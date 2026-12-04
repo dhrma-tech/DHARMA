@@ -10,7 +10,7 @@ const TITLE = "About";
 const HEADLINE = "Dharma, so far.";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const p = getProfile();
+  const p = await getProfile();
   const description = `The long version: how ${p.name} went from a village in Kolhapur to building AI products.`;
   return {
     title: TITLE,
@@ -27,9 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function AboutPage() {
-  const p = getProfile();
-  const stack = getStack();
+export default async function AboutPage() {
+  const [p, stack] = await Promise.all([getProfile(), getStack()]);
   return (
     <main id="main" className="page">
       <PageIntro eyebrow={TITLE.toLowerCase()} title={HEADLINE}>

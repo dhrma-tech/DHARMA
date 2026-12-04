@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from "react";
 import type { ProjectCategory } from "@/lib/data";
 
-type Filter = "All" | ProjectCategory;
+/** Hardware, Tool and Other projects only show under All. */
+type Filter = "All" | Extract<ProjectCategory, "AI" | "Web">;
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: "All", label: "All" },

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import { getProfile } from "@/lib/data/profile";
+import { getSnapshotProfile } from "@/lib/data/profile";
 
-const site = getProfile();
+const site = getSnapshotProfile();
 
 export const OG_SIZE = { width: 1200, height: 630 };
 

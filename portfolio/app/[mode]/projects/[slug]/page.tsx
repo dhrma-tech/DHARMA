@@ -2,22 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getProfile, getProject, getProjects } from "@/lib/data";
+import { categoryLabel, getProfile, getProject, getProjects } from "@/lib/data";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import ProjectCover from "@/components/projects/ProjectCover";
 import ProjectLinks from "@/components/projects/ProjectLinks";
 import ViewCounter from "@/components/ViewCounter";
 import { OG_SIZE, ogImageUrl } from "@/lib/og";
 
-export const dynamicParams = false;
+// A project ONE makes public after the build renders on first request (unknown slugs 404).
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return getProjects().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await props.params;
-  const entry = getProject(slug);
+  const entry = await getProject(slug);
   if (!entry) return {};
   const { project } = entry;
   const image = {
@@ -31,7 +32,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
-      siteName: getProfile().name,
+      siteName: (await getProfile()).name,
       title: project.title,
       description: project.description,
       url: `/projects/${project.slug}`,
@@ -43,11 +44,11 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
 export default async function ProjectPage(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
-  const entry = getProject(slug);
+  const entry = await getProject(slug);
   if (!entry) notFound();
   const { project, body } = entry;
 
-  const all = getProjects();
+  const all = await getProjects();
   const index = all.findIndex((p) => p.slug === project.slug);
   const prev = index > 0 ? all[index - 1] : null;
   const next = index < all.length - 1 ? all[index + 1] : null;
@@ -61,7 +62,7 @@ export default async function ProjectPage(props: { params: Promise<{ slug: strin
       <article>
         <header className="case-head">
           <p className="page-eyebrow">
-            {project.category === "AI" ? "AI & Workflows" : "Web"} <span aria-hidden="true">·</span> case study
+            {categoryLabel(project.category)} <span aria-hidden="true">·</span> case study
           </p>
           <h1 className="page-title case-title">{project.title}</h1>
           <p className="case-lede">{project.description}</p>
@@ -82,10 +83,12 @@ export default async function ProjectPage(props: { params: Promise<{ slug: strin
               <dt>Dates</dt>
               <dd>{project.dates}</dd>
             </div>
-            <div className="case-meta-stack">
-              <dt>Stack</dt>
-              <dd>{project.stack.join(" · ")}</dd>
-            </div>
+            {project.stack.length > 0 && (
+              <div className="case-meta-stack">
+                <dt>Stack</dt>
+                <dd>{project.stack.join(" · ")}</dd>
+              </div>
+            )}
             {project.licence && (
               <div>
                 <dt>Licence</dt>
@@ -118,9 +121,11 @@ export default async function ProjectPage(props: { params: Promise<{ slug: strin
           </section>
         )}
 
-        <div className="prose">
-          <MDXRemote source={body} components={mdxComponents} />
-        </div>
+        {body.trim() && (
+          <div className="prose">
+            <MDXRemote source={body} components={mdxComponents} />
+          </div>
+        )}
       </article>
 
       <nav aria-label="More projects" className="case-pager">

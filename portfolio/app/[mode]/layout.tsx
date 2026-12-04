@@ -60,20 +60,21 @@ export function generateStaticParams() {
   return MODES.map((mode) => ({ mode }));
 }
 
-const profile = getProfile();
-const title = `${profile.name} | ${profile.role}`;
-const description = `${profile.tagline}. ${profile.role} and Mechatronics Engineering student building AI-native products with Claude Code: projects, work and writing.`;
-
-export const metadata: Metadata = {
-  metadataBase: new URL(profile.siteUrl),
-  title: { default: title, template: `%s | ${profile.name}` },
-  description,
-  authors: [{ name: profile.name, url: profile.siteUrl }],
-  creator: profile.name,
-  openGraph: { type: "website", url: "/", title, description, siteName: profile.name },
-  twitter: { card: "summary_large_image", title, description },
-  robots: { index: true, follow: true },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfile();
+  const title = `${profile.name} | ${profile.role}`;
+  const description = `${profile.tagline}. ${profile.role} and Mechatronics Engineering student building AI-native products with Claude Code: projects, work and writing.`;
+  return {
+    metadataBase: new URL(profile.siteUrl),
+    title: { default: title, template: `%s | ${profile.name}` },
+    description,
+    authors: [{ name: profile.name, url: profile.siteUrl }],
+    creator: profile.name,
+    openGraph: { type: "website", url: "/", title, description, siteName: profile.name },
+    twitter: { card: "summary_large_image", title, description },
+    robots: { index: true, follow: true },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -89,9 +90,9 @@ export default async function RootLayout({
   const mode = parseMode((await params).mode);
   if (!mode) notFound();
 
-  const [now, posts] = [await getNow(), getPosts()];
+  const posts = getPosts();
+  const [now, paletteItems] = await Promise.all([getNow(), buildPaletteItems({ hasWriting: posts.length > 0 })]);
   const navItems = getNavItems({ hasWriting: posts.length > 0 });
-  const paletteItems = buildPaletteItems({ hasWriting: posts.length > 0 });
 
   return (
     <html lang="en" data-mode={mode} suppressHydrationWarning>
