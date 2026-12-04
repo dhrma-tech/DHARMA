@@ -10,23 +10,23 @@ import { OG_SIZE, ogImageUrl } from "@/lib/og";
 const TITLE = "Work";
 const DESCRIPTION = "Roles, education and certifications.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/work" },
-  openGraph: {
-    siteName: getProfile().name,
+export async function generateMetadata(): Promise<Metadata> {
+  return {
     title: TITLE,
     description: DESCRIPTION,
-    url: "/work",
-    images: [{ url: ogImageUrl({ title: TITLE, subtitle: DESCRIPTION }), ...OG_SIZE, alt: TITLE }],
-  },
-};
+    alternates: { canonical: "/work" },
+    openGraph: {
+      siteName: (await getProfile()).name,
+      title: TITLE,
+      description: DESCRIPTION,
+      url: "/work",
+      images: [{ url: ogImageUrl({ title: TITLE, subtitle: DESCRIPTION }), ...OG_SIZE, alt: TITLE }],
+    },
+  };
+}
 
-export default function WorkPage() {
-  const experience = getExperience();
-  const education = getEducation();
-  const certifications = getCertifications();
+export default async function WorkPage() {
+  const [experience, education, certifications] = await Promise.all([getExperience(), getEducation(), getCertifications()]);
   return (
     <main id="main" className="page">
       <PageIntro eyebrow="career" title={TITLE}>

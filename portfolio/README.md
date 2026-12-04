@@ -1,6 +1,6 @@
 # Portfolio: Dharmaraj Aparadh
 
-Next.js 16 (App Router, React 19), Tailwind 3, MDX content, Supabase (views, Now, Ask), deployed on Vercel.
+Next.js 16 (App Router, React 19), Tailwind 3, MDX content, profile and projects from ONE's public API, Postgres in ONE's Supabase project (views, Now, Ask), deployed on Vercel.
 Two display modes, switched like dark/light:
 
 | | **Ink** (default) | **Sakura** |
@@ -36,7 +36,17 @@ npm run dev            # http://localhost:3000
 
 ## Content
 
-All reads go through `lib/data/` (zod-typed: `getProfile`, `getProjects`, `getExperience`, `getNow`, `getStats`, …). Sources today: `data/*.ts`, `content/projects/*.mdx`, `content/bio.mdx`, Supabase, GitHub, ONE `/api/public-stats`. ESLint blocks direct imports of `data/*` elsewhere.
+All reads go through `lib/data/` (zod-typed, async: `getProfile`, `getProjects`, `getExperience`, `getNow`, `getStats`, …). ESLint blocks direct imports of `data/*` elsewhere.
+
+| Data | Source | Fallback |
+|---|---|---|
+| Profile, experience, education, certifications, skills | ONE `GET /api/public/profile` (`ONE_API_URL`, cached 5 min, tag `profile`) | `data/snapshot.json`, then `data/*.ts` |
+| Which projects, their facts, order, status, links, GitHub stats | ONE `GET /api/public/projects` (tag `projects`), merged by slug with `content/projects/<slug>.mdx` (case study, cover, alt text) | `data/snapshot.json`, then the MDX alone |
+| Now items, availability badge | `portfolio.now_items` / `site_settings` (tags `now`, `profile`) | `data/now.ts`, no date |
+| View counts, Ask index and logs | `portfolio.*` via `PORTFOLIO_DATABASE_URL` (`lib/db.ts`, role `portfolio_server`, transaction pooler) | hidden |
+| Live from ONE | ONE `GET /api/public-stats` (tag `stats`) | hidden |
+
+`npm run snapshot` (runs before every build) refreshes `data/snapshot.json`; an endpoint that fails keeps its old copy. ONE calls `POST /api/revalidate` with `x-revalidate-secret` and `{"tags": ["projects", "profile", "stats"]}` after each sync; only `projects`, `profile`, `stats`, `now` and `portfolio-public` are honoured (no body = all). The tables and the `portfolio_server` role are ONE's migration `0006_portfolio.sql`; see ONE's `docs/PORTFOLIO-DB.md`.
 
 ## Fonts (all SIL OFL 1.1, self-hosted)
 

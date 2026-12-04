@@ -43,8 +43,8 @@ describe("cleanMdx", () => {
 });
 
 describe("buildSourceDocs", () => {
-  it("covers site data and every project, without Todo text", () => {
-    const docs = buildSourceDocs();
+  it("covers site data and every project, without Todo text", async () => {
+    const docs = await buildSourceDocs();
     const sources = docs.map((d) => d.source);
     expect(sources).toEqual(expect.arrayContaining(["about", "now", "experience", "education", "stack", "project:dstack", "project:rocky", "project:crabwalk"]));
     for (const d of docs) expect(d.text).not.toMatch(/<Todo>/);

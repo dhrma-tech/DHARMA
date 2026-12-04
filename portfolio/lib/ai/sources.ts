@@ -1,7 +1,9 @@
-// Builds the Ask Dharma knowledge base from data/ and content/. No `server-only`
-// here: scripts/index-content.ts imports this from plain Node.
+// Builds the Ask Dharma knowledge base from ONE's profile and projects (snapshot / data/
+// fallback) plus content/. No `server-only` here: scripts/index-content.ts imports this
+// from plain Node.
 import { getCertifications, getEducation, getExperience, getProfile, getStack, getStaticNow } from "@/lib/data/profile";
-import { getPost, getPosts, getProject, getProjects } from "@/lib/data/static";
+import { getProjects, getProject } from "@/lib/data/projects";
+import { getPost, getPosts } from "@/lib/data/static";
 
 export interface SourceDoc {
   /** Stable id, e.g. 'project:dstack'. Re-indexing replaces all chunks for a source. */
@@ -21,15 +23,17 @@ export function cleanMdx(body: string): string {
     .trim();
 }
 
-/** `root` is kept for API compatibility; content is read via lib/data relative to cwd. */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function buildSourceDocs(root: string = process.cwd()): SourceDoc[] {
-  const site = getProfile();
+/** Content is read via lib/data (ONE's API, else the snapshot, else data/*.ts) relative to cwd. */
+export async function buildSourceDocs(): Promise<SourceDoc[]> {
+  const [site, experience, education, stack, certifications, projects] = await Promise.all([
+    getProfile(),
+    getExperience(),
+    getEducation(),
+    getStack(),
+    getCertifications(),
+    getProjects(),
+  ]);
   const now = getStaticNow();
-  const experience = getExperience();
-  const education = getEducation();
-  const stack = getStack();
-  const certifications = getCertifications();
   const docs: SourceDoc[] = [
     {
       source: "about",
@@ -71,12 +75,12 @@ export function buildSourceDocs(root: string = process.cwd()): SourceDoc[] {
     },
   ];
 
-  for (const { slug } of getProjects()) {
-    const { project: data, body: content } = getProject(slug)!;
+  for (const { slug } of projects) {
+    const { project: data, body: content } = (await getProject(slug))!;
     const meta = [
       `Project: ${data.title} — ${data.summary}.`,
       data.description,
-      `Dates: ${data.dates}. Status: ${data.status}. Stack: ${data.stack.join(", ")}.`,
+      `Dates: ${data.dates}. Status: ${data.status}.${data.stack.length ? ` Stack: ${data.stack.join(", ")}.` : ""}`,
       ...(data.facts ?? []).map((f) => `- ${f}`),
       data.repo ? `Source: ${data.repo}` : data.private ? "The repository is private." : "",
       data.live ? `Live: ${data.live}` : "",

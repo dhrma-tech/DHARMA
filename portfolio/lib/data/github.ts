@@ -5,7 +5,7 @@ import { fromContributionsHtml, fromGraphQL, isShippable } from "./github-parse"
 import type { Commit, ContributionCalendar } from "./schemas";
 
 export const GITHUB_REVALIDATE = 3600;
-export const githubUser = () => new URL(getProfile().socials.github).pathname.replace(/\//g, "");
+export const githubUser = async () => new URL((await getProfile()).socials.github).pathname.replace(/\//g, "");
 
 export interface Repo {
   name: string;
@@ -64,7 +64,7 @@ interface ApiCommit {
  * Prettier noise filtered out). Cached for an hour; null if GitHub is unreachable.
  */
 export async function getGitHubActivity(): Promise<GitHubActivity | null> {
-  const user = githubUser();
+  const user = await githubUser();
   try {
     const apiRepos = await gh<ApiRepo[]>(`/users/${user}/repos?type=owner&sort=pushed&per_page=30`);
     const publicRepos = apiRepos.filter((r) => !r.fork && !r.private);
@@ -142,7 +142,7 @@ async function viaHtml(user: string): Promise<ContributionCalendar | null> {
 
 /** Last year of contributions: GraphQL with a token, else the public calendar. Null on any failure. */
 export async function getContributions(): Promise<ContributionCalendar | null> {
-  const user = githubUser();
+  const user = await githubUser();
   try {
     return (await viaGraphQL(user)) ?? (await viaHtml(user));
   } catch (err) {

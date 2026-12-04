@@ -3,8 +3,8 @@ import Section from "@/components/ui/Section";
 import CopyEmail from "@/components/ui/CopyEmail";
 
 /** No form: mailto, copy-to-clipboard, socials and the resume. Works without JS. */
-export default function Contact({ index }: { index?: number }) {
-  const p = getProfile();
+export default async function Contact({ index }: { index?: number }) {
+  const p = await getProfile();
   const socials = [
     { label: "GitHub", href: p.socials.github },
     { label: "LinkedIn", href: p.socials.linkedin },

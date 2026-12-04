@@ -1,6 +1,6 @@
 import type { Now } from "@/types/content";
 
-// Fallback for the Now section when Supabase is unreachable; live copy lives in now_items/site_settings.
+// Fallback for the Now section when the database is unreachable; live copy lives in portfolio.now_items/site_settings.
 export const now: Now = {
   items: [
     "Building STEVE — eight always-on AI departments that run the work of a startup while the founder approves.",

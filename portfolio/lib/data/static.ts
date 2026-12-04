@@ -9,7 +9,6 @@ import {
   ProjectFrontmatterSchema,
   type Post,
   type Project,
-  type ProjectCategory,
   type ProjectFrontmatter,
   type ProjectLink,
 } from "./schemas";
@@ -55,20 +54,14 @@ function toProject(slug: string, data: unknown): Project {
   return { ...fm, slug, links: projectLinks(fm) };
 }
 
-/** All projects sorted by `order`, optionally filtered. */
-export function getProjects(opts: { featured?: boolean; category?: ProjectCategory } = {}): Project[] {
+/** Every content/projects/*.mdx with its body, sorted by `order`. ONE's list is merged over this in ./projects. */
+export function getLocalProjects(): { project: Project; body: string }[] {
   return slugsIn(PROJECTS_DIR())
-    .map((slug) => toProject(slug, readMdx(PROJECTS_DIR(), slug).data))
-    .filter((p) => opts.featured === undefined || p.featured === opts.featured)
-    .filter((p) => !opts.category || p.category === opts.category)
-    .sort((a, b) => a.order - b.order);
-}
-
-/** A single project with its MDX body, or null if the slug doesn't exist. */
-export function getProject(slug: string): { project: Project; body: string } | null {
-  if (!slugsIn(PROJECTS_DIR()).includes(slug)) return null;
-  const { data, content } = readMdx(PROJECTS_DIR(), slug);
-  return { project: toProject(slug, data), body: content };
+    .map((slug) => {
+      const { data, content } = readMdx(PROJECTS_DIR(), slug);
+      return { project: toProject(slug, data), body: content };
+    })
+    .sort((a, b) => a.project.order - b.project.order);
 }
 
 function toPost(slug: string, data: Record<string, unknown>): Post {

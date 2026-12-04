@@ -1,8 +1,8 @@
 import { getGenAI } from "@/lib/ai/gemini";
 import { reindex } from "@/lib/ai/reindex";
+import { sql } from "@/lib/db";
 import { jsonError, secretsMatch } from "@/lib/http";
 import { logError } from "@/lib/log";
-import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,10 +15,9 @@ export async function GET(req: Request) {
     return jsonError(401, "UNAUTHORIZED", "Missing or invalid cron secret.");
   }
   const ai = getGenAI();
-  const db = getSupabaseAdmin();
-  if (!ai || !db) return jsonError(503, "UNAVAILABLE", "Gemini or Supabase is not configured.");
+  if (!ai || !sql) return jsonError(503, "UNAVAILABLE", "Gemini or the database is not configured.");
   try {
-    const result = await reindex(ai, db);
+    const result = await reindex(ai, sql);
     return Response.json({ ok: true, ...result });
   } catch (err) {
     logError("api/cron/reindex", "REINDEX", err);

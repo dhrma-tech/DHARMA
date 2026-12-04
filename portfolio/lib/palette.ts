@@ -3,8 +3,8 @@ import { PAGES, getNavItems } from "@/lib/nav";
 import type { PaletteItem } from "@/components/palette/types";
 
 /** Everything the ⌘K palette can do, built on the server from the data layer. */
-export function buildPaletteItems({ hasWriting }: { hasWriting: boolean }): PaletteItem[] {
-  const profile = getProfile();
+export async function buildPaletteItems({ hasWriting }: { hasWriting: boolean }): Promise<PaletteItem[]> {
+  const [profile, allProjects] = await Promise.all([getProfile(), getProjects()]);
   const pages: PaletteItem[] = getNavItems({ hasWriting }).map((p) => ({
     id: `page:${p.href}`,
     group: "Pages",
@@ -12,7 +12,7 @@ export function buildPaletteItems({ hasWriting }: { hasWriting: boolean }): Pale
     keywords: p.href === PAGES.work.href ? "experience career education certifications" : undefined,
     action: { type: "nav", href: p.href },
   }));
-  const projects: PaletteItem[] = getProjects().map((p) => ({
+  const projects: PaletteItem[] = allProjects.map((p) => ({
     id: `project:${p.slug}`,
     group: "Projects",
     label: p.title,

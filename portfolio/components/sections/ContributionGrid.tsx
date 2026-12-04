@@ -40,7 +40,7 @@ export default async function ContributionGrid() {
   if (!cal || cal.weeks.length === 0) return null;
   const today = cal.weeks.at(-1)!.at(-1)!.date;
   const labels = monthLabels(cal);
-  const user = new URL(getProfile().socials.github).pathname.slice(1);
+  const user = new URL((await getProfile()).socials.github).pathname.slice(1);
   const active = cal.weeks.flat().filter((d) => d.count > 0).length;
   // Cells go in as one HTML string: React doesn't hydrate 371 nodes, and the RSC
   // payload carries one string instead of an element tree.

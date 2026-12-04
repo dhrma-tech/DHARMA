@@ -94,7 +94,7 @@ test("now building lists Crabwalk, Rocky linked to their case studies", async ({
 });
 
 test("no stale 'Now updated' date when Now is the fallback", async ({ page }) => {
-  // The test server has no reachable Supabase, so Now is the static fallback.
+  // The test server has no database, so Now is the static fallback.
   for (const mode of ["ink", "sakura"]) {
     await page.goto(`/now?mode=${mode}`);
     await expect(page.locator("footer")).not.toContainText("Now updated");

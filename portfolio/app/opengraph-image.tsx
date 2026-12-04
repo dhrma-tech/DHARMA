@@ -1,7 +1,7 @@
-import { getProfile } from "@/lib/data/profile";
+import { getSnapshotProfile } from "@/lib/data/profile";
 import { OG_SIZE, renderOgImage } from "@/lib/og";
 
-const site = getProfile();
+const site = getSnapshotProfile();
 
 export const runtime = "edge";
 export const alt = `${site.name} — ${site.role}`;

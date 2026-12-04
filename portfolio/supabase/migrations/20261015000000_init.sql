@@ -1,3 +1,7 @@
+-- HISTORICAL: this built the old dharma-portfolio project (schema public). The live
+-- tables are schema `portfolio` in ONE's Supabase project, owned by ONE's migration
+-- supabase/migrations/0006_portfolio.sql. Kept for reference; do not apply.
+
 -- Portfolio backend schema (see docs/02-backend-plan.md §2).
 -- RLS is enabled on every table. The service role bypasses RLS, so tables with
 -- no policies are server-only; public tables get a select-only policy.

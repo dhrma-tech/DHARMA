@@ -10,21 +10,23 @@ import { OG_SIZE, ogImageUrl } from "@/lib/og";
 const TITLE = "Projects";
 const DESCRIPTION = "AI products, agents and full-stack apps, each with the problem, what I built and the result.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/projects" },
-  openGraph: {
-    siteName: getProfile().name,
+export async function generateMetadata(): Promise<Metadata> {
+  return {
     title: TITLE,
     description: DESCRIPTION,
-    url: "/projects",
-    images: [{ url: ogImageUrl({ title: TITLE, subtitle: DESCRIPTION }), ...OG_SIZE, alt: TITLE }],
-  },
-};
+    alternates: { canonical: "/projects" },
+    openGraph: {
+      siteName: (await getProfile()).name,
+      title: TITLE,
+      description: DESCRIPTION,
+      url: "/projects",
+      images: [{ url: ogImageUrl({ title: TITLE, subtitle: DESCRIPTION }), ...OG_SIZE, alt: TITLE }],
+    },
+  };
+}
 
-export default function ProjectsPage() {
-  const projects = getProjects();
+export default async function ProjectsPage() {
+  const projects = await getProjects();
   const counts = {
     All: projects.length,
     AI: projects.filter((p) => p.category === "AI").length,

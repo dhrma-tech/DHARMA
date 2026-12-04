@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { getPosts, getProfile, getProjects } from "@/lib/data";
 import { PAGES } from "@/lib/nav";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const site = getProfile();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [site, allProjects] = await Promise.all([getProfile(), getProjects()]);
   const now = new Date();
   const posts = getPosts();
 
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: p.href === "/" ? 1 : 0.7,
   }));
 
-  const projects = getProjects().map((p) => ({
+  const projects = allProjects.map((p) => ({
     url: `${site.siteUrl}/projects/${p.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

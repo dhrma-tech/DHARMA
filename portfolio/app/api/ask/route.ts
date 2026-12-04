@@ -2,11 +2,11 @@ import { CHAT_MODEL, getGenAI } from "@/lib/ai/gemini";
 import { SOURCES_HEADER, isRefusal } from "@/lib/ai/constants";
 import { SYSTEM_PROMPT, buildUserPrompt, sourceLinks } from "@/lib/ai/prompt";
 import { retrieve } from "@/lib/ai/retrieve";
+import { sql } from "@/lib/db";
 import { getClientIp, hashIp, isSameOrigin, jsonError, parseJson, retryAfter } from "@/lib/http";
 import { logError } from "@/lib/log";
 import { RULES, rateLimit } from "@/lib/ratelimit";
 import { askSchema } from "@/lib/schemas";
-import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   }
 
   const ai = getGenAI();
-  const db = getSupabaseAdmin();
+  const db = sql;
   if (!ai || !db) {
     logError(ROUTE, "NOT_CONFIGURED");
     return jsonError(503, "UNAVAILABLE", "The assistant is offline right now — email Dharma instead.");
@@ -69,12 +69,12 @@ export async function POST(req: Request) {
         answer = "";
       }
       // Only the question and an anonymised IP are kept.
-      const { error } = await db.from("ai_queries").insert({
-        question,
-        answered: answer.length > 0 && !isRefusal(answer),
-        ip_hash: ipHash,
-      });
-      if (error) logError(ROUTE, "LOG_QUERY", error.message);
+      const answered = answer.length > 0 && !isRefusal(answer);
+      try {
+        await db`insert into portfolio.ai_queries (question, answered, ip_hash) values (${question}, ${answered}, ${ipHash})`;
+      } catch (err) {
+        logError(ROUTE, "LOG_QUERY", err);
+      }
       controller.close();
     },
   });

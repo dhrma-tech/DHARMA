@@ -14,8 +14,8 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
 }
 
 /** Sakura: curved-notch footer with a koi pond strip and link columns. */
-export default function FooterSakura({ updated, items }: { updated: string | null; items: NavItem[] }) {
-  const p = getProfile();
+export default async function FooterSakura({ updated, items }: { updated: string | null; items: NavItem[] }) {
+  const p = await getProfile();
   return (
     <footer className="footer-sk">
       <div className="sk-pond" data-art-slot="pond" aria-hidden="true" />

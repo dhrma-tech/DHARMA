@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { getProfile, parseAvailability } from "@/lib/data";
+import { parseAvailability } from "@/lib/data";
+import { getLocalProfile } from "@/lib/data/profile";
 
-const site = getProfile();
+const site = getLocalProfile();
 
 describe("parseAvailability", () => {
   it("defaults to the site label when the setting is missing", () => {
@@ -12,6 +13,10 @@ describe("parseAvailability", () => {
   });
   it("maps truthy values to the default label", () => {
     expect(parseAvailability("true")).toBe(site.availability);
+  });
+  it("uses the given default (ONE's profile label)", () => {
+    expect(parseAvailability(undefined, "Open to full-time roles")).toBe("Open to full-time roles");
+    expect(parseAvailability("yes", "Open to full-time roles")).toBe("Open to full-time roles");
   });
   it("uses any other value as the label", () => {
     expect(parseAvailability("Open to full-time roles")).toBe("Open to full-time roles");

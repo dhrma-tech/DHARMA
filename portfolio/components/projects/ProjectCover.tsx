@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/lib/data";
+import { categoryLabel } from "@/lib/data/schemas";
 import { makeRng } from "@/lib/rng";
 
 /**
@@ -40,7 +41,7 @@ function TitleCard({ project }: { project: Project }) {
           {project.title}
         </text>
         <text x="28" y="88" className="cc-meta">
-          {project.year} · {project.category === "AI" ? "AI & Workflows" : "Web"}
+          {project.year} · {categoryLabel(project.category)}
         </text>
       </svg>
     </span>

@@ -1,5 +1,4 @@
 const isDev = process.env.NODE_ENV !== 'production';
-const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : '';
 // "Live from ONE" widget reads ONE's public stats endpoint from the browser.
 const oneOrigin = process.env.NEXT_PUBLIC_ONE_URL ? new URL(process.env.NEXT_PUBLIC_ONE_URL).origin : '';
 
@@ -13,7 +12,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://images.unsplash.com https://vercel.live https://vercel.com",
   "font-src 'self' data:",
-  `connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://vercel.live ${supabaseOrigin} ${oneOrigin}${isDev ? ' ws:' : ''}`.trim(),
+  `connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://vercel.live ${oneOrigin}${isDev ? ' ws:' : ''}`.trim(),
   'frame-src https://vercel.live',
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -41,10 +40,10 @@ const nextConfig = {
       },
     ],
   },
-  // These routes read content/ at request time via fs, which file tracing can't see.
+  // content/ is read via fs at request and revalidation time (project MDX merged with
+  // ONE's list on every page, views, reindex), which file tracing can't see.
   outputFileTracingIncludes: {
-    '/api/views/[slug]': ['./content/**/*'],
-    '/api/cron/reindex': ['./content/**/*'],
+    '/**': ['./content/**/*'],
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
